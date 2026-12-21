@@ -11,6 +11,7 @@ os evals e o passo a passo explicado.
 | [`results/dashboard.html`](results/dashboard.html) | Painel com as notas e as curvas de cada treino |
 | [Modelo treinado no Hugging Face](https://huggingface.co/maurosdrx/qwen3.5-4b-poker-sft) | Os pesos do melhor treino (`sft-qwen3.5-4b-210`): adaptador LoRA rank 32 sobre o `Qwen/Qwen3.5-4B` |
 | [Jogar na arena](#jogar-na-arena-arena_agent) | Como pôr o modelo treinado para jogar partidas na PokerLLMArena |
+| [Usar este modelo pelo Tinker](#usar-este-modelo-com-a-sua-conta-do-tinker) | Como qualquer pessoa põe o modelo para jogar, com a própria conta do Tinker |
 | [Jogar com amigos](#jogar-com-amigos) | Como ligar o seu agente na partida de outra pessoa |
 | [O que tem em cada pasta](#o-que-tem-em-cada-pasta) | Um resumo de cada pasta do projeto |
 | [Paper do PokerBench](https://arxiv.org/abs/2501.08328) | O artigo que serviu de base |
@@ -319,6 +320,38 @@ depois do flop são números inteiros, e, antes do flop, um fold só aparece se 
 Com 100 mãos o resultado não separa sorte de habilidade. A partida serve para provar que o agente joga sem travar e
 para mostrar onde ele sai do que aprendeu. Para medir de verdade, são necessárias milhares de mãos, de preferência em
 *duplicate poker*.
+
+### Usar este modelo com a sua conta do Tinker
+
+Os pesos do treino `sft-qwen3.5-4b-210` estão **públicos no Tinker**, então qualquer pessoa com uma conta no
+[Tinker](https://thinkingmachines.ai/tinker/) pode pôr o modelo para jogar. O modelo roda nos servidores do Tinker, sem
+placa de vídeo, e o custo vai para a sua conta: uma partida de 100 mãos sai por menos de 1 centavo de dólar.
+
+1. Baixe o projeto e instale o necessário:
+
+   ```powershell
+   git clone https://github.com/maurosdr-x/poker-agent.git
+   cd poker-agent
+   pip install tinker transformers
+   ```
+
+2. Entre com a sua chave do Tinker: rode `tinker auth login`, ou defina a variável `TINKER_API_KEY`.
+
+3. Jogue. Sem `--model-path`, o agente já usa este modelo, porque o endereço dos pesos está em
+   `runs/sft-qwen3.5-4b-210/checkpoints.jsonl`:
+
+   ```powershell
+   python -m arena_agent --url http://IP_DA_ARENA:8000 --join CÓDIGO --name seu-nome
+   ```
+
+O endereço completo dos pesos, para usar em outros scripts ou no `poker_evals` com `--agent tinker --model-path`, é:
+
+```
+tinker://425ea225-9ef2-516d-81e0-f51869b7a7a1:train:0/sampler_weights/sft-qwen3.5-4b-210-final
+```
+
+Prefere rodar no seu computador? Os mesmos pesos estão no
+[Hugging Face](https://huggingface.co/maurosdrx/qwen3.5-4b-poker-sft) como adaptador LoRA, com exemplo de uso.
 
 ### Jogar com amigos
 
