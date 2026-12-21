@@ -1,0 +1,77 @@
+{
+  "session": "3VRPVY",
+  "name": "qwen-poker",
+  "mode": "mcp",
+  "standings": [
+    {
+      "rank": 1,
+      "seat": 2,
+      "name": "bot-caller-2",
+      "profit": 54474,
+      "bb_per_100": 1815.8
+    },
+    {
+      "rank": 2,
+      "seat": 3,
+      "name": "bot-tight-3",
+      "profit": 24257,
+      "bb_per_100": 808.57
+    },
+    {
+      "rank": 3,
+      "seat": 5,
+      "name": "bot-caller-5",
+      "profit": 3948,
+      "bb_per_100": 131.6
+    },
+    {
+      "rank": 4,
+      "seat": 0,
+      "name": "qwen-poker",
+      "profit": -19788,
+      "bb_per_100": -659.6
+    },
+    {
+      "rank": 5,
+      "seat": 1,
+      "name": "bot-random-1",
+      "profit": -23295,
+      "bb_per_100": -776.5
+    },
+    {
+      "rank": 6,
+      "seat": 4,
+      "name": "bot-random-4",
+      "profit": -39596,
+      "bb_per_100": -1319.87
+    }
+  ],
+  "hands": 30,
+  "net_bb": -197.9,
+  "bb_per_100": {
+    "value": -659.6,
+    "lo": -1583.8,
+    "hi": 264.6
+  },
+  "vpip": 0.3,
+  "pfr": 0.167,
+  "decisions": 57,
+  "failed": 1,
+  "adjusted": 0,
+  "unfamiliar": 57,
+  "seconds_median": 3.31,
+  "seconds_max": 4.26,
+  "by_situation": {
+    "via MCP": {
+      "decisions": 57,
+      "actions": {
+        "fold": 23,
+        "raise": 7,
+        "check": 18,
+        "call": 9
+      },
+      "hands": 30,
+      "net_bb": -197.9
+    }
+  }
+}

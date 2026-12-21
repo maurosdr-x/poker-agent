@@ -8,6 +8,7 @@ All endpoints and dependencies must stay `async def` (FastAPI runs plain functio
 import asyncio
 import copy
 import hashlib
+import json
 import logging
 import random
 import re
@@ -25,7 +26,7 @@ from pydantic import BaseModel, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.routing import Route
 
-from . import bots, engine, mcp_server
+from . import analysis, bots, engine, mcp_server
 from .store import Store
 
 log = logging.getLogger("poker_arena")
@@ -33,6 +34,8 @@ INDEX = Path(__file__).parent / "static" / "index.html"
 CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
 AWAY_AFTER = 3             # consecutive timeouts
 DISCONNECT_CHECK = 1.0     # how often an open long poll checks that its client is still there
+MAX_ATTEMPTS = 100         # per decision in the log; more are not recorded
+MAX_RAW = 200              # longest raw action/amount kept in the log (JSON characters)
 
 
 def error(status: int, code: str, message: str, **extra) -> HTTPException:
@@ -55,6 +58,23 @@ def normalize_action(action: str, amount: Any) -> tuple[str, Any]:
     return action, amount
 
 
+def ms(seconds: float) -> int:
+    return int(round(seconds * 1000))
+
+
+def raw(value: Any) -> Any:
+    """A copy of a value an agent sent, safe to store: itself if it is small JSON, else a (cut) string."""
+    try:
+        text = json.dumps(value, allow_nan=False)
+    except (TypeError, ValueError):
+        return str(value)[:MAX_RAW]
+    return json.loads(text) if len(text) <= MAX_RAW else text[:MAX_RAW]
+
+
+def to_call(h: engine.Hand, seat: int) -> int:
+    return 0 if h.folded[seat] or h.done else min(max(h.street_bets) - h.street_bets[seat], h.stacks[seat])
+
+
 # ---------------------------------------------------------------- state
 
 @dataclass
@@ -71,6 +91,15 @@ class Player:
 
 
 @dataclass
+class Record:
+    """One decision of the log (PROTOCOL.md "decision"): `data` is what gets stored, the rest is bookkeeping."""
+    data: dict
+    opened: float                # loop time
+    delivered: float | None = None
+    channel: str | None = None   # of the first delivery
+
+
+@dataclass
 class Decision:
     id: str
     seat: int
@@ -79,6 +108,7 @@ class Decision:
     deadline: float = 0.0
     delivered: bool = False
     timer: asyncio.TimerHandle | None = None
+    record: Record | None = None
 
 
 @dataclass
@@ -93,6 +123,9 @@ class Session:
     epoch: int = 0
     decision: Decision | None = None
     changed: asyncio.Event = field(default_factory=asyncio.Event)
+    started: float = 0.0                                    # loop time when the current hand was dealt
+    log: list[Record] = field(default_factory=list)         # decisions of the current hand
+    log_ids: dict[str, Record] = field(default_factory=dict)
 
     def notify(self):
         self.changed.set()
@@ -113,6 +146,7 @@ class Arena:
         self.sessions: dict[str, Session] = {}
         self.tasks: dict[str, asyncio.Task] = {}
         self.rng = random.Random(secrets.randbits(64))     # bots only; decks come from SystemRandom
+        self.equity_jobs: dict[tuple[str, int], asyncio.Task] = {}
 
     # ---- lobby
 
@@ -201,6 +235,7 @@ class Arena:
     async def play_hand(self, s: Session):
         number = s.hands_played + 1
         hand = s.hand = engine.Hand((number - 1) % engine.SEATS, engine.new_deck())
+        s.started, s.log, s.log_ids = asyncio.get_running_loop().time(), [], {}     # a voided hand drops its log
         while not hand.done:
             p = s.players[hand.actor]
             if p.bot:
@@ -211,13 +246,24 @@ class Arena:
         self.finish_hand(s, number, hand)
 
     def play_bot(self, s: Session, p: Player):
-        length = len(s.hand.history)
+        hand, length = s.hand, len(s.hand.history)
+        state = self.turn_state(s, p)
+        r = self.open_record(s, p, None)
+        r.delivered, r.channel = r.opened, "bot"
+        r.data.update(channel="bot", delivered_ms=0, deliveries=1, received=copy.deepcopy(state))
+        out = sent = None
         try:
-            s.hand.apply(*bots.BOTS[p.bot](self.turn_state(s, p), self.rng))
+            out = bots.BOTS[p.bot](state, self.rng)
+            sent = out if isinstance(out, (tuple, list)) and len(out) == 2 else (out, None)
+            hand.apply(*out)
+            self.attempt(r, *sent, "accepted", None)
         except Exception as e:
             log.warning("session %s: bot %s failed (%r), playing check/fold", s.code, p.name, e)
-            if len(s.hand.history) == length:
-                self.check_or_fold(s.hand)
+            if sent is not None:
+                self.attempt(r, *sent, "illegal", str(e) or repr(e))
+            if len(hand.history) == length:
+                self.check_or_fold(hand)
+        self.close_record(r, hand, length, "bot", timeout=False)
 
     @staticmethod
     def check_or_fold(hand: engine.Hand) -> dict:
@@ -233,7 +279,8 @@ class Arena:
         finished = number >= s.hands_total
         self.store.save_hand(s.code, record, [
             {"seat": p.seat, "profit": p.profit + r["net"][p.seat], "timeouts": p.timeouts, "streak": p.streak,
-             "away": p.away} for p in s.players], finished)
+             "away": p.away} for p in s.players], finished, [x.data for x in s.log])
+        s.log, s.log_ids = [], {}
         for p in s.players:
             p.profit += r["net"][p.seat]
         s.hands_played, s.last_hand, s.hand = number, self.summary(record), None
@@ -245,6 +292,40 @@ class Arena:
     def summary(record: dict) -> dict:
         return {k: record[k] for k in ("hand", "board", "net", "winners", "showdown")}
 
+    # ---- decision log (PROTOCOL.md "Decision log and equity")
+
+    def open_record(self, s: Session, p: Player, decision_id: str | None) -> Record:
+        h, now = s.hand, asyncio.get_running_loop().time()
+        r = Record({"decision_id": decision_id, "seat": p.seat, "name": p.name, "player": "bot" if p.bot else "agent",
+                    "channel": None, "street": h.street, "history_index": None, "pot": h.pot,
+                    "to_call": to_call(h, p.seat), "legal": h.legal(), "opened_ms": ms(now - s.started),
+                    "delivered_ms": None, "deliveries": 0, "received": None, "received_text": None, "attempts": [],
+                    "result": None, "timeout": False, "think_ms": None}, now)
+        s.log.append(r)
+        if decision_id:
+            s.log_ids[decision_id] = r
+        return r
+
+    @staticmethod
+    def attempt(r: Record, action: Any, amount: Any, result: str, message: str | None):
+        attempts = r.data["attempts"]
+        if len(attempts) < MAX_ATTEMPTS:
+            since = r.opened if r.delivered is None else r.delivered
+            attempts.append({"ms": ms(asyncio.get_running_loop().time() - since), "action": raw(action),
+                             "amount": raw(amount), "result": result, "message": message})
+
+    @staticmethod
+    def close_record(r: Record, hand: engine.Hand, index: int, channel: str, timeout: bool):
+        accepted = [a for a in r.data["attempts"] if a["result"] == "accepted"]
+        r.data.update(channel=channel, history_index=index, result=dict(hand.history[index]), timeout=timeout,
+                      think_ms=accepted[-1]["ms"] if accepted and not timeout else None)
+
+    def record_text(self, s: Session, p: Player, decision_id: str, text: str):
+        """The text an MCP agent got with the first delivery of a decision (mcp_server calls this)."""
+        r = s.log_ids.get(decision_id)
+        if r and r.data["seat"] == p.seat and r.channel == "mcp" and r.data["received_text"] is None:
+            r.data["received_text"] = text
+
     # ---- decisions and clock
 
     async def ask(self, s: Session, p: Player):
@@ -254,6 +335,7 @@ class Arena:
         auto_start = loop.time() + (self.away_seconds if p.away else self.pickup_seconds)
         d = s.decision = Decision(f"h{s.hands_played + 1}-a{s.epoch * 1000 + len(s.hand.history)}", p.seat,
                                   auto_start, loop.create_future())
+        d.record = self.open_record(s, p, d.id)
         self.set_deadline(s, d, d.auto_start + (0 if p.away else self.decision_seconds))
         s.notify()
         try:
@@ -279,7 +361,9 @@ class Arena:
             return
         p, failure = s.players[d.seat], None
         try:
+            index = len(s.hand.history)
             self.check_or_fold(s.hand)
+            self.close_record(d.record, s.hand, index, d.record.channel or "auto", timeout=True)
             p.timeouts += 1
             p.streak += 1
             p.away = p.streak >= AWAY_AFTER
@@ -287,20 +371,29 @@ class Arena:
             failure = e
         self.close_decision(s, failure)
 
-    def act(self, s: Session, p: Player, decision_id: str, action: str, amount: Any) -> dict:
+    def act(self, s: Session, p: Player, decision_id: str, action: str, amount: Any, channel: str = "api") -> dict:
         d = s.decision
         if d is None or d.seat != p.seat or d.id != decision_id:
-            raise error(409, "stale_decision", "This decision was already played, timed out, or never existed. "
-                                               "Call /api/turn for the current one.")
+            message = ("This decision was already played, timed out, or never existed. "
+                       "Call /api/turn for the current one.")
+            r = s.log_ids.get(decision_id) if s.hand else None
+            if r and r.data["seat"] == p.seat:
+                self.attempt(r, action, amount, "stale", message)
+            raise error(409, "stale_decision", message)
+        index = len(s.hand.history)
         try:
             applied = dict(s.hand.apply(*normalize_action(action, amount)))
         except engine.IllegalAction as e:
+            self.attempt(d.record, action, amount, "illegal", str(e))
             raise error(422, "illegal_action", str(e), legal=s.hand.legal())
+        self.attempt(d.record, action, amount, "accepted", None)
+        self.close_record(d.record, s.hand, index, channel, timeout=False)
         p.streak, p.away = 0, False
         self.close_decision(s)
         return applied
 
-    async def poll(self, s: Session, p: Player, wait: float, request: Request | None = None) -> dict:
+    async def poll(self, s: Session, p: Player, wait: float, request: Request | None = None,
+                   channel: str = "api") -> dict:
         """Long poll. Delivering is idempotent: the decision stays open until it is played or times out."""
         if p.away:
             p.away, p.streak = False, 0
@@ -314,7 +407,7 @@ class Arena:
                 if s.status == "finished":
                     return {"status": "finished", "standings": self.standings(s)}
                 if s.decision and s.decision.seat == p.seat:
-                    return self.deliver(s, p)
+                    return self.deliver(s, p, channel)
                 left = until - time.monotonic()
                 if left <= 0:
                     return {"status": "lobby" if s.status == "lobby" else "waiting"}
@@ -326,14 +419,20 @@ class Arena:
             p.polls -= 1
             p.last_seen = time.monotonic()
 
-    def deliver(self, s: Session, p: Player) -> dict:
+    def deliver(self, s: Session, p: Player, channel: str = "api") -> dict:
         d, now = s.decision, asyncio.get_running_loop().time()
         if not d.delivered:
             d.delivered = True
             if now < d.auto_start:
                 self.set_deadline(s, d, now + self.decision_seconds)
-        return {"status": "your_turn", "decision_id": d.id, "seconds_left": self.seconds_left(d),
+        turn = {"status": "your_turn", "decision_id": d.id, "seconds_left": self.seconds_left(d),
                 **self.turn_state(s, p)}
+        r = d.record
+        r.data["deliveries"] += 1
+        if r.delivered is None:
+            r.delivered, r.channel = now, channel
+            r.data.update(delivered_ms=ms(now - r.opened), received=copy.deepcopy(turn))
+        return turn
 
     def seconds_left(self, d: Decision | None) -> float | None:
         """None while the clock of the open decision has not started."""
@@ -342,15 +441,36 @@ class Arena:
             return None
         return round(max(0.0, d.deadline - now), 2)
 
+    # ---- history tab
+
+    async def hand_log(self, s: Session, number: int) -> dict:
+        """Public log of a finished hand. Its equity is computed once, in a worker thread, then read from SQLite;
+        concurrent first requests share the same computation."""
+        found = self.store.hand_log(s.code, number) if 1 <= number <= s.hands_total else None
+        if found is None:
+            raise error(404, "hand_not_found", f"Hand {number} of session {s.code} is not finished or does not exist.")
+        hand, decisions, equity = found
+        if equity is None:
+            job = (s.code, number)
+            if job not in self.equity_jobs:
+                self.equity_jobs[job] = asyncio.create_task(self.compute_equity(s.code, hand))
+                self.equity_jobs[job].add_done_callback(lambda _: self.equity_jobs.pop(job, None))
+            equity = await asyncio.shield(self.equity_jobs[job])
+        return {"hand": hand, "decisions": decisions, "equity": equity}
+
+    async def compute_equity(self, code: str, hand: dict) -> list[dict]:
+        equity = await asyncio.to_thread(analysis.timeline, hand, f"{code}:{hand['hand']}")
+        self.store.save_equity(code, hand["hand"], equity)
+        return equity
+
     # ---- what each side may see
 
     def table(self, s: Session, p: Player) -> dict:
         """The current hand as seen by p. The only hole cards in here are p's own."""
         h, seat = s.hand, p.seat
-        to_call = 0 if h.folded[seat] or h.done else min(max(h.street_bets) - h.street_bets[seat], h.stacks[seat])
         return {
             "hand": s.hands_played + 1, "hands_total": s.hands_total, "small_blind": engine.SB, "big_blind": engine.BB,
-            "button": h.button, "street": h.street, "board": list(h.board), "pot": h.pot, "to_call": to_call,
+            "button": h.button, "street": h.street, "board": list(h.board), "pot": h.pot, "to_call": to_call(h, seat),
             "hero": {"seat": seat, "name": p.name, "position": engine.position_of(seat, h.button),
                      "cards": list(h.hole[seat]), "stack": h.stacks[seat], "street_bet": h.street_bets[seat],
                      "profit": p.profit},
@@ -428,7 +548,7 @@ def create_app(db_path="arena.db", decision_seconds: float = 10.0, *, pickup_sec
             async with app.state.mcp.run():
                 yield
         finally:
-            tasks = list(arena.tasks.values())
+            tasks = list(arena.tasks.values()) + list(arena.equity_jobs.values())
             for t in tasks:
                 t.cancel()
             await asyncio.gather(*tasks, return_exceptions=True)
@@ -504,6 +624,10 @@ def create_app(db_path="arena.db", decision_seconds: float = 10.0, *, pickup_sec
     async def get_hands(code: str, after: Annotated[int, Query(ge=0, le=1000)] = 0,
                         limit: Annotated[int, Query(ge=1, le=100)] = 20):
         return {"hands": arena.store.hands(arena.get(code).code, after, limit)}
+
+    @app.get("/api/sessions/{code}/hands/{number}/log")
+    async def get_hand_log(code: str, number: int):
+        return await arena.hand_log(arena.get(code), number)
 
     @app.get("/api/turn")
     async def get_turn(request: Request, me: Me, wait: Wait = 25):

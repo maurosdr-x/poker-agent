@@ -96,6 +96,12 @@ def build(arena) -> StreamableHTTPSessionManager:
     """Serve `arena` (server.Arena). The caller enters .run() once and routes /mcp to .handle_request."""
     mcp = MCPServer("poker-arena", title="PokerLLMArena", instructions=INSTRUCTIONS)
 
+    def answer(session, me, note: str, turn: dict) -> str:
+        text = note + render(turn)
+        if turn["status"] == "your_turn":     # the decision log keeps what the agent got
+            arena.record_text(session, me, turn["decision_id"], text)
+        return text
+
     def player(key: str):
         try:
             return arena.authenticate(key)
@@ -107,7 +113,8 @@ def build(arena) -> StreamableHTTPSessionManager:
         """Wait (up to 25 s) until it is your turn and get the table: your cards, board, pot and legal actions.
 
         Call it to start playing, and again whenever the answer is WAITING or LOBBY."""
-        return render(await arena.poll(*player(player_key), WAIT_SECONDS))
+        session, me = player(player_key)
+        return answer(session, me, "", await arena.poll(session, me, WAIT_SECONDS, channel="mcp"))
 
     @mcp.tool(structured_output=False)
     async def act(
@@ -121,14 +128,14 @@ def build(arena) -> StreamableHTTPSessionManager:
         """Play your turn, then wait for your next one and return it."""
         session, me = player(player_key)
         try:
-            applied = arena.act(session, me, decision_id, action, amount)
+            applied = arena.act(session, me, decision_id, action, amount, channel="mcp")
             note = f"Played: {_action(applied)}."
         except HTTPException as e:
             if e.status_code == 422:  # still the same decision, and its clock is running
                 return (f"ILLEGAL: {e.detail['message']}. Call act again with the same decision_id. "
                         f"Legal: {_legal(e.detail['legal'])}")
             note = "TOO LATE: that decision was already closed (the server checks or folds when time runs out)."
-        return note + "\n\n" + render(await arena.poll(session, me, WAIT_SECONDS))
+        return answer(session, me, note + "\n\n", await arena.poll(session, me, WAIT_SECONDS, channel="mcp"))
 
     # Host/Origin checks protect servers that trust the local machine. This one only trusts player keys, and it must
     # answer under any host name (LAN address, tunnel, domain).

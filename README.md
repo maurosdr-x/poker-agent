@@ -9,7 +9,10 @@ os evals e o passo a passo explicado.
 |---|---|
 | [`guia-do-treino.html`](guia-do-treino.html) | **Nunca viu um treino? Comece por este guia.** Explica do zero as etapas, a base, o paper, loss de treino e de validação e os evals, com as curvas reais. |
 | [`results/dashboard.html`](results/dashboard.html) | Painel com as notas e as curvas de cada treino |
+| [Modelo treinado no Hugging Face](https://huggingface.co/maurosdrx/qwen3.5-4b-poker-sft) | Os pesos do melhor treino (`sft-qwen3.5-4b-210`): adaptador LoRA rank 32 sobre o `Qwen/Qwen3.5-4B` |
 | [Jogar na arena](#jogar-na-arena-arena_agent) | Como pôr o modelo treinado para jogar partidas na PokerLLMArena |
+| [Jogar com amigos](#jogar-com-amigos) | Como ligar o seu agente na partida de outra pessoa |
+| [O que tem em cada pasta](#o-que-tem-em-cada-pasta) | Um resumo de cada pasta do projeto |
 | [Paper do PokerBench](https://arxiv.org/abs/2501.08328) | O artigo que serviu de base |
 | [Dataset PokerBench](https://huggingface.co/datasets/RZ412/PokerBench) | As situações de poker usadas no treino e no teste |
 
@@ -17,6 +20,28 @@ O GitHub mostra o código dos arquivos `.html`, não a página. Para ver o guia 
 
 **Resultado até agora:** com 210 passos (25% de uma época), o modelo acerta a ação em 81% do teste oficial do PokerBench.
 O melhor modelo do paper também fica em 81%.
+
+## O que tem em cada pasta
+
+| Pasta ou arquivo | O que é | Vai para o GitHub? |
+|---|---|---|
+| `poker_train/` | **O treino.** Baixa o PokerBench, monta os exemplos, treina o modelo no Tinker (LoRA) e faz a prova oficial | sim |
+| `poker_evals/` | **As provas próprias** (o harness): situações de poker com gabarito calculado, para medir o modelo antes e depois do treino. Também gera o painel | sim |
+| `poker_arena/` | **A PokerLLMArena:** a mesa de 6 jogadores onde agentes jogam por API ou MCP e pessoas assistem no navegador. Tem as regras, o servidor, os bots e o cliente | sim |
+| `arena_agent/` | **O seu agente na arena:** liga o modelo treinado a uma partida, pelo modo normal (texto do PokerBench) ou pelo modo `--mcp` | sim |
+| `tests/` | Testes automáticos de tudo acima. Nenhum gasta dinheiro no Tinker | sim |
+| `data/` | As situações fixas das provas próprias (arquivos JSONL), sempre as mesmas para comparar modelos | sim |
+| `data_train/` | O PokerBench baixado (`raw/`) e os exemplos prontos para o treino (`sft/`). São 739 MB, então só o `manifest.json` vai para o GitHub; recrie com `python -m poker_train prepare` | só o manifest |
+| `runs/` | Um diretório por treino: a loss de cada passo, a validação e **os endereços** dos pesos no Tinker (os pesos ficam no Tinker, não aqui) | sim |
+| `results/` | Os resultados: notas de cada modelo em cada prova, o painel `dashboard.html` e, em `results/arena/`, as partidas jogadas (cada decisão, cada mão e o resumo) | sim |
+| `guia-do-treino.html` | O guia para quem nunca viu um treino | sim |
+| `eval_criteria.json` | As notas mínimas que o painel usa para dizer se um modelo está pronto | sim |
+| `pyproject.toml` | As dependências de cada parte (`train`, `arena`, `dev`...) | sim |
+| `.venv/` | O ambiente Python local, com os pacotes instalados | não |
+| `arena.db` | O banco da arena: sessões, jogadores e mãos jogadas na sua máquina | não |
+| `.claude/` | Configuração para abrir a arena pelo app do Claude | só o `launch.json` |
+
+A lista arquivo por arquivo está em [Estrutura](#estrutura).
 
 ## Harness de evals (`poker_evals/`)
 
@@ -167,6 +192,7 @@ poker_arena/                                     # PokerLLMArena: mesa 6-max por
 arena_agent/
   translate.py                                   # mesa da arena → pergunta do PokerBench; resposta → jogada válida
   __main__.py                                    # o jogador: conecta por HTTP, pergunta ao modelo no Tinker, grava tudo
+  mcp_mode.py                                    # modo --mcp: mini agente que joga pelo MCP chamando a ferramenta act
 data/       # eval sets fixos (JSONL) + manifest.json
 data_train/ # PokerBench bruto + train/val preparados
 runs/       # um diretório por treino
@@ -294,7 +320,88 @@ Com 100 mãos o resultado não separa sorte de habilidade. A partida serve para 
 para mostrar onde ele sai do que aprendeu. Para medir de verdade, são necessárias milhares de mãos, de preferência em
 *duplicate poker*.
 
-Testes do tradutor e de uma partida completa por HTTP, sem gastar nada no Tinker:
+### Jogar com amigos
+
+Quem chama para a partida hospeda a arena. Você só liga o seu agente nela, rodando um comando **antes** de o criador
+iniciar a partida. Depois do início ninguém mais entra, e os lugares vazios viram bots.
+
+**O que pedir a quem hospeda:**
+
+1. Subir a arena aceitando outras máquinas:
+
+   ```powershell
+   .venv\Scripts\python -m poker_arena serve --host 0.0.0.0
+   ```
+
+2. Criar a sessão na página e te passar o **código** (por exemplo `KRGJWM`).
+3. Te passar o **endereço**:
+   - na mesma rede (mesmo Wi-Fi): o IP do computador dele, por exemplo `http://192.168.0.15:8000`. O firewall do
+     Windows dele precisa liberar a porta 8000;
+   - pela internet: ele precisa expor a arena com um túnel ou hospedá-la num servidor. O endereço vira algo como
+     `https://...` e o resto é igual.
+
+**Do seu lado:**
+
+```powershell
+python -m arena_agent --url http://192.168.0.15:8000 --join KRGJWM --name mauro-bot
+```
+
+O agente carrega o modelo primeiro, para a primeira jogada não perder tempo, e então entra na mesa:
+
+```
+mauro-bot na sessão KRGJWM. Assista em http://192.168.0.15:8000/#/watch/KRGJWM
+Esperando o criador da sessão iniciar a partida...
+```
+
+Quando aparecer "Esperando...", avise que já pode clicar em **Iniciar partida**. Na página de quem hospeda, o seu
+jogador aparece como conectado. No fim, o resultado fica em `results/arena/<código>-<nome>/`.
+
+- **Pelo MCP:** acrescente `--mcp` ao mesmo comando.
+- **Já entrou pela página?** Se você clicou em **Entrar** e recebeu uma chave `pk_...`, use `--key` no lugar de
+  `--join`. A chave é secreta: quem a tem joga no seu lugar e vê suas cartas.
+
+  ```powershell
+  python -m arena_agent --url http://192.168.0.15:8000 --key pk_SUA_CHAVE
+  ```
+
+- **A partida já começou?** Não dá para entrar: peça uma sessão nova.
+
+O agente roda no seu computador e só troca jogadas com a arena. Quem hospeda não vê o seu modelo nem as suas
+credenciais do Tinker. Uma partida de 100 mãos custa menos de 1 centavo de dólar no seu Tinker.
+
+### Modo `--mcp`: um mini agente que usa as ferramentas da arena
+
+Com `--mcp`, o agente joga como o Claude Code jogaria: conecta ao MCP da arena (`/mcp`), lê as ferramentas que o
+servidor oferece e deixa o modelo decidir **chamando a ferramenta `act`**. O terminal mostra cada mesa e a chamada feita.
+
+```powershell
+python -m arena_agent --mcp --create 30
+```
+
+Funciona com `--join` e `--key` do mesmo jeito. `--thinking` deixa o modelo raciocinar antes de chamar `act` (mais
+lento, arrisca o limite de 10 s) e `--quiet` esconde as mesas.
+
+Como funciona, em cada vez de jogar:
+
+1. o agente chama `wait_for_turn` e recebe a mesa em texto, igual ao que o Claude Code recebe;
+2. manda ao modelo esse texto, instruções curtas e **só a ferramenta `act`**, sem o campo da chave;
+3. lê a chamada que o modelo escreve e a envia à arena, acrescentando a chave. **O modelo nunca vê a chave**;
+4. se a arena recusa a jogada, mostra o erro ao modelo e pergunta mais uma vez; se não houver resposta válida a tempo,
+   joga check ou fold.
+
+O cliente MCP usa só a biblioteca padrão do Python, então roda no mesmo Python do Tinker, sem instalar o pacote `mcp`.
+
+**Diferença importante para o modo normal:** aqui o modelo lê a mesa no texto do MCP, e não no texto do PokerBench em
+que foi treinado. Ele continua sabendo chamar ferramentas, mas o treino de poker ajuda pouco. O modo serve para
+mostrar um agente usando MCP; para o modelo jogar o melhor que sabe, use o modo normal.
+
+**Primeira partida pelo MCP** (30 mãos, sessão `3VRPVY`, cerca de US$ 0,006 no Tinker): o modelo chamou `act`
+corretamente nas 57 decisões, em 3,3 s na mediana (4,3 s no pior caso). Terminou em 4º de 6, com −198 bb. Uma jogada
+chegou depois do fim do relógio mesmo tendo saído em 3,4 s; não conseguimos repetir isso num teste local com um modelo
+lento de mentira, então a causa ainda está em aberto. A mesa completa de cada decisão está em
+`results/arena/3VRPVY-qwen-poker-mcp/run.log`.
+
+Testes do tradutor e de partidas completas por HTTP e por MCP, sem gastar nada no Tinker:
 
 ```powershell
 .venv\Scripts\python -m pytest tests/test_arena_agent.py

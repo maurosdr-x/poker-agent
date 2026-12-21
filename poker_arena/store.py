@@ -1,4 +1,4 @@
-"""SQLite persistence: sessions, players (key hashes only) and finished hands."""
+"""SQLite persistence: sessions, players (key hashes only), finished hands and their decision logs."""
 from __future__ import annotations
 
 import json
@@ -29,6 +29,13 @@ CREATE TABLE IF NOT EXISTS hands (
     code TEXT NOT NULL REFERENCES sessions(code),
     number INTEGER NOT NULL,
     data TEXT NOT NULL,
+    PRIMARY KEY (code, number)
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS hand_logs (
+    code TEXT NOT NULL,
+    number INTEGER NOT NULL,
+    decisions TEXT NOT NULL,
+    equity TEXT,
     PRIMARY KEY (code, number)
 ) WITHOUT ROWID;
 """
@@ -73,11 +80,15 @@ class Store:
             self.db.execute("UPDATE sessions SET epoch = epoch + 1 WHERE code = ?", (code,))
         return self.db.execute("SELECT epoch FROM sessions WHERE code = ?", (code,)).fetchone()[0]
 
-    def save_hand(self, code, record, players, finished):
-        """Atomic: the hand, each player's counters ({seat, profit, timeouts, streak, away}) and the status."""
+    def save_hand(self, code, record, players, finished, decisions=None):
+        """Atomic: the hand, its decision log, each player's counters ({seat, profit, timeouts, streak, away})
+        and the status."""
         with self.db:
             self.db.execute("INSERT INTO hands (code, number, data) VALUES (?, ?, ?)",
-                            (code, record["hand"], json.dumps(record, separators=(",", ":"))))
+                            (code, record["hand"], _dumps(record)))
+            if decisions is not None:
+                self.db.execute("INSERT INTO hand_logs (code, number, decisions) VALUES (?, ?, ?)",
+                                (code, record["hand"], _dumps(decisions)))
             self.db.executemany("UPDATE players SET profit = :profit, timeouts = :timeouts, streak = :streak, "
                                 "away = :away WHERE code = :code AND seat = :seat",
                                 [{**p, "code": code} for p in players])
@@ -102,6 +113,26 @@ class Store:
                                (code, after, limit))
         return [json.loads(r[0]) for r in rows]
 
+    def hand_log(self, code, number) -> tuple[dict, list, list | None] | None:
+        """-> (public hand, decisions, equity or None if not computed yet); None if the hand is not saved.
+        Hands saved before decision logs existed have no decisions."""
+        row = self.db.execute("SELECT h.data, l.decisions, l.equity FROM hands h LEFT JOIN hand_logs l "
+                              "ON l.code = h.code AND l.number = h.number WHERE h.code = ? AND h.number = ?",
+                              (code, number)).fetchone()
+        if row is None:
+            return None
+        return json.loads(row[0]), json.loads(row[1] or "[]"), row[2] and json.loads(row[2])
+
+    def save_equity(self, code, number, equity):
+        with self.db:
+            self.db.execute("INSERT INTO hand_logs (code, number, decisions, equity) VALUES (?, ?, '[]', ?) "
+                            "ON CONFLICT (code, number) DO UPDATE SET equity = excluded.equity",
+                            (code, number, _dumps(equity)))
+
     def last_hand(self, code) -> dict | None:
         row = self.db.execute("SELECT data FROM hands WHERE code = ? ORDER BY number DESC LIMIT 1", (code,)).fetchone()
         return json.loads(row[0]) if row else None
+
+
+def _dumps(value) -> str:
+    return json.dumps(value, separators=(",", ":"))

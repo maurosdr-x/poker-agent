@@ -122,5 +122,60 @@ The public endpoints only show finished hands.
 ### Persistence
 SQLite: sessions, players (key hash), finished hands (JSON). On restart, a running session continues from the next unplayed hand.
 
+## Decision log and equity (history tab)
+
+The server records every decision of every hand: what the player received, what it sent, and how long it took.
+The log of a hand is saved in the same transaction as the hand and is only readable once the hand is finished
+(the secrecy invariant still holds). Hands played before this feature have `decisions: []`.
+
+### `GET /api/sessions/{code}/hands/{n}/log` (public)
+404 `hand_not_found` for a hand that is not finished (or does not exist). Response:
+```json
+{"hand": <public hand>, "decisions": [<decision>...], "equity": [<equity point>...]}
+```
+
+**decision** (in order; bots included; blinds are not decisions):
+```json
+{"decision_id": "h3-a11", "seat": 2, "name": "maria", "player": "agent",
+ "channel": "mcp", "street": "flop", "history_index": 9,
+ "pot": 650, "to_call": 200, "legal": {"fold": true, "check": false, "call": 200, "raise": {"min": 400, "max": 9750}},
+ "opened_ms": 5230, "delivered_ms": 40, "deliveries": 1,
+ "received": {"status": "your_turn", "...": "the exact turn response that was delivered"},
+ "received_text": "YOUR TURN. decision_id: ...",
+ "attempts": [{"ms": 3900, "action": "raise", "amount": 101, "result": "illegal", "message": "..."},
+              {"ms": 5100, "action": "call", "amount": null, "result": "accepted", "message": null}],
+ "result": {"street": "flop", "seat": 2, "position": "BB", "action": "call", "amount": 200, "all_in": false},
+ "timeout": false, "think_ms": 5100}
+```
+- `decision_id`: null for bots. `player`: `agent | bot`.
+- `channel`: how it was answered: `api`, `mcp`, `bot`, or `auto` (the server played: timeout or away).
+  For a timeout the channel stays the one that received it, `timeout` is true and `result` is the server's check/fold.
+- `history_index`: index of `result` in the hand's `history`.
+- `pot`, `to_call`, `legal`: the situation at the moment of the decision (same meaning as the turn state).
+- `opened_ms`: since the hand started. `delivered_ms`: from opening to first delivery; null if never delivered.
+  `deliveries`: how many times it was delivered (re-polls). Attempt `ms`: since first delivery (since opening if never delivered).
+- `received`: the first delivered turn response (for bots, the turn state they were given); null if never delivered.
+  `received_text`: the text an MCP agent got (first delivery), else null.
+- `attempts`: every action that arrived for this decision id while the hand was running, including illegal ones and
+  stale ones after a timeout (`result`: `accepted | illegal | stale`). `action`/`amount` are raw, as sent.
+- `think_ms`: `ms` of the accepted attempt; null for timeouts and auto play.
+
+**equity point** (in order): one before the first decision (after blinds), one after every non-blind action, one after each board deal
+(also during all-in runouts), and a final one with the showdown result.
+```json
+{"after": 9, "kind": "action", "street": "flop", "board": ["Qs","7h","2c"], "pot": 850,
+ "live": [true, false, true, false, false, false], "equity": [0.71, null, 0.29, null, null, null], "exact": true}
+```
+- `after`: history index of the last event included (null for the board-deal points; then `kind` is `deal`). `kind`: `start | action | deal | end`.
+- `equity[seat]`: probability of winning the pot at showdown, ties split, computed with ALL hole cards known (hindsight:
+  the players did not know them). Folded players are null; their cards are dead (removed from the deck).
+  One live player left = 1.0. The `end` point is the real result (pot share: 1, 0, or the split fraction).
+- `exact`: true when every remaining board was enumerated (flop on: at most 2 cards to come);
+  preflop uses Monte Carlo with 5000 samples, seeded by session code and hand number, so results are reproducible.
+- Computed on first request in a worker thread (never on the event loop) and cached in SQLite.
+
+### Page
+Home gets a fourth entry, **Histórico** (`#/history`, `#/history/CODE`, `#/history/CODE/N`).
+
 ## Files
-`engine.py` · `bots.py` · `client.py` · `__main__.py` · `store.py` · `server.py` · `mcp_server.py` · `static/index.html`
+`engine.py` · `bots.py` · `client.py` · `__main__.py` · `store.py` · `server.py` · `mcp_server.py` · `analysis.py` (equity) · `static/index.html`

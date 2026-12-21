@@ -135,3 +135,99 @@ def test_full_match_over_http(tmp_path):
     assert "pk_" not in (out / "decisions.jsonl").read_text(encoding="utf-8")
     me = next(r for r in summary["standings"] if r["name"] == "qwen-poker")
     assert me["profit"] / 100 == pytest.approx(summary["net_bb"], abs=0.06)
+
+
+# ---------------------------------------------------------------- modo --mcp
+
+from arena_agent.mcp_mode import McpClient, McpPlayer, model_tools, parse_tool_call, visible_text  # noqa: E402
+
+QWEN_CALL = """Top pair, I check.
+
+<tool_call>
+<function=act>
+<parameter=decision_id>
+h7-a12
+</parameter>
+<parameter=action>
+raise
+</parameter>
+<parameter=amount>
+650.0
+</parameter>
+</function>
+</tool_call><|im_end|>"""
+
+
+def test_parse_tool_call():
+    assert parse_tool_call(QWEN_CALL) == {"name": "act",
+                                          "arguments": {"decision_id": "h7-a12", "action": "raise", "amount": 650}}
+    assert parse_tool_call('<tool_call>{"name": "act", "arguments": {"action": "fold"}}</tool_call>') == \
+        {"name": "act", "arguments": {"action": "fold"}}
+    assert parse_tool_call("<think>hmm</think>raise 3") is None and parse_tool_call(None) is None
+    assert visible_text("<think>a b</think>\nTop pair.<tool_call>x</tool_call><|im_end|>") == "Top pair."
+
+
+def test_model_tools_hide_the_key():
+    tools = [{"name": "wait_for_turn", "inputSchema": {"properties": {"player_key": {}}, "required": ["player_key"]}},
+             {"name": "act", "description": "Play", "inputSchema": {"type": "object", "required": ["player_key", "action"],
+              "properties": {"player_key": {"type": "string", "maxLength": 200}, "action": {"enum": ["fold"]},
+                             "amount": {"anyOf": [{"type": "integer"}, {"type": "null"}], "default": None}}}}]
+    [act] = model_tools(tools)
+    params = act["function"]["parameters"]
+    assert act["function"]["name"] == "act" and "player_key" not in params["properties"]
+    assert params["required"] == ["action"] and params["properties"]["amount"] == {"type": "integer"}
+
+
+def mcp_match(tmp_path, model, hands=6):
+    pytest.importorskip("fastapi")
+    from poker_arena.__main__ import _Server
+
+    with _Server(str(tmp_path / "m.db"), 0) as server:
+        return run(server.url, model, create=hands, out_root=tmp_path, mcp=True, show=False), server.url
+
+
+def test_mcp_match_with_a_tool_calling_model(tmp_path):
+    seen = []
+
+    def model(messages, timeout):
+        seen.append(messages)
+        text = messages[-1]["content"]
+        legal = text.split("Legal: ")[1].split("\n")[0]
+        action = "check" if "check" in legal else "call" if "call" in legal else "fold"
+        decision = text.split("decision_id: ")[1].split()[0]
+        return (f"<tool_call>\n<function=act>\n<parameter=decision_id>\n{decision}\n</parameter>\n"
+                f"<parameter=action>\n{action}\n</parameter>\n</function>\n</tool_call>")
+
+    summary, _ = mcp_match(tmp_path, model)
+    assert summary["mode"] == "mcp" and summary["hands"] == 6
+    assert summary["decisions"] == len(seen) > 0 and summary["failed"] == 0 and summary["adjusted"] == 0
+    assert all("pk_" not in json.dumps(m) for m in seen)  # o modelo nunca vê a chave
+    out = next(tmp_path.glob("*-qwen-poker-mcp"))
+    assert "pk_" not in (out / "decisions.jsonl").read_text(encoding="utf-8")
+
+
+def test_mcp_bad_answers_fall_back_and_illegal_is_retried(tmp_path):
+    answers = iter(["raise 3", '<tool_call>{"name": "act", "arguments": {"action": "raise", "amount": 1}}</tool_call>'] * 200)
+
+    def model(messages, timeout):
+        return next(answers)
+
+    summary, _ = mcp_match(tmp_path, model, hands=3)
+    rows = [json.loads(x) for x in next(tmp_path.glob("*-mcp")).joinpath("decisions.jsonl").read_text(
+        encoding="utf-8").splitlines()]
+    assert summary["hands"] == 3 and all(r["failed"] for r in rows)
+    assert any("não chamou act" in r["adjusted"] for r in rows)
+    assert any("ILLEGAL" in r["adjusted"] for r in rows)
+
+
+def test_mcp_client_reads_the_server(tmp_path):
+    pytest.importorskip("fastapi")
+    from poker_arena.__main__ import _Server
+
+    with _Server(str(tmp_path / "c.db"), 0) as server:
+        client = McpClient(server.url + "/mcp")
+        client.initialize()
+        assert "wait_for_turn" in client.instructions
+        assert {t["name"] for t in client.list_tools()} == {"wait_for_turn", "act"}
+        text, error = client.call_tool("wait_for_turn", {"player_key": "pk_wrong"})
+        assert error and "Unknown player key" in text

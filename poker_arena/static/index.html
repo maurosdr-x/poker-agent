@@ -84,10 +84,12 @@ hr { border: 0; border-top: 1px solid var(--line); width: 100%; margin: .75rem 0
 .home h1 { font-size: clamp(2.4rem, 11vw, 5.4rem); letter-spacing: -.02em; }
 .home p { text-wrap: balance; color: var(--muted); margin-top: .9rem; max-width: 38rem; font-size: 1.1rem; }
 .deal { display: flex; justify-content: center; gap: clamp(.6rem, 2.5vw, 1.6rem); margin-top: clamp(2rem, 6vh, 3.5rem); width: 100%; }
-.deal a { position: relative; flex: 0 1 176px; aspect-ratio: 5 / 7; background: var(--bone); color: var(--ink); border-radius: 12px; text-decoration: none;
-  display: grid; place-items: center; font: 600 clamp(1.05rem, 4.6vw, 1.6rem) var(--slab); box-shadow: 0 10px 24px #0007; transition: transform .18s ease-out; }
-.deal a:nth-child(1) { transform: rotate(-4deg) translateY(6px); }
-.deal a:nth-child(3) { transform: rotate(4deg) translateY(6px); }
+.deal a { position: relative; flex: 0 1 168px; aspect-ratio: 5 / 7; background: var(--bone); color: var(--ink); border-radius: 12px; text-decoration: none;
+  display: grid; place-items: center; font: 600 clamp(.9rem, 3.9vw, 1.5rem) var(--slab); box-shadow: 0 10px 24px #0007; transition: transform .18s ease-out; }
+.deal a:nth-child(1) { transform: rotate(-5deg) translateY(10px); }
+.deal a:nth-child(2) { transform: rotate(-1.5deg); }
+.deal a:nth-child(3) { transform: rotate(1.5deg); }
+.deal a:nth-child(4) { transform: rotate(5deg) translateY(10px); }
 .deal a:hover, .deal a:focus-visible { transform: translateY(-8px); }
 .deal a:focus-visible { border-radius: 12px; }
 .deal i { position: absolute; font-style: normal; font-size: .95em; line-height: 1; text-align: center; left: 9%; top: 6%; }
@@ -232,6 +234,103 @@ details > summary { cursor: pointer; font-weight: 600; padding: .6rem 0; }
 .last { display: grid; gap: .6rem; }
 .minis { display: flex; gap: 4px; } .minis .card { --w: 26px; animation: none; }
 .last .shown { display: grid; gap: .45rem; } .last .shown > div { display: flex; align-items: center; gap: .6rem; }
+
+/* history */
+:root { --c0: #338ced; --c1: #e76624; --c2: #00a888; --c3: #d28e05; --c4: #e24d8b; --c5: #0aac23; }
+.small { font-size: .875rem; }
+h3 { margin: 0; font-size: 1rem; }
+.hands { list-style: none; border-top: 1px solid var(--line); max-width: 920px; }
+.hands a { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 7.5rem 13rem; gap: .15rem 1rem; align-items: baseline; padding: .65rem .5rem;
+  border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; min-height: 48px; }
+.hands a:hover { background: var(--room-2); }
+.hands .hn { font-family: var(--slab); font-weight: 600; }
+.hands .hw { overflow-wrap: anywhere; }
+.hands .hp, .hands .hh { color: var(--muted); }
+@media (max-width: 700px) {
+  .hands a { grid-template-columns: 4rem minmax(0, 1fr); padding-inline: .25rem; }
+  .hands .hp, .hands .hh { grid-column: 2; font-size: .875rem; }
+  .hands .hp { display: none; }
+  .hands .hh::before { content: attr(data-pot); }
+}
+.histbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 1.5rem; margin: .5rem 0 1rem; }
+.histbar .btn { padding-inline: .8rem; }
+.histbar svg { width: 16px; height: 16px; fill: currentColor; }
+@media (max-width: 600px) { .histbar .lbl { display: none; } .histbar .btn { min-width: 44px; } }
+.hist { display: grid; gap: 1.5rem; align-items: start; }
+.hist > *, .hist-side > * { min-width: 0; }
+.hist-main { display: grid; gap: .6rem; }
+.hist-main .controls { align-items: center; }
+.stepnum { min-width: 8.5rem; text-align: center; }
+.keys { text-align: center; }
+.hist-side { display: grid; gap: 1.25rem; align-content: start; }
+@media (min-width: 1000px) {
+  .hist { grid-template-columns: minmax(0, 1fr) 380px; column-gap: 2rem; }
+  .hist-main { grid-column: 1; grid-row: 1; }
+  .hist > .hist-chart { grid-column: 1; grid-row: 2; }
+  .hist-side { grid-column: 2; grid-row: 1 / span 2; }
+  .hist .felt-wrap { max-width: min(880px, calc((100vh - 250px) / .6)); }
+  .steplist { max-height: 30rem; overflow: auto; scrollbar-color: #655a6b transparent; scrollbar-width: thin; }
+}
+@media (max-width: 999px) {
+  .hist { gap: 1.25rem; }
+  .hist-side { display: contents; }
+  .hist-main { order: 0; } .hist-side > .notice { order: 1; } .detail { order: 2; } .hist > .hist-chart { order: 3; } .steps-wrap { order: 4; }
+  .keys { display: none; }
+}
+.steplist { list-style: none; border-top: 1px solid var(--line); position: relative; margin-top: .5rem; }
+.steplist button { width: 100%; display: grid; grid-template-columns: 1.7rem minmax(0, 1fr) auto; gap: .2rem .5rem; align-items: baseline; text-align: left;
+  font: inherit; font-size: .94rem; color: var(--text); background: none; border: 0; border-bottom: 1px solid var(--line); padding: .5rem .5rem .5rem .4rem; min-height: 44px; cursor: pointer; }
+.steplist button:hover { background: var(--room-2); }
+.steplist button[aria-current=step] { background: var(--room-2); box-shadow: inset 3px 0 0 var(--lamp); }
+.steplist button:focus-visible { outline-offset: -3px; }
+.steplist .sn { color: var(--muted); font-size: .8rem; }
+.steplist .sw { overflow-wrap: anywhere; }
+.steplist .sw .minis { display: inline-flex; vertical-align: middle; margin-left: .5rem; }
+.steplist .sw .minis .card { --w: 22px; }
+.steplist .se { text-align: right; font-weight: 600; }
+.steplist .se small { font-weight: 400; font-size: .8rem; }
+.steplist .sb { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: .3rem; }
+.badge { font-size: .75rem; font-weight: 600; line-height: 1.5; padding: 0 .4rem; border: 1px solid #54465a; border-radius: 4px; color: var(--bone-dim); white-space: nowrap; }
+.badge.warn { border-color: var(--down); color: var(--down); }
+.badge.ok { border-color: var(--up); color: var(--up); }
+.detail { display: grid; gap: .75rem; border: 1px solid var(--line); border-radius: 8px; padding: 1rem; background: #1b161f; }
+.detail h2 span { font-family: var(--sans); font-weight: 400; font-size: .95rem; }
+.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .3rem .9rem; margin: 0; font-size: .92rem; }
+.facts dt { color: var(--muted); } .facts dd { margin: 0; overflow-wrap: anywhere; }
+code { font: .85rem var(--mono); overflow-wrap: anywhere; }
+.attempts { list-style: none; display: grid; gap: .5rem; font-size: .92rem; }
+.attempts li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .55rem; }
+.attempts .msg { flex-basis: 100%; color: var(--down); font-size: .875rem; overflow-wrap: anywhere; }
+.detail .cmd { grid-template-columns: minmax(0, 1fr); } .detail .cmd .btn { justify-self: start; }
+.received > summary { padding-bottom: 0; }
+.received[open] > summary { margin-bottom: .75rem; }
+.eqlist { list-style: none; display: grid; gap: .25rem; }
+.eqlist li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: .55rem; align-items: center; }
+.eqlist i, .legend i, .tip i { display: block; width: 14px; height: 3px; border-radius: 2px; }
+.eqmove b, .odds b { font-weight: 700; }
+.hist-chart { display: grid; gap: .5rem; }
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; font-size: .875rem; color: var(--bone-dim); }
+.legend li { display: flex; align-items: center; gap: .4rem; }
+.plot { position: relative; min-width: 0; }
+.eq-svg { display: block; overflow: visible; touch-action: pan-y; cursor: crosshair; }
+.eq-svg .grid { stroke: #2b2431; stroke-width: 1; }
+.eq-svg .axis { stroke: #4a4150; stroke-width: 1; }
+.eq-svg .deal { stroke: #4a4150; stroke-width: 1; }
+.eq-svg .tick { fill: var(--muted); font: 11px var(--sans); font-variant-numeric: tabular-nums; }
+.eq-svg .series { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.eq-svg .mark { stroke: var(--room); stroke-width: 2; }
+.eq-svg .cursor { stroke: var(--lamp); stroke-width: 1.5; }
+.eq-svg .hover { stroke: var(--muted); stroke-width: 1; }
+.tip { position: absolute; top: 18px; z-index: 2; pointer-events: none; background: #100d13; border: 1px solid var(--line); border-radius: 6px;
+  padding: .45rem .6rem; font-size: .82rem; display: grid; gap: .15rem; max-width: 15rem; box-shadow: 0 6px 16px #0008; }
+.tip .tt { color: var(--muted); margin-bottom: .15rem; }
+.tip .tr { display: grid; grid-template-columns: 14px auto minmax(0, 1fr); gap: .45rem; align-items: center; }
+.tip .tr span { color: var(--bone-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eqtable .scroll { overflow: auto; max-height: 21rem; border: 1px solid var(--line); border-radius: 8px; }
+.eqtable table { border-collapse: collapse; font-size: .85rem; width: 100%; }
+.eqtable th, .eqtable td { padding: .3rem .6rem; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.eqtable th[scope=row], .eqtable thead th:first-child { text-align: left; font-weight: 400; color: var(--bone-dim); white-space: normal; min-width: 12rem; }
+.eqtable thead th { position: sticky; top: 0; background: var(--room-2); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -515,21 +614,22 @@ function buildFrames(hand) {
   let street = "preflop", dealt = false;
   const push = x => frames.push({ street, board: hand.board.slice(0, BOARD_N[street]), stack: [...stack], bet: [...bet], folded: [...folded],
     act: act.map(a => a && { ...a, old: a.street !== street }), pot: sum(put), actor: null, ...x });
-  const nextStreet = () => { street = STREETS[STREETS.indexOf(street) + 1]; bet.fill(0); push({ caption: STREET_PT[street] }); };
-  for (const { e, short, long } of annotate(hand.history)) {
+  // kind: start | action | deal | end; hi: index in hand.history of the action shown.
+  const nextStreet = () => { street = STREETS[STREETS.indexOf(street) + 1]; bet.fill(0); push({ kind: "deal", caption: STREET_PT[street] }); };
+  for (const [hi, { e, short, long }] of annotate(hand.history).entries()) {
     const posting = e.action.startsWith("post_");
-    if (!posting && !dealt) { dealt = true; push({ caption: "Blinds postados, cartas distribuídas" }); }
+    if (!posting && !dealt) { dealt = true; push({ kind: "start", caption: "Blinds postados, cartas distribuídas" }); }
     while (STREETS.indexOf(street) < STREETS.indexOf(e.street)) nextStreet();
     const add = e.action === "raise" ? e.amount - bet[e.seat] : e.amount || 0;
     stack[e.seat] -= add; bet[e.seat] += add; put[e.seat] += add;
     if (e.action === "fold") folded[e.seat] = true;
     act[e.seat] = { text: short, street };
-    if (!posting) push({ actor: e.seat, caption: name(e.seat) + " " + long });
+    if (!posting) push({ kind: "action", hi, actor: e.seat, caption: name(e.seat) + " " + long });
   }
   while (street !== "river" && BOARD_N[street] < hand.board.length) nextStreet(); // all-in runout
   const [top, second] = [...put].sort((a, b) => b - a); // the uncalled part of the top bet goes back
   bet.fill(0);
-  push({ end: true, stack: hand.net.map(n => STACK + n), pot: sum(put) - (top - second),
+  push({ kind: "end", end: true, stack: hand.net.map(n => STACK + n), pot: sum(put) - (top - second),
     caption: (hand.winners.length > 1 ? "Ganham: " : "Ganha: ") + list(hand.winners.map(s => name(s) + " (" + signed(hand.net[s]) + ")")) });
   return frames;
 }
@@ -624,7 +724,8 @@ const screens = {};
 screens.home = () => {
   const c = (href, label, suit, red) => h("a", { href }, [0, 1].map(() => h("i", { "aria-hidden": "true", class: red && "red" }, suit)), label);
   return { cls: "home", el: [h("h1", { tabindex: "-1" }, "PokerLLMArena"), h("p", null, "Agents de IA disputam No-Limit Hold'em em mesa de seis, e você acompanha."),
-    h("nav", { class: "deal", "aria-label": "Começar" }, c("#/create", "Criar", "♠"), c("#/join", "Entrar", "♥", true), c("#/watch", "Assistir", "♣"))] };
+    h("nav", { class: "deal", "aria-label": "Começar" }, c("#/create", "Criar", "♠"), c("#/join", "Entrar", "♥", true), c("#/watch", "Assistir", "♣"),
+      c("#/history", "Histórico", "♦", true))] };
 };
 
 function remember(r, name, stillHere) {
@@ -909,6 +1010,325 @@ screens.me = (code, signal) => {
   return { code, title: "Meu jogador", el: [waiting, stage, h("div", { style: "margin-top:1.5rem" }, help)] };
 };
 
+/* ---------- history: what every agent received and sent, and how P(vitória) moved ---------- */
+const CHANNEL = { api: "API", mcp: "MCP", bot: "bot", auto: "servidor" };
+const RESULT = { accepted: ["aceita", "ok"], illegal: ["ilegal", "warn"], stale: ["fora do prazo", "warn"] };
+const EQ_NOTE = "Calculada com todas as cartas, reveladas depois da mão: os agents não as conheciam. Valores com ≈ (pré-flop) são estimativas.";
+const pct = x => x == null ? "–" : x > 0 && x < .005 ? "<1%" : x < 1 && x > .995 ? ">99%" : Math.round(x * 100) + "%";
+const approx = (x, exact) => (exact === false && x != null && x > 0 && x < 1 ? "≈" : "") + pct(x);
+const pp = d => { const v = Math.round(d * 100); return (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v) + " p.p."; };
+const dur = ms => ms == null ? "–" : ms < 1000 ? Math.round(ms) + " ms" : nf.format(ms / 1000) + " s";
+const seatName = hand => seat => (hand.players.find(p => p.seat === seat) || {}).name || "assento " + (seat + 1);
+const badge = (text, kind) => h("span", { class: "badge" + (kind ? " " + kind : "") }, text);
+function legalText(l) {
+  if (!l) return "–";
+  const r = l.raise && (l.raise.min === l.raise.max ? bb(l.raise.min) : bb(l.raise.min) + "–" + bb(l.raise.max));
+  return [l.fold && "fold", l.check && "check", l.call != null && "call " + bb(l.call) + " bb", r && "raise " + r + " bb"].filter(Boolean).join(" · ") || "–";
+}
+const sentText = a => String(a.action) + (a.amount != null ? " " + JSON.stringify(a.amount) : "");
+
+function handSummary(hand) {
+  const frames = buildFrames(hand), last = hand.history[hand.history.length - 1], street = last ? last.street : "preflop";
+  const where = STREET_PT[street].toLowerCase(), shown = Object.keys(hand.showdown || {}).length > 1;
+  return { pot: frames[frames.length - 1].pot,
+    how: shown ? (street === "river" ? "Showdown" : "All-in no " + where + ", showdown") : "Acabou no " + where };
+}
+function handRow(code, hand) {
+  const x = handSummary(hand), name = seatName(hand);
+  const won = hand.winners.flatMap((s, i) => [i ? ", " : "", name(s) + " ", h("span", { class: "num " + tone(hand.net[s]) }, signed(hand.net[s]))]);
+  return h("li", null, h("a", { href: "#/history/" + code + "/" + hand.hand },
+    h("span", { class: "hn num" }, "Mão " + hand.hand), h("span", { class: "hw" }, won),
+    h("span", { class: "hp num" }, "Pote " + bb(x.pot) + " bb"), h("span", { class: "hh", "data-pot": "Pote " + bb(x.pot) + " bb · " }, x.how)));
+}
+
+/* The replay frames of a hand, each with its equity point and, for actions, the decision behind it. */
+function stepsOf(log) {
+  const pts = log.equity || [], byHi = new Map((log.decisions || []).map(d => [d.history_index, d]));
+  const point = f => pts.find(p => f.kind === "action" ? p.kind === "action" && p.after === f.hi
+    : f.kind === "deal" ? p.kind === "deal" && (p.board || []).length === f.board.length : p.kind === f.kind) || null;
+  return buildFrames(log.hand).map(f => ({ f, point: point(f), decision: f.kind === "action" ? byHi.get(f.hi) || null : null }));
+}
+// P(vitória) of a seat at a step; a folded seat has 0 from the fold on.
+const eqAt = (st, seat) => !st || !st.point ? null : st.point.equity[seat] != null ? st.point.equity[seat] : st.point.live && st.point.live[seat] === false ? 0 : null;
+
+function equityChart(signal, onPick) {
+  const NS = "http://www.w3.org/2000/svg";
+  const s = (tag, attrs, text) => {
+    const el = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    if (text != null) el.textContent = text;
+    return el;
+  };
+  const svg = s("svg", { class: "eq-svg", "aria-hidden": "true" }), tip = h("div", { class: "tip", hidden: true });
+  const legend = h("ul", { class: "legend", "aria-label": "Jogadores" }), plot = h("div", { class: "plot" }, svg, tip);
+  const tbl = h("div", { class: "eqtable" });
+  const el = h("section", { class: "hist-chart", "aria-labelledby": "eqh" }, h("h2", { id: "eqh" }, "P(vitória) ao longo da mão"),
+    h("p", { class: "muted small" }, EQ_NOTE), legend, plot,
+    h("details", null, h("summary", null, "Ver os valores em tabela"), tbl));
+  let hand = null, steps = [], cur = 0, hover = null;
+  const HGT = 220, M = { l: 42, r: 16, t: 26, b: 12 };
+  const geo = () => {
+    const W = plot.clientWidth, n = steps.length;
+    return { W, x: i => M.l + (n < 2 ? 0 : i * (W - M.l - M.r) / (n - 1)), y: v => M.t + (1 - v) * (HGT - M.t - M.b),
+      at: px => Math.max(0, Math.min(n - 1, Math.round((px - M.l) / Math.max(1, (W - M.l - M.r) / Math.max(1, n - 1))))) };
+  };
+  function draw() {
+    const { W, x, y } = geo();
+    if (!W || !steps.length) return;
+    svg.setAttribute("viewBox", `0 0 ${W} ${HGT}`); svg.setAttribute("width", W); svg.setAttribute("height", HGT);
+    const kids = [];
+    for (const v of [0, .25, .5, .75, 1]) {
+      kids.push(s("line", { x1: M.l, x2: W - M.r, y1: y(v), y2: y(v), class: v ? "grid" : "axis" }));
+      kids.push(s("text", { x: M.l - 8, y: y(v) + 4, class: "tick", "text-anchor": "end" }, v * 100 + "%"));
+    }
+    // Streets: preflop at the start, a hairline at each board deal.
+    const gap = (W - M.l - M.r) / Math.max(1, steps.length - 1), short = gap < 34;
+    kids.push(s("text", { x: M.l, y: 12, class: "tick" }, "Pré-flop"));
+    steps.forEach((st, i) => {
+      if (st.f.kind !== "deal") return;
+      kids.push(s("line", { x1: x(i), x2: x(i), y1: M.t - 6, y2: HGT - M.b, class: "deal" }));
+      kids.push(s("text", { x: x(i), y: 12, class: "tick", "text-anchor": x(i) > W - 40 ? "end" : "middle" }, short ? STREET_PT[st.f.street][0] : STREET_PT[st.f.street]));
+    });
+    const line = (i, cls) => s("line", { x1: x(i), x2: x(i), y1: M.t - 6, y2: HGT - M.b, class: cls });
+    if (hover != null && hover !== cur) kids.push(line(hover, "hover"));
+    kids.push(line(cur, "cursor"));
+    // One line per seat; it ends where the player folds (no point after that), with a dot.
+    const dots = [];
+    for (let seat = 0; seat < SEATS; seat++) {
+      const vals = steps.map(st => st.point ? st.point.equity[seat] : null);
+      let d = "", pen = false, lastI = -1;
+      vals.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1); pen = true; lastI = i; });
+      if (!d) continue;
+      kids.push(s("path", { d, class: "series", style: `stroke: var(--c${seat})` }));
+      if (lastI < steps.length - 1) dots.push(s("circle", { cx: x(lastI), cy: y(vals[lastI]), r: 3.5, class: "mark", style: `fill: var(--c${seat})` }));
+      if (vals[cur] != null) dots.push(s("circle", { cx: x(cur), cy: y(vals[cur]), r: 4.5, class: "mark", style: `fill: var(--c${seat})` }));
+    }
+    kids.push(...dots);
+    svg.replaceChildren(...kids);
+  }
+  function showTip(i) {
+    const { W, x } = geo(), st = steps[i], name = seatName(hand);
+    if (!st || !st.point) { tip.hidden = true; return; }
+    const rows = st.point.equity.map((v, seat) => ({ v, seat })).filter(r => r.v != null).sort((a, b) => b.v - a.v);
+    tip.replaceChildren(h("div", { class: "tt" }, (i + 1) + ". " + st.f.caption),
+      ...rows.map(r => h("div", { class: "tr" }, h("i", { style: `background: var(--c${r.seat})` }), h("b", { class: "num" }, approx(r.v, st.point.exact)), h("span", null, name(r.seat)))));
+    tip.hidden = false;
+    const left = x(i) + 14, w = tip.offsetWidth;
+    tip.style.left = (left + w > W ? Math.max(0, x(i) - 14 - w) : left) + "px";
+  }
+  svg.addEventListener("pointermove", ev => {
+    if (!steps.length) return;
+    const i = geo().at(ev.clientX - svg.getBoundingClientRect().left);
+    if (i !== hover) { hover = i; draw(); showTip(i); }
+  });
+  svg.addEventListener("pointerleave", () => { hover = null; tip.hidden = true; draw(); });
+  svg.addEventListener("click", ev => onPick(geo().at(ev.clientX - svg.getBoundingClientRect().left)));
+  const ro = new ResizeObserver(() => draw()); ro.observe(plot); signal.addEventListener("abort", () => ro.disconnect());
+  return { el,
+    set(hd, st) {
+      hand = hd; steps = st;
+      const name = seatName(hand), seats = [...Array(SEATS).keys()].filter(i => st.some(x => x.point && x.point.equity[i] != null));
+      legend.replaceChildren(...seats.map(i => h("li", null, h("i", { style: `background: var(--c${i})` }), name(i))));
+      tbl.replaceChildren(h("div", { class: "scroll", tabindex: "0", role: "region", "aria-label": "Tabela de P(vitória)" }, h("table", null,
+        h("thead", null, h("tr", null, h("th", { scope: "col" }, "Passo"), seats.map(i => h("th", { scope: "col" }, name(i))))),
+        h("tbody", null, st.map((x, k) => h("tr", null, h("th", { scope: "row" }, (k + 1) + ". " + x.f.caption),
+          seats.map(i => h("td", { class: "num" }, x.point ? approx(x.point.equity[i], x.point.exact) : "–"))))))));
+      draw();
+    },
+    cursor(i) { cur = i; draw(); if (hover != null) showTip(hover); } };
+}
+
+function stepRow(hand, steps, i, pick) {
+  const st = steps[i], f = st.f, d = st.decision, name = seatName(hand);
+  let main, side = null;
+  const badges = [];
+  if (f.kind === "action") {
+    const e = hand.history[f.hi], before = eqAt(steps[i - 1], e.seat), after = eqAt(st, e.seat);
+    main = [h("strong", null, name(e.seat)), " ", h("span", { class: "muted" }, e.position), " " + (f.act[e.seat] ? f.act[e.seat].text : e.action)];
+    if (after != null) side = [approx(after, st.point.exact), before != null && h("small", { class: tone(Math.round((after - before) * 100)) }, " " + pp(after - before))];
+    if (d) {
+      badges.push(badge(CHANNEL[d.channel] || String(d.channel)));
+      if (d.timeout) badges.push(badge("tempo esgotado", "warn"));
+      const bad = (d.attempts || []).filter(a => a.result === "illegal").length, late = (d.attempts || []).filter(a => a.result === "stale").length;
+      if (bad) badges.push(badge(plural(bad, "tentativa ilegal", "tentativas ilegais"), "warn"));
+      if (late) badges.push(badge(plural(late, "resposta atrasada", "respostas atrasadas"), "warn"));
+    }
+  } else if (f.kind === "deal") main = [h("strong", null, STREET_PT[f.street]), h("span", { class: "minis" }, f.board.map(card))];
+  else if (f.kind === "start") main = h("span", { class: "muted" }, "Blinds postados, cartas distribuídas");
+  else main = [h("strong", null, "Fim. "), f.caption];
+  const b = h("button", { type: "button", onclick: () => pick(i) }, h("span", { class: "sn num" }, String(i + 1)), h("span", { class: "sw" }, main),
+    h("span", { class: "se num" }, side), badges.length ? h("span", { class: "sb" }, badges) : null);
+  return h("li", null, b);
+}
+
+function detailView(hand, steps, i) {
+  const st = steps[i], f = st.f, d = st.decision, name = seatName(hand), out = [];
+  const fact = (k, ...v) => [h("dt", null, k), h("dd", null, ...v)];
+  if (f.kind !== "action") {
+    const title = f.kind === "start" ? "Início da mão" : f.kind === "deal" ? STREET_PT[f.street] + " na mesa" : "Resultado";
+    out.push(h("h2", null, title));
+    if (f.kind === "end") out.push(h("p", null, f.caption));
+    const p = st.point;
+    if (p) {
+      const rows = p.equity.map((v, seat) => ({ v, seat })).filter(r => r.v != null).sort((a, b) => b.v - a.v);
+      out.push(h("p", { class: "muted" }, f.kind === "end" ? "Parte do pote de cada um:" : "P(vitória) de cada um neste momento:"),
+        h("ul", { class: "eqlist" }, rows.map(r => h("li", null, h("i", { style: `background: var(--c${r.seat})` }), h("span", null, name(r.seat)), h("b", { class: "num" }, approx(r.v, p.exact))))));
+    } else out.push(h("p", { class: "muted" }, "Sem dados de P(vitória) para este passo."));
+    return out;
+  }
+  const e = hand.history[f.hi], seat = e.seat, prev = steps[i - 1];
+  out.push(h("h2", null, name(seat), h("span", { class: "muted" }, " · " + e.position + " · " + STREET_PT[e.street])), h("p", null, f.caption));
+  // Equity before and after, and the price of calling.
+  const before = eqAt(prev, seat), after = eqAt(st, seat), exact = prev && prev.point ? prev.point.exact : true;
+  if (before != null || after != null) out.push(h("p", { class: "eqmove" }, "P(vitória) ", h("b", { class: "num" }, approx(before, exact)), " → ",
+    h("b", { class: "num" }, e.action === "fold" ? "0% (desistiu)" : approx(after, st.point && st.point.exact)),
+    before != null && after != null ? h("span", { class: "num " + tone(Math.round((after - before) * 100)) }, " (" + pp(after - before) + ")") : null));
+  const pot = d ? d.pot : prev.f.pot, toCall = d ? d.to_call : Math.min(Math.max(...prev.f.bet) - prev.f.bet[seat], prev.f.stack[seat]);
+  if ((e.action === "call" || e.action === "fold") && toCall > 0) {
+    const need = toCall / (pot + toCall);
+    out.push(h("p", { class: "odds" }, "Pagar " + bb(toCall) + " bb num pote de " + bb(pot) + " bb exigia ", h("b", { class: "num" }, pct(need)),
+      " de P(vitória); " + (e.action === "call" ? "pagou com " : "desistiu com "), h("b", { class: "num" }, approx(before, exact)), "."));
+  }
+  if (!d) { out.push(h("p", { class: "muted" }, "Sem registro desta decisão.")); return out; }
+  out.push(h("dl", { class: "facts" },
+    fact("Canal", CHANNEL[d.channel] || String(d.channel), d.player === "bot" && d.channel !== "bot" ? " (bot)" : ""),
+    fact("Pote", h("span", { class: "num" }, bb(d.pot) + " bb")), fact("Para pagar", h("span", { class: "num" }, bb(d.to_call) + " bb")),
+    fact("Ações legais", legalText(d.legal)),
+    fact("Tempo de pensar", h("span", { class: "num" }, d.think_ms != null ? dur(d.think_ms) : "–")),
+    fact("Entrega", d.delivered_ms == null ? "nunca foi entregue" : h("span", { class: "num" }, "após " + dur(d.delivered_ms) +
+      (d.deliveries > 1 ? ", " + d.deliveries + " entregas" : ""))),
+    fact("Tempo esgotado", d.timeout ? h("span", { class: "down" }, "sim, o servidor jogou " + (e.action === "check" ? "check" : "fold")) : "não"),
+    d.decision_id ? fact("decision_id", h("code", null, d.decision_id)) : null));
+  const atts = d.attempts || [];
+  out.push(h("h3", null, "O que enviou"), atts.length && atts.some(a => a.amount != null) ? h("p", { class: "muted small" }, "Exatamente como chegou: amount em fichas (1 bb = " + BB + ").") : null,
+    atts.length ? h("ol", { class: "attempts" }, atts.map(a => {
+    const [label, kind] = RESULT[a.result] || [String(a.result), "warn"];
+    return h("li", null, h("span", { class: "num muted" }, dur(a.ms)), h("code", null, sentText(a)), badge(label, kind),
+      a.message ? h("span", { class: "msg" }, String(a.message)) : null);
+  })) : h("p", { class: "muted" }, "Nada chegou para esta decisão."));
+  const rec = [];
+  if (d.received) { const j = JSON.stringify(d.received, null, 2); rec.push(h("div", { class: "cmd" }, h("span", { class: "muted" }, "JSON do turno"), h("pre", { tabindex: "0", role: "region", "aria-label": "JSON recebido" }, j), copyButton("Copiar", () => j))); }
+  if (d.received_text) { const t = String(d.received_text); rec.push(h("div", { class: "cmd" }, h("span", { class: "muted" }, "Texto do MCP"), h("pre", { class: "wrap", tabindex: "0", role: "region", "aria-label": "Texto recebido pelo MCP" }, t), copyButton("Copiar", () => t))); }
+  out.push(h("details", { class: "received" }, h("summary", null, "O que recebeu"), rec.length ? h("div", { class: "stack", style: "gap:1rem" }, rec)
+    : h("p", { class: "muted" }, "Esta decisão nunca foi entregue: o servidor jogou sozinho.")));
+  return out;
+}
+
+screens.history = (code, signal, extra) => {
+  if (!code) return historyForm();
+  const n = Number(extra);
+  return extra && Number.isInteger(n) && n >= 1 ? historyHand(code, n, signal) : historyList(code, signal);
+};
+function historyForm(value, error) {
+  const code = codeField(value);
+  const form = makeForm([code], "Abrir histórico", () => badCode(code), async stillHere => {
+    const c = cleanCode(code.input.value); await api("/api/sessions/" + c);
+    if (!stillHere()) return;
+    if (location.hash === "#/history/" + c) render(); else go("#/history/" + c);
+  });
+  if (error) form.querySelector(".error").textContent = error;
+  return { cls: "narrow", title: "Histórico", el: [head("Histórico de uma partida", "Cada mão terminada, passo a passo: o que cada agent recebeu, o que mandou e como a P(vitória) mudou."), form] };
+}
+function historyList(code, signal) {
+  const sub = h("p", { class: "muted" }), ol = h("ol", { class: "hands", "aria-label": "Mãos terminadas" }), empty = h("p", { class: "muted", hidden: true });
+  const live = h("a", { class: "btn", href: "#/watch/" + code, hidden: true }, "Assistir ao vivo");
+  let after = 0;
+  poll(signal, async () => {
+    const s = await api("/api/sessions/" + code, { signal });
+    for (;;) {
+      const r = await api("/api/sessions/" + code + "/hands?after=" + after + "&limit=100", { signal });
+      if (signal.aborted) return false;
+      ol.append(...r.hands.map(x => handRow(code, x)));
+      if (r.hands.length) after = r.hands[r.hands.length - 1].hand;
+      if (r.hands.length < 100) break;
+    }
+    const done = s.status === "finished";
+    setText(sub, s.status === "lobby" ? "A partida ainda não começou." : plural(after, "mão terminada", "mãos terminadas") + " de " + s.hands_total + ". " +
+      (done ? "Partida encerrada" + (champions(s) ? ": " + champions(s) : "") + "." : "A lista cresce sozinha enquanto a partida corre."));
+    live.hidden = done; empty.hidden = after > 0;
+    setText(empty, s.status === "lobby" ? "As mãos aparecem aqui quando terminam." : "Nenhuma mão terminou ainda.");
+    if (!done) await sleep(3000, signal);
+    return !done;
+  }, e => fail(historyForm(code, friendly(e))));
+  return { code, title: "Histórico", el: [h("div", { class: "head" }, h("h1", { tabindex: "-1" }, "Histórico"), sub, h("div", { class: "row" }, live)), empty, ol] };
+}
+function historyHand(code, n, signal) {
+  const bar = handBar(), tbl = table(), caption = h("p", { class: "caption", role: "status" });
+  const prevH = h("button", { type: "button", class: "btn", disabled: n <= 1, "aria-label": "Mão anterior", title: "Mão anterior",
+    onclick: () => go("#/history/" + code + "/" + (n - 1)) }, icon("M3 3h2.5v12H3zM15 3v12L6.5 9z"), h("span", { class: "lbl" }, "Mão anterior"));
+  const nextH = h("button", { type: "button", class: "btn", disabled: true, "aria-label": "Próxima mão", title: "Próxima mão",
+    onclick: () => go("#/history/" + code + "/" + (n + 1)) }, h("span", { class: "lbl" }, "Próxima mão"), icon("M12.5 3H15v12h-2.5zM3 3v12l8.5-6z"));
+  const stepPrev = h("button", { type: "button", class: "btn", "aria-label": "Passo anterior", title: "Passo anterior (←)", onclick: () => select(idx - 1) }, icon("M13 3v12L4 9z"));
+  const stepNext = h("button", { type: "button", class: "btn", "aria-label": "Próximo passo", title: "Próximo passo (→)", onclick: () => select(idx + 1) }, icon("M5 3v12l9-6z"));
+  const stepNum = h("span", { class: "stepnum num" });
+  const list = h("ol", { class: "steplist", "aria-label": "Passos da mão" }), detail = h("section", { class: "detail", "aria-label": "Passo escolhido" });
+  const note = h("p", { class: "notice", hidden: true }, "Esta mão foi jogada antes do registro de decisões: há mesa e P(vitória), mas não o que os agents receberam e mandaram.");
+  const chart = equityChart(signal, i => select(i));
+  const body = h("div", { class: "hist", hidden: true },
+    h("div", { class: "hist-main" }, tbl.el, caption, h("div", { class: "controls" }, stepPrev, stepNum, stepNext),
+      h("p", { class: "muted small keys" }, "Use as setas ← → do teclado para andar pelos passos.")),
+    chart.el,
+    h("div", { class: "hist-side" }, note, detail, h("section", { class: "steps-wrap", "aria-labelledby": "sth" }, h("h2", { id: "sth" }, "Passos"), list)));
+  const msg = h("div", null, h("p", { class: "muted" }, "Carregando a mão " + n + "…"));
+  bar.update(n, "…", null);
+  let s = null, hand = null, steps = [], idx = 0;
+  function select(i, focus) {
+    if (!steps.length) return;
+    idx = Math.max(0, Math.min(steps.length - 1, i));
+    const st = steps[idx];
+    bar.update(hand.hand, s.hands_total, st.f.street); tbl.update(frameModel(hand, st.f)); setText(caption, st.f.caption);
+    setText(stepNum, "Passo " + (idx + 1) + " de " + steps.length);
+    stepPrev.disabled = idx === 0; stepNext.disabled = idx === steps.length - 1;
+    [...list.children].forEach((li, k) => { const b = li.firstChild; if (k === idx) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+    const row = list.children[idx];
+    if (list.scrollHeight > list.clientHeight) {
+      const top = row.offsetTop, bottom = top + row.offsetHeight;
+      if (top < list.scrollTop) list.scrollTop = top; else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
+    }
+    if (focus) row.firstChild.focus({ preventScroll: list.scrollHeight > list.clientHeight });
+    detail.replaceChildren(...detailView(hand, steps, idx).filter(x => x != null)); chart.cursor(idx);
+  }
+  const onKey = ev => {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey || !steps.length || ev.target.closest("input, textarea, pre, .scroll")) return;
+    const inList = list.contains(ev.target), k = ev.key;
+    const to = k === "ArrowRight" || (inList && k === "ArrowDown") ? idx + 1 : k === "ArrowLeft" || (inList && k === "ArrowUp") ? idx - 1
+      : inList && k === "Home" ? 0 : inList && k === "End" ? steps.length - 1 : null;
+    if (to == null) return;
+    ev.preventDefault(); select(to, inList);
+  };
+  document.addEventListener("keydown", onKey); signal.addEventListener("abort", () => document.removeEventListener("keydown", onKey));
+  const pending = text => { msg.replaceChildren(h("p", { class: "notice" }, text)); };
+  poll(signal, async () => {
+    s = await api("/api/sessions/" + code, { signal });
+    if (signal.aborted) return false;
+    nextH.disabled = n >= s.hands_played;
+    if (!hand) bar.update(n, s.hands_total, null);
+    if (!hand && n > s.hands_played) {
+      if (s.status === "finished" || n > s.hands_total) { pending("Esta sessão não tem a mão " + n + "."); return false; }
+      pending("A mão " + n + " ainda não terminou. Ela aparece aqui sozinha quando acabar."); await sleep(2000, signal); return true;
+    }
+    if (!hand) {
+      let log;
+      try { log = await api("/api/sessions/" + code + "/hands/" + n + "/log", { signal }); }
+      catch (e) {
+        if (!(e instanceof ApiError) || e.status !== 404) throw e;
+        if (e.code !== "hand_not_found") { pending("Este servidor ainda não guarda o registro das mãos."); return false; }
+        pending("A mão " + n + " ainda não terminou."); await sleep(2000, signal); return true;
+      }
+      if (signal.aborted) return false;
+      hand = log.hand; steps = stepsOf(log);
+      list.replaceChildren(...steps.map((_, i) => stepRow(hand, steps, i, k => select(k))));
+      note.hidden = !!(log.decisions && log.decisions.length);
+      msg.replaceChildren(); body.hidden = false;
+      chart.set(hand, steps); select(0);
+    }
+    if (s.status === "finished") return false;
+    await sleep(4000, signal); return true;
+  }, e => fail(historyForm(code, friendly(e))));
+  return { code, title: "Mão " + n + " · Histórico", el: [h("div", { class: "histbar" }, bar.el,
+    h("nav", { class: "row", "aria-label": "Mãos" }, h("a", { class: "btn", href: "#/history/" + code }, "Todas as mãos"), prevH, nextH)), msg, body] };
+}
+
 /* ---------- router ---------- */
 let scope = null, booted = false;
 function go(hash, replace) { if (replace) location.replace(hash); else location.hash = hash; }
@@ -920,11 +1340,12 @@ function fail(v) { scope.abort(); mount(v); } // a screen that cannot continue b
 function render() {
   if (scope) scope.abort();
   scope = new AbortController(); $conn.hidden = true;
-  const [route = "", rawCode = ""] = location.hash.replace(/^#\/?/, "").split("/");
-  const code = rawCode.toUpperCase(), bad = !CODE_RE.test(code);
+  const [route = "", rawCode = "", extra = ""] = location.hash.replace(/^#\/?/, "").split("/");
+  const code = rawCode.toUpperCase(), bad = !CODE_RE.test(code), badMsg = "O código tem 6 letras e números, como ABC234.";
   let name = Object.hasOwn(screens, route) ? route : "home";
   if (bad && ["keys", "lobby", "me"].includes(name)) name = "join";
-  const v = name === "watch" && code && bad ? watchForm(code, "O código tem 6 letras e números, como ABC234.") : screens[name](code, scope.signal);
+  const v = name === "watch" && code && bad ? watchForm(code, badMsg)
+    : name === "history" && code && bad ? historyForm(code, badMsg) : screens[name](code, scope.signal, extra);
   mount(v);
   document.title = (v.title ? v.title + " · " : "") + "PokerLLMArena";
   document.querySelector(".brand").style.visibility = name === "home" ? "hidden" : "";
