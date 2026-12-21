@@ -1,0 +1,108 @@
+{"situation": {"hole": "8h 6c", "board": "9h 6d 7d 5h Kc"}, "gold": 4, "gold_name": "straight", "id": "hand_category-0000", "task": "hand_category", "fp": "c87de2b8c9bba779"}
+{"situation": {"hole": "3s 6h", "board": "5c Jh 8h Qs 7c"}, "gold": 0, "gold_name": "high card", "id": "hand_category-0001", "task": "hand_category", "fp": "e22632768373f78c"}
+{"situation": {"hole": "Qh 3s", "board": "Ad 3c 6c Kh Td"}, "gold": 1, "gold_name": "pair", "id": "hand_category-0002", "task": "hand_category", "fp": "ec496e3ef06b2392"}
+{"situation": {"hole": "Ac 6d", "board": "5h Qh Kd 4s Qs"}, "gold": 1, "gold_name": "pair", "id": "hand_category-0003", "task": "hand_category", "fp": "06d7a7594d7fb4c1"}
+{"situation": {"hole": "2d 2h", "board": "Qd 2c 2s Kh Tc"}, "gold": 7, "gold_name": "four of a kind", "id": "hand_category-0004", "task": "hand_category", "fp": "408b9edb41c50564"}
+{"situation": {"hole": "6c Jh", "board": "Jd 4s Jc 3h Ts"}, "gold": 3, "gold_name": "three of a kind", "id": "hand_category-0005", "task": "hand_category", "fp": "1ef3cf90d5e7562d"}
+{"situation": {"hole": "6d 7s", "board": "6c 8h Jh 6h 6s"}, "gold": 7, "gold_name": "four of a kind", "id": "hand_category-0006", "task": "hand_category", "fp": "1cc54125ad9ce138"}
+{"situation": {"hole": "Qs Qh", "board": "7d 7h 9h Qd Qc"}, "gold": 7, "gold_name": "four of a kind", "id": "hand_category-0007", "task": "hand_category", "fp": "3ac67cd5e280c852"}
+{"situation": {"hole": "9s 3c", "board": "2s 8h Js 5s 4c"}, "gold": 0, "gold_name": "high card", "id": "hand_category-0008", "task": "hand_category", "fp": "b1cb3b52c9733649"}
+{"situation": {"hole": "Td Th", "board": "Ts 9s 5s Tc 5h"}, "gold": 7, "gold_name": "four of a kind", "id": "hand_category-0009", "task": "hand_category", "fp": "2ae11d2ec6047cfe"}
+{"situation": {"hole": "4d 6c", "board": "9h 9s 3d 4c Qd"}, "gold": 2, "gold_name": "two pair", "id": "hand_category-0010", "task": "hand_category", "fp": "17b770aa5155dd7a"}
+{"situation": {"hole": "9d Jh", "board": "8s 3c 6h Ad Ks"}, "gold": 0, "gold_name": "high card", "id": "hand_category-0011", "task": "hand_category", "fp": "525dc57b74c696bd"}
+{"situation": {"hole": "Qd 2h", "board": "3c 7c 6c 5c 4c"}, "gold": 8, "gold_name": "straight flush", "id": "hand_category-0012", "task": "hand_category", "fp": "c7b1cdebebe9fc4c"}
+{"situation": {"hole": "9s Qs", "board": "Qc Qh 3d 2d 8d"}, "gold": 3, "gold_name": "three of a kind", "id": "hand_category-0013", "task": "hand_category", "fp": "e0566865e1dfa1a3"}
+{"situation": {"hole": "2c Ac", "board": "7s 4c 5s Js 3c"}, "gold": 4, "gold_name": "straight", "id": "hand_category-0014", "task": "hand_category", "fp": "2124dd2025d6a8f4"}
+{"situation": {"hole": "4c Kh", "board": "6h Qh Th 3h 2c"}, "gold": 5, "gold_name": "flush", "id": "hand_category-0015", "task": "hand_category", "fp": "fc62dddc623aac68"}
+{"situation": {"hole": "8d Kc", "board": "Jd 8s Ks 8c 4s"}, "gold": 6, "gold_name": "full house", "id": "hand_category-0016", "task": "hand_category", "fp": "5c5ee7498844db18"}
+{"situation": {"hole": "Jh 5c", "board": "6c 7c 8c Kd 4c"}, "gold": 8, "gold_name": "straight flush", "id": "hand_category-0017", "task": "hand_category", "fp": "2737cdbcccdc428f"}
+{"situation": {"hole": "8s 7s", "board": "9c 5c Ts Js 9s"}, "gold": 8, "gold_name": "straight flush", "id": "hand_category-0018", "task": "hand_category", "fp": "47754b0263b3f36e"}
+{"situation": {"hole": "9c Qs", "board": "Js Qc 6d 9d Qh"}, "gold": 6, "gold_name": "full house", "id": "hand_category-0019", "task": "hand_category", "fp": "4ec026d369f9fd2f"}
+{"situation": {"hole": "4h 7d", "board": "2h 6h 3h 5h Qc"}, "gold": 8, "gold_name": "straight flush", "id": "hand_category-0020", "task": "hand_category", "fp": "7eefba76abd56ff6"}
+{"situation": {"hole": "4c 3c", "board": "9s Td Jh 3d 3s"}, "gold": 3, "gold_name": "three of a kind", "id": "hand_category-0021", "task": "hand_category", "fp": "ccb56703ba2049af"}
+{"situation": {"hole": "8d 4d", "board": "4c 4s 3d 4h Jd"}, "gold": 7, "gold_name": "four of a kind", "id": "hand_category-0022", "task": "hand_category", "fp": "68a18323a1d66492"}
+{"situation": {"hole": "9c Qc", "board": "9h Tc 8c As Jc"}, "gold": 8, "gold_name": "straight flush", "id": "hand_category-0023", "task": "hand_category", "fp": "a2a21b9ad8ef7141"}
+{"situation": {"hole": "Jh 8d", "board": "Jd Jc 4h 7s 8c"}, "gold": 6, "gold_name": "full house", "id": "hand_category-0024", "task": "hand_category", "fp": "687c15e13ce40f78"}
+{"situation": {"hole": "Qd Qc", "board": "3s 2d Jd Ad Tc"}, "gold": 1, "gold_name": "pair", "id": "hand_category-0025", "task": "hand_category", "fp": "f80d98c751495507"}
+{"situation": {"hole": "5c 7d", "board": "Td Js 9d 4c 2s"}, "gold": 0, "gold_name": "high card", "id": "hand_category-0026", "task": "hand_category", "fp": "d261126799fe61dc"}
+{"situation": {"hole": "Jc 8c", "board": "3h Th Ah 5s 8s"}, "gold": 1, "gold_name": "pair", "id": "hand_category-0027", "task": "hand_category", "fp": "2ba6cd9107268836"}
+{"situation": {"hole": "Qd Ks", "board": "Kd Kc Qs 2h Ac"}, "gold": 6, "gold_name": "full house", "id": "hand_category-0028", "task": "hand_category", "fp": "47efe428f4a3aefb"}
+{"situation": {"hole": "2d Qh", "board": "Ts 7h Td Qd 8s"}, "gold": 2, "gold_name": "two pair", "id": "hand_category-0029", "task": "hand_category", "fp": "47ea16c16c04527b"}
+{"situation": {"hole": "8c 3s", "board": "7s 4s 9s 5s 6s"}, "gold": 8, "gold_name": "straight flush", "id": "hand_category-0030", "task": "hand_category", "fp": "ad5d48856ecce62f"}
+{"situation": {"hole": "Ts 9s", "board": "6h 2s 2h 7s As"}, "gold": 5, "gold_name": "flush", "id": "hand_category-0031", "task": "hand_category", "fp": "0dd597c62c9ed73a"}
+{"situation": {"hole": "Jc Ad", "board": "2c 7c 6c Qc Qh"}, "gold": 5, "gold_name": "flush", "id": "hand_category-0032", "task": "hand_category", "fp": "8ee980fbcbf7767b"}
+{"situation": {"hole": "5d Qc", "board": "2d 9h 3d Ad 4d"}, "gold": 8, "gold_name": "straight flush", "id": "hand_category-0033", "task": "hand_category", "fp": "6366e88581a83276"}
+{"situation": {"hole": "Kc Qs", "board": "5s Td Ac Js Ts"}, "gold": 4, "gold_name": "straight", "id": "hand_category-0034", "task": "hand_category", "fp": "52396e080636307f"}
+{"situation": {"hole": "2h Tc", "board": "5s 4d 8c 5c 4s"}, "gold": 2, "gold_name": "two pair", "id": "hand_category-0035", "task": "hand_category", "fp": "be2da0bd107a3efe"}
+{"situation": {"hole": "2c 5d", "board": "7d 6s 4h 3h Qd"}, "gold": 4, "gold_name": "straight", "id": "hand_category-0036", "task": "hand_category", "fp": "d0ce1875b63cc977"}
+{"situation": {"hole": "9h Jd", "board": "7h 4h Ad 6h Qs"}, "gold": 0, "gold_name": "high card", "id": "hand_category-0037", "task": "hand_category", "fp": "ee6b1dd895b1d47c"}
+{"situation": {"hole": "9d 3c", "board": "5d 5s 7d 6h 8s"}, "gold": 4, "gold_name": "straight", "id": "hand_category-0038", "task": "hand_category", "fp": "56e37c5b7e0e993d"}
+{"situation": {"hole": "Ah 2s", "board": "Th 6h Qh Kh Jc"}, "gold": 5, "gold_name": "flush", "id": "hand_category-0039", "task": "hand_category", "fp": "24a004cc89d8c1ab"}
+{"situation": {"hole": "As 3h", "board": "3c Jd Qh 9h Tc"}, "gold": 1, "gold_name": "pair", "id": "hand_category-0040", "task": "hand_category", "fp": "5b760e3dccec6159"}
+{"situation": {"hole": "2d 2s", "board": "Th Jc 5c 5h Qs"}, "gold": 2, "gold_name": "two pair", "id": "hand_category-0041", "task": "hand_category", "fp": "f6065e928653fff4"}
+{"situation": {"hole": "5s Jc", "board": "4h 3h Ts 9c 7d"}, "gold": 0, "gold_name": "high card", "id": "hand_category-0042", "task": "hand_category", "fp": "3460cf8ab9a7b1f0"}
+{"situation": {"hole": "3s 8c", "board": "6h Ks 2c Qh Jd"}, "gold": 0, "gold_name": "high card", "id": "hand_category-0043", "task": "hand_category", "fp": "dac882e6195a632f"}
+{"situation": {"hole": "Kd Qc", "board": "Ks Th 4c Kc Kh"}, "gold": 7, "gold_name": "four of a kind", "id": "hand_category-0044", "task": "hand_category", "fp": "390fb71a746cbbc6"}
+{"situation": {"hole": "2c 9h", "board": "Kc 9s Qd 6h 7s"}, "gold": 1, "gold_name": "pair", "id": "hand_category-0045", "task": "hand_category", "fp": "41fc856fc8df3d0b"}
+{"situation": {"hole": "7d Ah", "board": "9d 8d Jd Td 6s"}, "gold": 8, "gold_name": "straight flush", "id": "hand_category-0046", "task": "hand_category", "fp": "10057534c744f705"}
+{"situation": {"hole": "6h 4h", "board": "8c 2d 9c 9d 9h"}, "gold": 3, "gold_name": "three of a kind", "id": "hand_category-0047", "task": "hand_category", "fp": "781a14aecef17d4a"}
+{"situation": {"hole": "4s 2h", "board": "Js 8s Qd Ad 3c"}, "gold": 0, "gold_name": "high card", "id": "hand_category-0048", "task": "hand_category", "fp": "2015647dd185cc17"}
+{"situation": {"hole": "4c Tc", "board": "5d 6s 9c Ks 3s"}, "gold": 0, "gold_name": "high card", "id": "hand_category-0049", "task": "hand_category", "fp": "2051b3ad25c83026"}
+{"situation": {"hole": "3c 6h", "board": "5s 8d 4c 2c 9c"}, "gold": 4, "gold_name": "straight", "id": "hand_category-0050", "task": "hand_category", "fp": "92eac668a1e00353"}
+{"situation": {"hole": "3h 6c", "board": "9c 3d 5d 3s 8c"}, "gold": 3, "gold_name": "three of a kind", "id": "hand_category-0051", "task": "hand_category", "fp": "d89633d03e3c132a"}
+{"situation": {"hole": "9h Kh", "board": "6h Ad 3c 3h 8h"}, "gold": 5, "gold_name": "flush", "id": "hand_category-0052", "task": "hand_category", "fp": "7391461ecc142af3"}
+{"situation": {"hole": "6c Jh", "board": "5h 4h 7h Ah 5c"}, "gold": 5, "gold_name": "flush", "id": "hand_category-0053", "task": "hand_category", "fp": "0971a8a6f6204d86"}
+{"situation": {"hole": "Ac Ah", "board": "Ad Qc 2h As Th"}, "gold": 7, "gold_name": "four of a kind", "id": "hand_category-0054", "task": "hand_category", "fp": "375406f70db42d71"}
+{"situation": {"hole": "4s 3c", "board": "5h Js 2d Jh 6h"}, "gold": 4, "gold_name": "straight", "id": "hand_category-0055", "task": "hand_category", "fp": "7d54dd146ee85d9c"}
+{"situation": {"hole": "9d 3c", "board": "Th 6s 9c 9h 9s"}, "gold": 7, "gold_name": "four of a kind", "id": "hand_category-0056", "task": "hand_category", "fp": "45697ba79255fca5"}
+{"situation": {"hole": "2c Ad", "board": "9c 8s 4h 4c 8d"}, "gold": 2, "gold_name": "two pair", "id": "hand_category-0057", "task": "hand_category", "fp": "72287ec2d0075c51"}
+{"situation": {"hole": "7h 2c", "board": "6h 5h Ac 8h 4s"}, "gold": 4, "gold_name": "straight", "id": "hand_category-0058", "task": "hand_category", "fp": "cd6af2460befa12a"}
+{"situation": {"hole": "Jd 2d", "board": "2c Ad 7c 2h Qh"}, "gold": 3, "gold_name": "three of a kind", "id": "hand_category-0059", "task": "hand_category", "fp": "1cfebc23dd0e2bc5"}
+{"situation": {"hole": "Js Jc", "board": "4d 2c 2h 2s 5s"}, "gold": 6, "gold_name": "full house", "id": "hand_category-0060", "task": "hand_category", "fp": "b308bdb913a0b62b"}
+{"situation": {"hole": "Jh Qs", "board": "2c Ah 5s 9c 3c"}, "gold": 0, "gold_name": "high card", "id": "hand_category-0061", "task": "hand_category", "fp": "71b6f6d6bf3363fa"}
+{"situation": {"hole": "Jd 2h", "board": "9s Qd Js 5c Qc"}, "gold": 2, "gold_name": "two pair", "id": "hand_category-0062", "task": "hand_category", "fp": "1e61e61b19fa74f1"}
+{"situation": {"hole": "5s 9s", "board": "6c 8d 5d 3c 9c"}, "gold": 2, "gold_name": "two pair", "id": "hand_category-0063", "task": "hand_category", "fp": "3a212903ec4f31fc"}
+{"situation": {"hole": "Qd Qc", "board": "2c Kc As Qh Ah"}, "gold": 6, "gold_name": "full house", "id": "hand_category-0064", "task": "hand_category", "fp": "27fbbb0d0d113065"}
+{"situation": {"hole": "Kc 6s", "board": "Ts Th Td 7d 7c"}, "gold": 6, "gold_name": "full house", "id": "hand_category-0065", "task": "hand_category", "fp": "1050e146abc3d6b7"}
+{"situation": {"hole": "9d 6c", "board": "7s 7d 7c 3s Qs"}, "gold": 3, "gold_name": "three of a kind", "id": "hand_category-0066", "task": "hand_category", "fp": "16e210e2bef1ef0e"}
+{"situation": {"hole": "8s Td", "board": "Ts Tc Kc Kd 5h"}, "gold": 6, "gold_name": "full house", "id": "hand_category-0067", "task": "hand_category", "fp": "b8ec24554301df20"}
+{"situation": {"hole": "5c 6c", "board": "7d 4d 2d 9c 3s"}, "gold": 4, "gold_name": "straight", "id": "hand_category-0068", "task": "hand_category", "fp": "c38a5a18f9913a01"}
+{"situation": {"hole": "4s 5s", "board": "8c 5d Qs 5c 5h"}, "gold": 7, "gold_name": "four of a kind", "id": "hand_category-0069", "task": "hand_category", "fp": "5ee063d382f2c086"}
+{"situation": {"hole": "Qh 9c", "board": "Qc 3c 8c 5s 2c"}, "gold": 5, "gold_name": "flush", "id": "hand_category-0070", "task": "hand_category", "fp": "f34e158d49c1a751"}
+{"situation": {"hole": "5s Jc", "board": "Th 7c Ts 7d 4c"}, "gold": 2, "gold_name": "two pair", "id": "hand_category-0071", "task": "hand_category", "fp": "4b2a3d229d220f18"}
+{"situation": {"hole": "6c 4d", "board": "2d Ks Ah Qh 9h"}, "gold": 0, "gold_name": "high card", "id": "hand_category-0072", "task": "hand_category", "fp": "e8469f602bb38a8a"}
+{"situation": {"hole": "9s 2c", "board": "7h Jh 4s 5s Jc"}, "gold": 1, "gold_name": "pair", "id": "hand_category-0073", "task": "hand_category", "fp": "65119e5925d0c5da"}
+{"situation": {"hole": "6c Qh", "board": "8s Ad 6h 3d 9d"}, "gold": 1, "gold_name": "pair", "id": "hand_category-0074", "task": "hand_category", "fp": "e4ec26d804d9fc13"}
+{"situation": {"hole": "8h 4h", "board": "4d 6h Qd 4s Ks"}, "gold": 3, "gold_name": "three of a kind", "id": "hand_category-0075", "task": "hand_category", "fp": "3f1e14c5ac9164b3"}
+{"situation": {"hole": "6d 4d", "board": "7d 3s 7h 3d 5d"}, "gold": 8, "gold_name": "straight flush", "id": "hand_category-0076", "task": "hand_category", "fp": "819112dc22592379"}
+{"situation": {"hole": "As 9c", "board": "3h 5h 6c 9h 8d"}, "gold": 1, "gold_name": "pair", "id": "hand_category-0077", "task": "hand_category", "fp": "964f93334bc881ba"}
+{"situation": {"hole": "9c 9d", "board": "Tc 6c Ad Jc 8c"}, "gold": 5, "gold_name": "flush", "id": "hand_category-0078", "task": "hand_category", "fp": "b9cfb0573dde354b"}
+{"situation": {"hole": "Tc 4c", "board": "Jc Qc 9c 4d 8c"}, "gold": 8, "gold_name": "straight flush", "id": "hand_category-0079", "task": "hand_category", "fp": "c519dd73d0f14487"}
+{"situation": {"hole": "2d 2h", "board": "2s Qd 6h 8c 2c"}, "gold": 7, "gold_name": "four of a kind", "id": "hand_category-0080", "task": "hand_category", "fp": "13d76233ca92df9b"}
+{"situation": {"hole": "Ah 7h", "board": "6h 5h Qh 4h 3h"}, "gold": 8, "gold_name": "straight flush", "id": "hand_category-0081", "task": "hand_category", "fp": "19afadc8fb613044"}
+{"situation": {"hole": "8h Td", "board": "8c 8d Jc 8s Kc"}, "gold": 7, "gold_name": "four of a kind", "id": "hand_category-0082", "task": "hand_category", "fp": "70bdb4891c71ac85"}
+{"situation": {"hole": "5d Ac", "board": "9s 8s Qd Jh Ts"}, "gold": 4, "gold_name": "straight", "id": "hand_category-0083", "task": "hand_category", "fp": "805791ddf364c256"}
+{"situation": {"hole": "Qd 7c", "board": "3c Td 6c 5c 4c"}, "gold": 8, "gold_name": "straight flush", "id": "hand_category-0084", "task": "hand_category", "fp": "bb0e152c90eafcd8"}
+{"situation": {"hole": "9d 3d", "board": "Qd Td 6d Qc 7h"}, "gold": 5, "gold_name": "flush", "id": "hand_category-0085", "task": "hand_category", "fp": "d70768df75198ddc"}
+{"situation": {"hole": "2s 5d", "board": "Js 2c 8c 3c 5c"}, "gold": 2, "gold_name": "two pair", "id": "hand_category-0086", "task": "hand_category", "fp": "9e7b0cf1f989a5ac"}
+{"situation": {"hole": "Kc Ad", "board": "7d 5s Jc As Th"}, "gold": 1, "gold_name": "pair", "id": "hand_category-0087", "task": "hand_category", "fp": "113941d84fc0a33e"}
+{"situation": {"hole": "3h Jh", "board": "Tc 9s 2c 5d 6s"}, "gold": 0, "gold_name": "high card", "id": "hand_category-0088", "task": "hand_category", "fp": "91af1199289f55f2"}
+{"situation": {"hole": "Th 9c", "board": "8s 8h Js 3s 8c"}, "gold": 3, "gold_name": "three of a kind", "id": "hand_category-0089", "task": "hand_category", "fp": "bc2113e652c3c5da"}
+{"situation": {"hole": "6s Kc", "board": "Td As 6d Ks 6h"}, "gold": 6, "gold_name": "full house", "id": "hand_category-0090", "task": "hand_category", "fp": "818d0cfa162aff91"}
+{"situation": {"hole": "5s Qs", "board": "Qc Ac Qh 8d 3s"}, "gold": 3, "gold_name": "three of a kind", "id": "hand_category-0091", "task": "hand_category", "fp": "e94da54a8e609ec8"}
+{"situation": {"hole": "Qc 6c", "board": "6h 3h As 7s 6d"}, "gold": 3, "gold_name": "three of a kind", "id": "hand_category-0092", "task": "hand_category", "fp": "879a6a1a22f7e0a6"}
+{"situation": {"hole": "2c 3c", "board": "Ac 3d 5c 2h 7c"}, "gold": 5, "gold_name": "flush", "id": "hand_category-0093", "task": "hand_category", "fp": "c7b394981b9eab86"}
+{"situation": {"hole": "4d 7h", "board": "Qs 3h 6d 2s 5h"}, "gold": 4, "gold_name": "straight", "id": "hand_category-0094", "task": "hand_category", "fp": "0563248e362af9a7"}
+{"situation": {"hole": "9h As", "board": "6h 9c 2s 8c 2d"}, "gold": 2, "gold_name": "two pair", "id": "hand_category-0095", "task": "hand_category", "fp": "332a4baf1848864e"}
+{"situation": {"hole": "Js Td", "board": "2d 3s 3c 4h 8s"}, "gold": 1, "gold_name": "pair", "id": "hand_category-0096", "task": "hand_category", "fp": "74149a1c0ecce595"}
+{"situation": {"hole": "6c 9d", "board": "Qc 6s 6h Th 3s"}, "gold": 3, "gold_name": "three of a kind", "id": "hand_category-0097", "task": "hand_category", "fp": "780d24b4f5d76781"}
+{"situation": {"hole": "Js As", "board": "2d Ac 5h 4c Jc"}, "gold": 2, "gold_name": "two pair", "id": "hand_category-0098", "task": "hand_category", "fp": "447cc1935a844c80"}
+{"situation": {"hole": "7c 5c", "board": "8d 2d Ac Tc 6c"}, "gold": 5, "gold_name": "flush", "id": "hand_category-0099", "task": "hand_category", "fp": "7b2dabeb873dc3b3"}
+{"situation": {"hole": "6h 4d", "board": "3s Tc 5d Qh 2s"}, "gold": 4, "gold_name": "straight", "id": "hand_category-0100", "task": "hand_category", "fp": "6c7ef4a808d80029"}
+{"situation": {"hole": "6d 6h", "board": "7h Ks Qd 3s 2s"}, "gold": 1, "gold_name": "pair", "id": "hand_category-0101", "task": "hand_category", "fp": "2d1d8cb9a2dae7ec"}
+{"situation": {"hole": "6s 5c", "board": "5s 7s 8s Qc Js"}, "gold": 5, "gold_name": "flush", "id": "hand_category-0102", "task": "hand_category", "fp": "b332f5cc76dc83d5"}
+{"situation": {"hole": "2h Kd", "board": "8s Qd 2d Kh 2s"}, "gold": 6, "gold_name": "full house", "id": "hand_category-0103", "task": "hand_category", "fp": "92267d0b4ab2de89"}
+{"situation": {"hole": "9d Ah", "board": "Ks 6d Kh Jd As"}, "gold": 2, "gold_name": "two pair", "id": "hand_category-0104", "task": "hand_category", "fp": "d275bfd6270793f9"}
+{"situation": {"hole": "7h 3d", "board": "7s 7c 6s Ks 7d"}, "gold": 7, "gold_name": "four of a kind", "id": "hand_category-0105", "task": "hand_category", "fp": "0b6a0ae6038766de"}
+{"situation": {"hole": "8d 9c", "board": "Js 8c 4h 8h Jh"}, "gold": 6, "gold_name": "full house", "id": "hand_category-0106", "task": "hand_category", "fp": "fc43fb2b6223c708"}
+{"situation": {"hole": "Ac Jd", "board": "Th Tc Td Kd Jh"}, "gold": 6, "gold_name": "full house", "id": "hand_category-0107", "task": "hand_category", "fp": "73bf089b512018ec"}

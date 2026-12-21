@@ -1,0 +1,485 @@
+{
+  "run": "qwen3.5-4b-base",
+  "created": "2026-12-16T00:00:36",
+  "agent": {
+    "agent": "tinker",
+    "model": "Qwen/Qwen3.5-4B",
+    "thinking": false,
+    "temperature": 0.0,
+    "max_tokens": 4096
+  },
+  "samples": 1,
+  "limit": null,
+  "datasets": {
+    "legality": "c82e38b3d580c777",
+    "hand_compare": "dfdaada4389198e0",
+    "hand_category": "de8fb61aa213c6d4",
+    "outs": "7adae67ff8047ad2",
+    "pot_odds": "dfdd6f176efcb9da",
+    "equity": "29c3df32c3071c28",
+    "pushfold": "b3a5818cd1cdd1f8",
+    "river_call": "7b398ccfe0b1e606"
+  },
+  "tasks": {
+    "legality": {
+      "level": 0,
+      "description": "Readable answer + legal action + valid bet size in random game states",
+      "main_metric": "valid",
+      "higher_is_better": true,
+      "metrics": {
+        "valid": {
+          "value": 0.86,
+          "lo": 0.8051000619915237,
+          "hi": 0.9013308137472852,
+          "n": 200
+        },
+        "strict_format": {
+          "value": 0.82,
+          "lo": 0.7608840628376157,
+          "hi": 0.8670544933746589,
+          "n": 200
+        },
+        "parsed": {
+          "value": 0.895,
+          "lo": 0.8448186177864638,
+          "hi": 0.9302930375380627,
+          "n": 200
+        },
+        "legal_type": {
+          "value": 0.875,
+          "lo": 0.8219846471534161,
+          "hi": 0.9138808484078432,
+          "n": 200
+        },
+        "size_ok_when_sizing": {
+          "value": 0.9166666666666666,
+          "lo": 0.7817298972308114,
+          "hi": 0.9712519107287082,
+          "n": 36
+        },
+        "answered": {
+          "value": 0.82,
+          "lo": 0.7608840628376157,
+          "hi": 0.8670544933746589,
+          "n": 200
+        },
+        "valid_answered": {
+          "value": 1.0,
+          "lo": 0.9771117529861488,
+          "hi": 1.0,
+          "n": 164
+        }
+      },
+      "errors": 0,
+      "truncated_rate": 0.22,
+      "mean_output_tokens": 2243.59
+    },
+    "hand_compare": {
+      "level": 1,
+      "description": "Which of two known hands wins on a complete board",
+      "main_metric": "accuracy",
+      "higher_is_better": true,
+      "metrics": {
+        "accuracy": {
+          "value": 0.75,
+          "lo": 0.6569535362992417,
+          "hi": 0.8245490599627573,
+          "n": 100
+        },
+        "strict_format": {
+          "value": 0.94,
+          "lo": 0.8752303146877748,
+          "hi": 0.9722142547333433,
+          "n": 100
+        },
+        "parsed": {
+          "value": 0.97,
+          "lo": 0.915479219195973,
+          "hi": 0.9897456617765851,
+          "n": 100
+        },
+        "answered": {
+          "value": 0.94,
+          "lo": 0.8752303146877748,
+          "hi": 0.9722142547333433,
+          "n": 100
+        },
+        "accuracy_answered": {
+          "value": 0.776595744680851,
+          "lo": 0.6824893271662207,
+          "hi": 0.8489819488554307,
+          "n": 94
+        }
+      },
+      "errors": 0,
+      "truncated_rate": 0.06,
+      "mean_output_tokens": 1797.65
+    },
+    "hand_category": {
+      "level": 1,
+      "description": "Name the best 5-card hand from 2 hole cards + 5 board cards (balanced over 9 categories)",
+      "main_metric": "accuracy",
+      "higher_is_better": true,
+      "metrics": {
+        "accuracy": {
+          "value": 0.8888888888888888,
+          "lo": 0.8157742465799382,
+          "hi": 0.9352879699834871,
+          "n": 108
+        },
+        "strict_format": {
+          "value": 0.9907407407407407,
+          "lo": 0.9494053063000247,
+          "hi": 0.9983636812681069,
+          "n": 108
+        },
+        "parsed": {
+          "value": 0.9907407407407407,
+          "lo": 0.9494053063000247,
+          "hi": 0.9983636812681069,
+          "n": 108
+        },
+        "acc[high card]": {
+          "value": 0.8333333333333334,
+          "lo": 0.5519636426153274,
+          "hi": 0.9530358523851776,
+          "n": 12
+        },
+        "acc[pair]": {
+          "value": 1.0,
+          "lo": 0.7574992425007574,
+          "hi": 1.0,
+          "n": 12
+        },
+        "acc[two pair]": {
+          "value": 0.9166666666666666,
+          "lo": 0.6461140782014047,
+          "hi": 0.9851352905492264,
+          "n": 12
+        },
+        "acc[three of a kind]": {
+          "value": 0.9166666666666666,
+          "lo": 0.6461140782014047,
+          "hi": 0.9851352905492264,
+          "n": 12
+        },
+        "acc[straight]": {
+          "value": 0.9166666666666666,
+          "lo": 0.6461140782014047,
+          "hi": 0.9851352905492264,
+          "n": 12
+        },
+        "acc[flush]": {
+          "value": 0.8333333333333334,
+          "lo": 0.5519636426153274,
+          "hi": 0.9530358523851776,
+          "n": 12
+        },
+        "acc[full house]": {
+          "value": 1.0,
+          "lo": 0.7574992425007574,
+          "hi": 1.0,
+          "n": 12
+        },
+        "acc[four of a kind]": {
+          "value": 0.9166666666666666,
+          "lo": 0.6461140782014047,
+          "hi": 0.9851352905492264,
+          "n": 12
+        },
+        "acc[straight flush]": {
+          "value": 0.6666666666666666,
+          "lo": 0.3906175873976139,
+          "hi": 0.8618821601026385,
+          "n": 12
+        },
+        "answered": {
+          "value": 0.9907407407407407,
+          "lo": 0.9494053063000247,
+          "hi": 0.9983636812681069,
+          "n": 108
+        },
+        "accuracy_answered": {
+          "value": 0.897196261682243,
+          "lo": 0.8252386663134316,
+          "hi": 0.9416214295350586,
+          "n": 107
+        }
+      },
+      "errors": 0,
+      "truncated_rate": 0.009259259259259259,
+      "mean_output_tokens": 758.7222222222222
+    },
+    "outs": {
+      "level": 1,
+      "description": "Count river cards that make you win, with both hands face up on the turn",
+      "main_metric": "accuracy",
+      "higher_is_better": true,
+      "metrics": {
+        "accuracy": {
+          "value": 0.09,
+          "lo": 0.04807199516388488,
+          "hi": 0.16226374696643667,
+          "n": 100
+        },
+        "within_1": {
+          "value": 0.2,
+          "lo": 0.1333659225590988,
+          "hi": 0.28883096192650237,
+          "n": 100
+        },
+        "mae": {
+          "value": 8.733333333333333,
+          "lo": 0.12095240810706898,
+          "hi": 17.345714258559596,
+          "n": 75
+        },
+        "parsed": {
+          "value": 0.75,
+          "lo": 0.6569535362992417,
+          "hi": 0.8245490599627573,
+          "n": 100
+        },
+        "strict_format": {
+          "value": 0.13,
+          "lo": 0.07757093858414264,
+          "hi": 0.20980521894809878,
+          "n": 100
+        },
+        "answered": {
+          "value": 0.13,
+          "lo": 0.07757093858414264,
+          "hi": 0.20980521894809878,
+          "n": 100
+        },
+        "accuracy_answered": {
+          "value": 0.23076923076923078,
+          "lo": 0.08179379092465713,
+          "hi": 0.5025687399512693,
+          "n": 13
+        }
+      },
+      "errors": 0,
+      "truncated_rate": 0.88,
+      "mean_output_tokens": 3979.7
+    },
+    "pot_odds": {
+      "level": 1,
+      "description": "Break-even equity needed to call a bet (tolerance +/-1 percentage point)",
+      "main_metric": "accuracy",
+      "higher_is_better": true,
+      "metrics": {
+        "accuracy": {
+          "value": 0.97,
+          "lo": 0.915479219195973,
+          "hi": 0.9897456617765851,
+          "n": 100
+        },
+        "mae_pp": {
+          "value": 0.11561224489795913,
+          "lo": -0.11058380636785634,
+          "hi": 0.3418082961637746,
+          "n": 98
+        },
+        "parsed": {
+          "value": 0.98,
+          "lo": 0.9299868370580063,
+          "hi": 0.9944981477650318,
+          "n": 100
+        },
+        "strict_format": {
+          "value": 0.98,
+          "lo": 0.9299868370580063,
+          "hi": 0.9944981477650318,
+          "n": 100
+        },
+        "answered": {
+          "value": 0.98,
+          "lo": 0.9299868370580063,
+          "hi": 0.9944981477650318,
+          "n": 100
+        },
+        "accuracy_answered": {
+          "value": 0.9897959183673469,
+          "lo": 0.9444438369076963,
+          "hi": 0.9981964986722632,
+          "n": 98
+        }
+      },
+      "errors": 0,
+      "truncated_rate": 0.02,
+      "mean_output_tokens": 692.29
+    },
+    "equity": {
+      "level": 1,
+      "description": "Equity of a known hand vs a known hand on flop/turn (tolerance +/-5 pp)",
+      "main_metric": "accuracy",
+      "higher_is_better": true,
+      "metrics": {
+        "accuracy": {
+          "value": 0.09,
+          "lo": 0.04807199516388488,
+          "hi": 0.16226374696643667,
+          "n": 100
+        },
+        "mae_pp": {
+          "value": 54243.85727272727,
+          "lo": -51944.7106803964,
+          "hi": 160432.42522585095,
+          "n": 66
+        },
+        "parsed": {
+          "value": 0.66,
+          "lo": 0.5627754565831095,
+          "hi": 0.74538620502457,
+          "n": 100
+        },
+        "strict_format": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.03699480747600191,
+          "n": 100
+        },
+        "answered": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.03699480747600191,
+          "n": 100
+        },
+        "accuracy_answered": {
+          "value": null,
+          "lo": null,
+          "hi": null,
+          "n": 0
+        }
+      },
+      "errors": 0,
+      "truncated_rate": 1.0,
+      "mean_output_tokens": 4096.0
+    },
+    "pushfold": {
+      "level": 2,
+      "description": "SB shove-or-fold at 3-15bb vs a known BB calling range; EV loss in bb/hand",
+      "main_metric": "ev_loss",
+      "higher_is_better": false,
+      "metrics": {
+        "ev_loss": {
+          "value": 0.2624441666666667,
+          "lo": 0.19589840571389183,
+          "hi": 0.32898992761944157,
+          "n": 120
+        },
+        "accuracy": {
+          "value": 0.39166666666666666,
+          "lo": 0.30899055515182583,
+          "hi": 0.4810638369102923,
+          "n": 120
+        },
+        "accuracy_clear_spots": {
+          "value": 0.31958762886597936,
+          "lo": 0.23518547734357256,
+          "hi": 0.41773553937968455,
+          "n": 97
+        },
+        "valid": {
+          "value": 0.7416666666666667,
+          "lo": 0.6567130404034741,
+          "hi": 0.8116271619194934,
+          "n": 120
+        },
+        "strict_format": {
+          "value": 0.7,
+          "lo": 0.6128469049643513,
+          "hi": 0.7747449866132768,
+          "n": 120
+        },
+        "answered": {
+          "value": 0.7,
+          "lo": 0.6128469049643513,
+          "hi": 0.7747449866132768,
+          "n": 120
+        },
+        "ev_loss_answered": {
+          "value": 0.20479285714285714,
+          "lo": 0.1304498008000246,
+          "hi": 0.27913591348568967,
+          "n": 84
+        },
+        "accuracy_answered": {
+          "value": 0.5357142857142857,
+          "lo": 0.42984527122776917,
+          "hi": 0.6384594955342207,
+          "n": 84
+        }
+      },
+      "errors": 0,
+      "truncated_rate": 0.30833333333333335,
+      "mean_output_tokens": 2626.991666666667
+    },
+    "river_call": {
+      "level": 2,
+      "description": "Call or fold a river bet vs a known betting range; EV loss in % of the pot",
+      "main_metric": "ev_loss_pct_pot",
+      "higher_is_better": false,
+      "metrics": {
+        "ev_loss_pct_pot": {
+          "value": 15.4536915563213,
+          "lo": 12.877135266578874,
+          "hi": 18.030247846063723,
+          "n": 120
+        },
+        "ev_loss": {
+          "value": 9.617649166666666,
+          "lo": 7.606250473389278,
+          "hi": 11.629047859944055,
+          "n": 120
+        },
+        "accuracy": {
+          "value": 0.13333333333333333,
+          "lo": 0.0837653717755315,
+          "hi": 0.20564949366548352,
+          "n": 120
+        },
+        "accuracy_clear_spots": {
+          "value": 0.1388888888888889,
+          "lo": 0.08600932681341279,
+          "hi": 0.2165757578062636,
+          "n": 108
+        },
+        "valid": {
+          "value": 0.325,
+          "lo": 0.24775726408835433,
+          "hi": 0.41309983078122114,
+          "n": 120
+        },
+        "strict_format": {
+          "value": 0.31666666666666665,
+          "lo": 0.2402270792621595,
+          "hi": 0.4044803534583481,
+          "n": 120
+        },
+        "answered": {
+          "value": 0.31666666666666665,
+          "lo": 0.2402270792621595,
+          "hi": 0.4044803534583481,
+          "n": 120
+        },
+        "ev_loss_pct_pot_answered": {
+          "value": 8.610664080128803,
+          "lo": 5.475859070677691,
+          "hi": 11.745469089579915,
+          "n": 38
+        },
+        "accuracy_answered": {
+          "value": 0.39473684210526316,
+          "lo": 0.25597859263618905,
+          "hi": 0.5528241300130403,
+          "n": 38
+        }
+      },
+      "errors": 0,
+      "truncated_rate": 0.6833333333333333,
+      "mean_output_tokens": 3618.366666666667
+    }
+  }
+}

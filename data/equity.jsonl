@@ -1,0 +1,100 @@
+{"situation": {"hero": "Js 6h", "villain": "6s Kc", "board": "8c Ad 7h"}, "gold": 16.41, "id": "equity-0000", "task": "equity", "fp": "de83b03682d75089"}
+{"situation": {"hero": "2h Ad", "villain": "2s 3d", "board": "Jd As Qc 8h"}, "gold": 100.0, "id": "equity-0001", "task": "equity", "fp": "13a9c1a90da27b27"}
+{"situation": {"hero": "5s Qd", "villain": "2s 8d", "board": "4h Jh Ah 9h"}, "gold": 80.68, "id": "equity-0002", "task": "equity", "fp": "feba781293b819e2"}
+{"situation": {"hero": "3h 4s", "villain": "Jd Ts", "board": "Js 9h Kh"}, "gold": 6.52, "id": "equity-0003", "task": "equity", "fp": "f8d72d8a9aeed850"}
+{"situation": {"hero": "9s 6c", "villain": "Kh 5c", "board": "2h 3h 5d 6d"}, "gold": 84.09, "id": "equity-0004", "task": "equity", "fp": "1993144b348bad5c"}
+{"situation": {"hero": "9d 9s", "villain": "7c Kc", "board": "2c Qs 4d"}, "gold": 82.93, "id": "equity-0005", "task": "equity", "fp": "b6ec3f6ac998ec48"}
+{"situation": {"hero": "9d 3c", "villain": "9h 5h", "board": "7h 7s Jc Jd"}, "gold": 50.0, "id": "equity-0006", "task": "equity", "fp": "5d09e71deff8855f"}
+{"situation": {"hero": "5d 9c", "villain": "Kd Ad", "board": "8d 5c 4d 6s"}, "gold": 68.18, "id": "equity-0007", "task": "equity", "fp": "fc6f349bda141244"}
+{"situation": {"hero": "2h 4d", "villain": "Ah 7h", "board": "6s 9c 7s"}, "gold": 4.75, "id": "equity-0008", "task": "equity", "fp": "98ee217f464c884b"}
+{"situation": {"hero": "3h 6s", "villain": "3d Tc", "board": "Jh 2h Ah"}, "gold": 47.37, "id": "equity-0009", "task": "equity", "fp": "4d6af7d1ff800b29"}
+{"situation": {"hero": "Tc Jh", "villain": "Kh 8h", "board": "Qd 4c Th 7d"}, "gold": 93.18, "id": "equity-0010", "task": "equity", "fp": "a4ebcee26ba67ecb"}
+{"situation": {"hero": "3c Tc", "villain": "9c 2h", "board": "9d 3d 2d 7c"}, "gold": 11.36, "id": "equity-0011", "task": "equity", "fp": "fa0509ae70b99877"}
+{"situation": {"hero": "9c Ac", "villain": "7d Kc", "board": "7c Jh 8d"}, "gold": 41.41, "id": "equity-0012", "task": "equity", "fp": "04d7cc3ae8750304"}
+{"situation": {"hero": "5c Kc", "villain": "Ks 6d", "board": "Td 2h 6h Qd"}, "gold": 0.0, "id": "equity-0013", "task": "equity", "fp": "44c3aabeaf6f4361"}
+{"situation": {"hero": "3h 7s", "villain": "Kc 3d", "board": "8d 7h Qd Ts"}, "gold": 93.18, "id": "equity-0014", "task": "equity", "fp": "5bb1d873c1929ae5"}
+{"situation": {"hero": "6d 9c", "villain": "Jh Qh", "board": "3d 8d 3s Kh"}, "gold": 17.05, "id": "equity-0015", "task": "equity", "fp": "a36ff2baa55ebb55"}
+{"situation": {"hero": "9s 4d", "villain": "2c Kd", "board": "As 6c Jc"}, "gold": 22.27, "id": "equity-0016", "task": "equity", "fp": "324c28f6baa02126"}
+{"situation": {"hero": "6c Qs", "villain": "Ks 3d", "board": "Ah 9c 2h"}, "gold": 23.79, "id": "equity-0017", "task": "equity", "fp": "bd4337b675f3748b"}
+{"situation": {"hero": "6s 3c", "villain": "Kc 5s", "board": "Kh Ac 4c"}, "gold": 3.84, "id": "equity-0018", "task": "equity", "fp": "5f7ec330e51480e3"}
+{"situation": {"hero": "8s 2h", "villain": "Qh 9d", "board": "3d 5d Ah"}, "gold": 33.94, "id": "equity-0019", "task": "equity", "fp": "daaffe59269703ca"}
+{"situation": {"hero": "Kh As", "villain": "Jd Qh", "board": "5d 3c 8h"}, "gold": 76.87, "id": "equity-0020", "task": "equity", "fp": "478030d966cd0759"}
+{"situation": {"hero": "7h 7s", "villain": "4s As", "board": "Kd 4d Kc"}, "gold": 77.07, "id": "equity-0021", "task": "equity", "fp": "31187ef679efc82f"}
+{"situation": {"hero": "8s 6s", "villain": "5d Jc", "board": "3s 4d 8c Ts"}, "gold": 95.45, "id": "equity-0022", "task": "equity", "fp": "f307cd612f44777a"}
+{"situation": {"hero": "8h 4h", "villain": "2s Ts", "board": "3d Th Tc Kh"}, "gold": 15.91, "id": "equity-0023", "task": "equity", "fp": "8358d778dfd9cd20"}
+{"situation": {"hero": "Qd 7c", "villain": "Ad 3h", "board": "6s Tc 4d"}, "gold": 26.57, "id": "equity-0024", "task": "equity", "fp": "6e851b05cd28ebee"}
+{"situation": {"hero": "Kh 5c", "villain": "Ad 8d", "board": "7d 2s Kc 8h"}, "gold": 88.64, "id": "equity-0025", "task": "equity", "fp": "c5b3839c16d41be5"}
+{"situation": {"hero": "8s 5s", "villain": "6s 6h", "board": "Qs Ts Ac"}, "gold": 45.05, "id": "equity-0026", "task": "equity", "fp": "9f3ec46cb7cafee6"}
+{"situation": {"hero": "As 4d", "villain": "3c Ad", "board": "Ks Jh 5d"}, "gold": 50.45, "id": "equity-0027", "task": "equity", "fp": "f0da5bb510f7f78a"}
+{"situation": {"hero": "2d Kc", "villain": "7c 4d", "board": "8h Qs Td 2c"}, "gold": 86.36, "id": "equity-0028", "task": "equity", "fp": "091ebfab1c9f41e5"}
+{"situation": {"hero": "Jd 7s", "villain": "5h Ac", "board": "4s 8c Ts"}, "gold": 40.91, "id": "equity-0029", "task": "equity", "fp": "2679059465ae6ecd"}
+{"situation": {"hero": "7h Ah", "villain": "5d 7s", "board": "5c Ac 4h"}, "gold": 90.25, "id": "equity-0030", "task": "equity", "fp": "4dc41350887fa065"}
+{"situation": {"hero": "9c Tc", "villain": "9h 3h", "board": "Td 6d Kd 5h"}, "gold": 100.0, "id": "equity-0031", "task": "equity", "fp": "5f98a0e3fedf9738"}
+{"situation": {"hero": "Ks 3d", "villain": "8s 7c", "board": "4s Td 3h"}, "gold": 73.03, "id": "equity-0032", "task": "equity", "fp": "f8fa9d26d601642d"}
+{"situation": {"hero": "4c 8h", "villain": "6h 6d", "board": "9c Kc Tc 2s"}, "gold": 25.0, "id": "equity-0033", "task": "equity", "fp": "c629a9333bf833f7"}
+{"situation": {"hero": "2h Kd", "villain": "5d 9d", "board": "Ah Td Qs"}, "gold": 74.39, "id": "equity-0034", "task": "equity", "fp": "057f3a706e6ef9fa"}
+{"situation": {"hero": "Ah Th", "villain": "Tc As", "board": "Jc 3c 8d 3h"}, "gold": 50.0, "id": "equity-0035", "task": "equity", "fp": "21673aed09a23d3a"}
+{"situation": {"hero": "4s 7c", "villain": "Qh Ts", "board": "Kc Qc 9c 3c"}, "gold": 100.0, "id": "equity-0036", "task": "equity", "fp": "9b2ee7759cf1ff37"}
+{"situation": {"hero": "4c Qh", "villain": "5c 5h", "board": "8c 7d 3c Kd"}, "gold": 6.82, "id": "equity-0037", "task": "equity", "fp": "1d151aa90cd5e96e"}
+{"situation": {"hero": "8h As", "villain": "Qc 5s", "board": "Kc Jc 2d Ah"}, "gold": 90.91, "id": "equity-0038", "task": "equity", "fp": "5e9124c9672adb47"}
+{"situation": {"hero": "Kc 9c", "villain": "4s 2s", "board": "Qd 4h Ah"}, "gold": 24.65, "id": "equity-0039", "task": "equity", "fp": "87a7fa284d1c79f2"}
+{"situation": {"hero": "3s 5h", "villain": "Kh Tc", "board": "Qh 8h 6d"}, "gold": 23.84, "id": "equity-0040", "task": "equity", "fp": "c208ad1a631e401c"}
+{"situation": {"hero": "7d 8d", "villain": "5h 9h", "board": "Ts Ad 7c 9s"}, "gold": 29.55, "id": "equity-0041", "task": "equity", "fp": "7e871721bd6aa8e2"}
+{"situation": {"hero": "Ac 4h", "villain": "7h Td", "board": "Kd 9c 6s"}, "gold": 60.3, "id": "equity-0042", "task": "equity", "fp": "92c28bbbad8d904e"}
+{"situation": {"hero": "Ac Qh", "villain": "8h 2d", "board": "Jh 5h Qc Qs"}, "gold": 100.0, "id": "equity-0043", "task": "equity", "fp": "0b6ad19cd78366cd"}
+{"situation": {"hero": "9d 2s", "villain": "8h 2c", "board": "Ks 6h 7s"}, "gold": 86.11, "id": "equity-0044", "task": "equity", "fp": "9423679b2f934af3"}
+{"situation": {"hero": "2h 6s", "villain": "4s Kd", "board": "9s 2s Ks 9c"}, "gold": 22.73, "id": "equity-0045", "task": "equity", "fp": "c45f586e7383e94c"}
+{"situation": {"hero": "Ks 7h", "villain": "4d 6h", "board": "Ac Qs 4h 5c"}, "gold": 13.64, "id": "equity-0046", "task": "equity", "fp": "5d62f2ccde5bc2e6"}
+{"situation": {"hero": "Qs 3c", "villain": "Td 5c", "board": "9h 7s 6c"}, "gold": 62.53, "id": "equity-0047", "task": "equity", "fp": "eee23da356a96a95"}
+{"situation": {"hero": "5h 3s", "villain": "3h Ts", "board": "4c Jc 5c Ac"}, "gold": 81.82, "id": "equity-0048", "task": "equity", "fp": "dae6f4a49bf3259f"}
+{"situation": {"hero": "8s Ad", "villain": "Qh 6c", "board": "9s 7d 7h 5c"}, "gold": 86.36, "id": "equity-0049", "task": "equity", "fp": "0098f076732fd867"}
+{"situation": {"hero": "7s 8h", "villain": "9d 5d", "board": "Ad 5c 9h 3d"}, "gold": 6.82, "id": "equity-0050", "task": "equity", "fp": "b618599c7f2a5d77"}
+{"situation": {"hero": "Qs Ts", "villain": "9c 7h", "board": "5h 6d Th"}, "gold": 76.16, "id": "equity-0051", "task": "equity", "fp": "ddadf3844fce4294"}
+{"situation": {"hero": "8s As", "villain": "7d Td", "board": "5c Kd Ah 9s"}, "gold": 100.0, "id": "equity-0052", "task": "equity", "fp": "5d8cd6e23eb6908d"}
+{"situation": {"hero": "5h Kc", "villain": "7h 7c", "board": "3d Kh 8c"}, "gold": 91.21, "id": "equity-0053", "task": "equity", "fp": "9c15e476be680c34"}
+{"situation": {"hero": "2h Kc", "villain": "9c 5c", "board": "2d 5h Tc"}, "gold": 19.39, "id": "equity-0054", "task": "equity", "fp": "82ddabe5dea76b0c"}
+{"situation": {"hero": "Js Kd", "villain": "Ad Qd", "board": "Ts 3h Ks"}, "gold": 77.78, "id": "equity-0055", "task": "equity", "fp": "d116910113ed2e74"}
+{"situation": {"hero": "7d Ah", "villain": "7c 6s", "board": "Qd 5d Td 9h"}, "gold": 88.64, "id": "equity-0056", "task": "equity", "fp": "cfd5282796e22197"}
+{"situation": {"hero": "6c 3h", "villain": "2s 7h", "board": "4d 3c 2c"}, "gold": 81.41, "id": "equity-0057", "task": "equity", "fp": "a31f2777018fb282"}
+{"situation": {"hero": "3s 6s", "villain": "9h 7c", "board": "6h 2c 9d 3h"}, "gold": 81.82, "id": "equity-0058", "task": "equity", "fp": "7d85c8b69c570e9a"}
+{"situation": {"hero": "2d 5s", "villain": "8s 5h", "board": "Ac Ks 6d 8h"}, "gold": 0.0, "id": "equity-0059", "task": "equity", "fp": "b55618c381b876db"}
+{"situation": {"hero": "3c 2d", "villain": "4s 2c", "board": "2s 3h Ah 8c"}, "gold": 84.09, "id": "equity-0060", "task": "equity", "fp": "51190e14d211479c"}
+{"situation": {"hero": "6c 4h", "villain": "2h Qc", "board": "Kc Jh 3h 8h"}, "gold": 29.55, "id": "equity-0061", "task": "equity", "fp": "549c60e296590e9a"}
+{"situation": {"hero": "8d Td", "villain": "Tc 2d", "board": "4s Ah As"}, "gold": 70.91, "id": "equity-0062", "task": "equity", "fp": "9b739e05cd197439"}
+{"situation": {"hero": "3s 7s", "villain": "3h 9c", "board": "6s 8c Kh 9d"}, "gold": 18.18, "id": "equity-0063", "task": "equity", "fp": "752c016ecc9fbe21"}
+{"situation": {"hero": "5s 6h", "villain": "7c Qh", "board": "9c 6s 8h 6d"}, "gold": 90.91, "id": "equity-0064", "task": "equity", "fp": "17d49c32f9fbdbbf"}
+{"situation": {"hero": "2h 5s", "villain": "7h Ts", "board": "5c Jd 8d 9d"}, "gold": 0.0, "id": "equity-0065", "task": "equity", "fp": "3b03bf4db1e51cb9"}
+{"situation": {"hero": "8s Qd", "villain": "Th 6c", "board": "2c Ad 8h Tc"}, "gold": 11.36, "id": "equity-0066", "task": "equity", "fp": "e627956f97782dbb"}
+{"situation": {"hero": "9c 7h", "villain": "4c Ts", "board": "2s 9d 6d"}, "gold": 86.57, "id": "equity-0067", "task": "equity", "fp": "9a6ecf555b88c30b"}
+{"situation": {"hero": "Kc 3d", "villain": "9s 9c", "board": "4s 5d 2h"}, "gold": 41.82, "id": "equity-0068", "task": "equity", "fp": "039af93a899cbdde"}
+{"situation": {"hero": "Kd Jh", "villain": "Ts 7d", "board": "3h Kh 2s"}, "gold": 98.59, "id": "equity-0069", "task": "equity", "fp": "3a30d80a104650c1"}
+{"situation": {"hero": "8d Ah", "villain": "5h 4d", "board": "2h 9s Kc Ad"}, "gold": 90.91, "id": "equity-0070", "task": "equity", "fp": "c5cc875c3e5c54ef"}
+{"situation": {"hero": "3s 5s", "villain": "Js 8c", "board": "As Ks 9h Jd"}, "gold": 18.18, "id": "equity-0071", "task": "equity", "fp": "ed3a60e9eb3ac051"}
+{"situation": {"hero": "Ts 8h", "villain": "Td 3h", "board": "5d 9c 9s 2s"}, "gold": 86.36, "id": "equity-0072", "task": "equity", "fp": "8c6e1f48b2b6bbd5"}
+{"situation": {"hero": "Js 3s", "villain": "2h As", "board": "Ad 9c 6s Kc"}, "gold": 0.0, "id": "equity-0073", "task": "equity", "fp": "3b9ca4cf80a04db7"}
+{"situation": {"hero": "4d 7c", "villain": "Tc 6d", "board": "4c Th 5c 3s"}, "gold": 11.36, "id": "equity-0074", "task": "equity", "fp": "d794c1fc52dc15a0"}
+{"situation": {"hero": "7h 2d", "villain": "Td 4h", "board": "Kd 3h Jc"}, "gold": 24.7, "id": "equity-0075", "task": "equity", "fp": "fae53d2ca88114e2"}
+{"situation": {"hero": "7s Ah", "villain": "2h Kd", "board": "Jc Kh Qc"}, "gold": 27.17, "id": "equity-0076", "task": "equity", "fp": "04e4f42e53345392"}
+{"situation": {"hero": "6h 9c", "villain": "Qh 4c", "board": "8c 2s Kc Ac"}, "gold": 29.55, "id": "equity-0077", "task": "equity", "fp": "5a8752becb010141"}
+{"situation": {"hero": "Jd 6s", "villain": "8c Ts", "board": "Kh Kc Qs"}, "gold": 74.39, "id": "equity-0078", "task": "equity", "fp": "699743fd31e92bca"}
+{"situation": {"hero": "Ah 2s", "villain": "Qh 3s", "board": "Jc Td Ts"}, "gold": 73.89, "id": "equity-0079", "task": "equity", "fp": "f371fd3385b6131c"}
+{"situation": {"hero": "3d 4s", "villain": "Qs 4h", "board": "Qh Ad Qd As"}, "gold": 2.27, "id": "equity-0080", "task": "equity", "fp": "038e91afaee08551"}
+{"situation": {"hero": "8d 7s", "villain": "As Qs", "board": "3c 2h 9d"}, "gold": 26.36, "id": "equity-0081", "task": "equity", "fp": "06b275f80d5b44a3"}
+{"situation": {"hero": "5c Qs", "villain": "5h 7h", "board": "Jc 4c 8s"}, "gold": 74.09, "id": "equity-0082", "task": "equity", "fp": "fca8402fd511e551"}
+{"situation": {"hero": "2h Jh", "villain": "Qd 3h", "board": "Ad 4s Th 8h"}, "gold": 31.82, "id": "equity-0083", "task": "equity", "fp": "de71187adc595ae8"}
+{"situation": {"hero": "Tc 3c", "villain": "4c Qc", "board": "7d Jc Jd"}, "gold": 24.6, "id": "equity-0084", "task": "equity", "fp": "e9a89de16d490f47"}
+{"situation": {"hero": "Js Kh", "villain": "6s 5s", "board": "8c Qc 3s 3d"}, "gold": 86.36, "id": "equity-0085", "task": "equity", "fp": "a65b437b62f1b26e"}
+{"situation": {"hero": "4h 6c", "villain": "4s 6s", "board": "2s 3h 8d"}, "gold": 47.73, "id": "equity-0086", "task": "equity", "fp": "39d56556e1385621"}
+{"situation": {"hero": "4s Tc", "villain": "9s 5h", "board": "Td 9c 7s 6c"}, "gold": 84.09, "id": "equity-0087", "task": "equity", "fp": "97a91b51ef3f4053"}
+{"situation": {"hero": "Td 2d", "villain": "9c 4d", "board": "Jh Qs Qd 8c"}, "gold": 82.95, "id": "equity-0088", "task": "equity", "fp": "9d1357236e28a203"}
+{"situation": {"hero": "Jh 4s", "villain": "4c 5s", "board": "9s 6c Jd"}, "gold": 94.85, "id": "equity-0089", "task": "equity", "fp": "f5e825030072dad6"}
+{"situation": {"hero": "Jd 2s", "villain": "Th Js", "board": "2d Kh 7s"}, "gold": 81.36, "id": "equity-0090", "task": "equity", "fp": "7c7b6e21b4aa1344"}
+{"situation": {"hero": "2s 9d", "villain": "7s Tc", "board": "4d Th 5s 7h"}, "gold": 0.0, "id": "equity-0091", "task": "equity", "fp": "52b9bbe0204bead3"}
+{"situation": {"hero": "3c 3s", "villain": "6s 8c", "board": "5h 2h 8d Td"}, "gold": 4.55, "id": "equity-0092", "task": "equity", "fp": "b6d08bdd87d277d2"}
+{"situation": {"hero": "5d 3c", "villain": "Td 4h", "board": "4c Kc Ah Kh"}, "gold": 15.91, "id": "equity-0093", "task": "equity", "fp": "ab16e980db3698f7"}
+{"situation": {"hero": "4s Kc", "villain": "7h Ac", "board": "2s 8h 4h"}, "gold": 71.11, "id": "equity-0094", "task": "equity", "fp": "ec0fe70139f55a36"}
+{"situation": {"hero": "3s Qd", "villain": "2s 4d", "board": "As 6d 9d"}, "gold": 76.72, "id": "equity-0095", "task": "equity", "fp": "f905304130eda0d0"}
+{"situation": {"hero": "2c Qh", "villain": "Ts Ac", "board": "Kd Jd 3d"}, "gold": 13.89, "id": "equity-0096", "task": "equity", "fp": "c0d08ae4be92b9eb"}
+{"situation": {"hero": "7c 8s", "villain": "Js 3h", "board": "Ah 8h Jc"}, "gold": 19.09, "id": "equity-0097", "task": "equity", "fp": "60b5ac217ed9841d"}
+{"situation": {"hero": "2s Qd", "villain": "Kd As", "board": "2c 8s Js"}, "gold": 72.93, "id": "equity-0098", "task": "equity", "fp": "bd92173e471417b6"}
+{"situation": {"hero": "5s 8d", "villain": "Ah 6d", "board": "7d 2c Qd"}, "gold": 27.78, "id": "equity-0099", "task": "equity", "fp": "d4eea306388ccaf0"}

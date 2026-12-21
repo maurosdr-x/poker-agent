@@ -1,0 +1,103 @@
+{
+  "session": "KRGJWM",
+  "name": "qwen-poker",
+  "standings": [
+    {
+      "rank": 1,
+      "seat": 3,
+      "name": "bot-tight-3",
+      "profit": 71156,
+      "bb_per_100": 711.56
+    },
+    {
+      "rank": 2,
+      "seat": 5,
+      "name": "bot-caller-5",
+      "profit": 67379,
+      "bb_per_100": 673.79
+    },
+    {
+      "rank": 3,
+      "seat": 0,
+      "name": "qwen-poker",
+      "profit": -2100,
+      "bb_per_100": -21.0
+    },
+    {
+      "rank": 4,
+      "seat": 2,
+      "name": "bot-caller-2",
+      "profit": -9108,
+      "bb_per_100": -91.08
+    },
+    {
+      "rank": 5,
+      "seat": 4,
+      "name": "bot-random-4",
+      "profit": -57738,
+      "bb_per_100": -577.38
+    },
+    {
+      "rank": 6,
+      "seat": 1,
+      "name": "bot-random-1",
+      "profit": -69589,
+      "bb_per_100": -695.89
+    }
+  ],
+  "hands": 100,
+  "net_bb": -21.0,
+  "bb_per_100": {
+    "value": -21.0,
+    "lo": -871.0,
+    "hi": 829.0
+  },
+  "vpip": 0.27,
+  "pfr": 0.27,
+  "decisions": 193,
+  "failed": 1,
+  "adjusted": 26,
+  "unfamiliar": 177,
+  "seconds_median": 3.18,
+  "seconds_max": 8.51,
+  "by_situation": {
+    "pós-flop com 3+ jogadores": {
+      "decisions": 87,
+      "actions": {
+        "raise": 18,
+        "check": 47,
+        "fold": 19,
+        "call": 3
+      },
+      "hands": 32,
+      "net_bb": 14.0
+    },
+    "pré-flop com limp": {
+      "decisions": 73,
+      "actions": {
+        "fold": 53,
+        "check": 11,
+        "raise": 9
+      },
+      "hands": 71,
+      "net_bb": 105.5
+    },
+    "abrir o pote": {
+      "decisions": 17,
+      "actions": {
+        "raise": 17
+      },
+      "hands": 17,
+      "net_bb": -109.0
+    },
+    "parecida com o treino": {
+      "decisions": 16,
+      "actions": {
+        "fold": 15,
+        "raise": 1
+      },
+      "hands": 16,
+      "net_bb": -25.5
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "_comment": "Critérios de lançamento: um checkpoint só é aprovado se passar em todos. Edite os limites à vontade. min = valor mínimo (maior é melhor), max = valor máximo (menor é melhor). diagnostic = só acompanhar: não conta para aprovar, porque o PokerBench não treina essa habilidade.",
+  "legality_6max": {"metric": "valid",           "min": 0.99},
+  "hand_compare":  {"metric": "accuracy",        "min": 0.95},
+  "hand_category": {"metric": "accuracy",        "min": 0.90},
+  "outs":          {"metric": "accuracy",        "diagnostic": true},
+  "pot_odds":      {"metric": "accuracy",        "min": 0.90},
+  "equity":        {"metric": "accuracy",        "diagnostic": true},
+  "pushfold_6max": {"metric": "ev_loss",         "max": 0.10},
+  "river_call_6max": {"metric": "ev_loss_pct_pot", "max": 3.0}
+}

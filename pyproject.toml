@@ -1,0 +1,15 @@
+[project]
+name = "poker-evals"
+version = "0.1.0"
+description = "Evals for a small poker-playing model (Heads-up No-Limit Hold'em)"
+requires-python = ">=3.10"
+dependencies = []  # core is pure Python (stdlib only)
+
+[project.optional-dependencies]
+hf = ["transformers", "torch", "accelerate"]
+train = ["tinker", "huggingface_hub", "numpy", "transformers"]  # poker_train (transformers: só para --dry-run)
+arena = ["fastapi", "uvicorn", "pokerkit", "mcp>=2.4,<3"]  # poker_arena
+dev = ["pytest", "httpx"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

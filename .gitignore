@@ -1,0 +1,28 @@
+# Dados de treino (739 MB): recrie com `python -m poker_train prepare`
+data_train/**
+!data_train/**/
+!data_train/pokerbench/sft/manifest.json
+
+# Ambiente e caches do Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Banco local da arena
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+
+# Segredos e configurações da máquina
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Sistema
+.DS_Store
+Thumbs.db

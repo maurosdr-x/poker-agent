@@ -1,0 +1,2 @@
+{"step": 25, "state_path": "tinker://0b90ec32-1a14-5a7d-8bda-fe42bb2cde8d:train:0/weights/pilot-qwen3-8b-state-000025"}
+{"step": 50, "state_path": "tinker://0b90ec32-1a14-5a7d-8bda-fe42bb2cde8d:train:0/weights/pilot-qwen3-8b-state-final", "sampler_path": "tinker://0b90ec32-1a14-5a7d-8bda-fe42bb2cde8d:train:0/sampler_weights/pilot-qwen3-8b-final"}

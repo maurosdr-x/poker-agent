@@ -1,0 +1,34 @@
+Carregando tinker://425ea225-9ef2-516d-81e0-f51869b7a7a1:train:0/sampler_weights/sft-qwen3.5-4b-210-final ...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+qwen-poker na sessão KRGJWM. Assista em http://127.0.0.1:8000/#/watch/KRGJWM
+  mão 10
+  mão 20
+  mão 30
+  mão 40
+  mão 50
+  mão 60
+  mão 70
+  mão 80
+  mão 90
+  mão 100
+
+ #  jogador             bb/100
+ 1  bot-tight-3         +711.6
+ 2  bot-caller-5        +673.8
+ 3  qwen-poker           -21.0
+ 4  bot-caller-2         -91.1
+ 5  bot-random-4        -577.4
+ 6  bot-random-1        -695.9
+
+100 mãos: -21.0 bb
+Ritmo: -21.0 bb/100, margem de 95% de -871 a +829
+Entrou em 27% das mãos e aumentou antes do flop em 27%
+193 decisões: 1 sem resposta, 26 ajustadas, 177 fora do padrão do treino
+Tempo por decisão: 3.2 s (mediana), 8.5 s (máximo)
+  pós-flop com 3+ jogadores: 87 decisões (check 47, fold 19, raise 18, call 3); resultado dessas 32 mãos: +14.0 bb
+  pré-flop com limp: 73 decisões (fold 53, check 11, raise 9); resultado dessas 71 mãos: +105.5 bb
+  abrir o pote: 17 decisões (raise 17); resultado dessas 17 mãos: -109.0 bb
+  parecida com o treino: 16 decisões (fold 15, raise 1); resultado dessas 16 mãos: -25.5 bb
+
+Tudo salvo em C:\Users\mauro\poker-agent\results\arena\KRGJWM-qwen-poker
+Tinker: 49310 tokens de entrada, 552 de saída

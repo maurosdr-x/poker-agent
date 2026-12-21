@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia do treino</title>
+<meta name="claude:search" content="Guia para entender, do zero, o treino de um modelo pequeno que joga poker: as etapas, a base PokerBench, o paper, loss de treino e de validação, os termos básicos e os evals. Tem as curvas reais do treino, acertos por ação, simulador de curvas de loss, conversor de NLL em probabilidade, calculadora de ruído dos evals, roteiro com comandos e glossário.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0c1512);--ink:light-dark(#14201b,#e8efe9);--muted:light-dark(#5a6a62,#9fb1a7);
+  --line:light-dark(#dfe6e2,#22312a);--soft:light-dark(#f2f6f3,#13201b);
+  --felt:#0f5a40;--felt-2:#0b4532;--felt-ink:#eaf5ee;--felt-muted:#a9d3bd;
+  --red:#e2393e;--green:light-dark(#0f7a52,#38c08a);--chip:light-dark(#14201b,#e8efe9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5.4vw,54px)}h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:10px}h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+code{font:13px/1.4 ui-monospace,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{font:13px/1.5 ui-monospace,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;margin:8px 0 0}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.muted{color:var(--muted)}
+.small{font-size:13px;color:var(--muted)}
+/* hero */
+.hero{background:radial-gradient(120% 140% at 70% 0%,#13704f 0%,var(--felt) 45%,var(--felt-2) 100%);color:var(--felt-ink)}
+.hero .lead{font-size:clamp(17px,2vw,20px);max-width:60ch;color:var(--felt-ink);margin-top:14px}
+.hero .lead b{color:#fff}
+.track{list-style:none;padding:0;margin:34px 0 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;counter-reset:s}
+.track li{position:relative;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:14px 14px 12px;counter-increment:s}
+.track li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;
+  background:#fff;color:var(--felt-2);font:800 14px Archivo,sans-serif;margin-bottom:10px;box-shadow:0 0 0 4px rgba(255,255,255,.15)}
+.track li.done::before{content:"✓";background:#bfe7cf}
+.track li.now{background:#fff;color:var(--felt-2);border-color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.track li.now::before{background:var(--red);color:#fff;box-shadow:0 0 0 4px rgba(226,57,62,.25)}
+.track b{display:block;font-size:15px}
+.track span{display:block;font-size:13px;color:var(--felt-muted);margin-top:2px}
+.track li.now span{color:#3c5a4c}.track li.now .tag{color:#fff;margin:0}
+.track .tag{position:absolute;top:12px;right:12px;font-size:11px;font-weight:600;background:var(--red);color:#fff;border-radius:999px;padding:2px 8px}
+.legend-row{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--felt-muted)}
+/* nav */
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5;overflow-x:auto}
+nav.scroll a{flex:none;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
+nav.scroll a:hover{border-color:var(--muted)}
+@media(max-width:900px){nav.scroll{position:static}}
+/* learnings */
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:22px 0 28px}
+.fig{border-top:3px solid var(--chip);padding-top:10px}
+.fig .n{font:800 clamp(34px,4.6vw,48px)/1 Archivo,sans-serif;font-stretch:112%}
+.fig .n.red{color:var(--red)}
+.fig .l{font-size:14px;color:var(--muted);margin-top:6px}
+.cr{display:grid;grid-template-columns:118px minmax(0,1fr) 92px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.cr .bars{display:grid;gap:3px}.cr .bars i{display:block;height:8px;border-radius:0 4px 4px 0;min-width:2px;background:var(--muted)}.cr .bars i+i{background:var(--green)}
+.cr>:last-child{text-align:right;font-variant-numeric:tabular-nums}.cr.zero>:last-child{color:var(--red);font-weight:600}
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.lesson{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px}
+.lesson p{font-size:15px;margin-bottom:8px}
+.lesson .ev{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin-top:10px}
+.lesson .do{font-size:14px;font-weight:600;color:var(--green)}
+/* guia */
+.sub{margin:36px 0 10px}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;width:100%;font-size:15px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--line)}
+.tbl th{font-size:13px;color:var(--muted);font-weight:600}
+.tbl td:first-child{font-weight:600}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* explainer blocks */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,4vw,48px);align-items:start}
+.panel{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+.ctl{display:grid;gap:4px;margin:10px 0}
+.ctl label{font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.ctl output{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;accent-color:var(--felt)}
+select{font:16px Inter,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--felt);color:#fff;border-color:var(--felt)}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:12px 0}
+.readout div{background:var(--soft);border-radius:10px;padding:10px 12px}
+.readout b{display:block;font:800 22px/1.1 Archivo,sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums}
+.readout span{font-size:12px;color:var(--muted)}
+.diag{border-left:4px solid var(--red);padding:8px 12px;background:var(--soft);border-radius:0 10px 10px 0;font-size:15px}
+svg.ch{display:block;width:100%;overflow:visible}
+svg text{font:12px Inter,sans-serif;fill:var(--muted)}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:6px 0}
+.key i{display:inline-block;width:16px;height:0;border-top:3px solid;vertical-align:4px;margin-right:5px}
+.key i.d{border-top-style:dashed}
+.prob{height:34px;background:var(--soft);border-radius:8px;overflow:hidden;margin:10px 0 4px}
+.prob div{height:100%;background:var(--felt);transition:width .2s}
+.big{font:800 clamp(40px,6vw,64px)/1 Archivo,sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums}
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.pat{border:1px solid var(--line);border-radius:12px;padding:14px}
+.pat p{font-size:14px;margin:6px 0}
+.pat .do{font-size:14px;color:var(--green);font-weight:600}
+/* steps */
+.steps{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:14px;counter-reset:k}
+.steps>li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;counter-increment:k}
+.steps>li::before{content:counter(k);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--felt);color:#fff;font:800 18px Archivo,sans-serif}
+.steps p{margin-bottom:6px}
+.checklist{columns:2 280px;gap:28px;padding-left:20px}
+.checklist li{margin-bottom:8px;break-inside:avoid}
+.copy{display:block;margin:8px 0 0 auto;font:600 12px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:4px 8px;cursor:pointer;min-height:32px}
+/* glossary */
+dl.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 28px;margin:16px 0 0}
+dl.gl div{padding:10px 0;border-bottom:1px solid var(--line)}
+dl.gl dt{font-weight:600}dl.gl dd{margin:2px 0 0;color:var(--muted);font-size:15px}
+footer{border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <h1>Guia do treino do <span style="white-space:nowrap">poker-agent</span></h1>
+    <p class="lead">Com 210 passos, um quarto de uma época, o Qwen3.5-4B chegou a <b>81% de ações certas</b> no teste completo do PokerBench, perto do melhor modelo do paper. Ele já aposta no pós-flop, mas pouco: acerta 1 em cada 3 spots de bet ou raise. <b>O próximo passo é decidir se vale continuar o treino</b>.</p>
+    <p class="lead">Nunca viu um treino? <a href="#entenda">Comece pela explicação do zero</a>.</p>
+    <ol class="track" id="track"></ol>
+    <div class="legend-row"><span>✓ feito</span><span>vermelho = próximo passo</span><span>número = ainda por fazer</span></div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Seções">
+  <a href="#entenda">Entenda o treino</a><a href="#arena">A primeira partida</a><a href="#piloto">O primeiro piloto</a><a href="#aprendemos">O que aprendemos</a><a href="#mecanismo">Como o SFT aprende</a><a href="#simulador">Simulador de curvas</a>
+  <a href="#padroes">Lendo as curvas</a><a href="#ruido">Ruído dos evals</a><a href="#roteiro">Roteiro</a><a href="#glossario">Glossário</a>
+</nav>
+
+<section class="band" id="entenda">
+  <div class="wrap">
+    <h2>Nunca viu um treino? Comece por aqui</h2>
+    <p>Um modelo de linguagem é um programa que lê um texto e prevê a continuação. Aqui pegamos um modelo pronto e pequeno, o Qwen3.5-4B, e o ensinamos a ler uma situação de poker e responder com a melhor jogada.</p>
+    <p>Ele aprende por imitação: vê milhares de situações com a resposta certa ao lado e se ajusta aos poucos. Esse tipo de treino se chama <b>SFT</b> (<i>supervised fine-tuning</i>, ou ajuste fino supervisionado).</p>
+
+    <h3 class="sub">O treino em sete etapas</h3>
+    <ol class="steps">
+      <li><div><h3>Escolher um modelo pronto</h3><p>Ele já sabe ler e escrever. Criar um do zero custaria muito mais e não traria vantagem aqui.</p></div></li>
+      <li><div><h3>Juntar exemplos com a resposta certa</h3><p>São 109 mil situações de poker, e cada uma traz a jogada recomendada. É o material de estudo.</p></div></li>
+      <li><div><h3>Medir antes de treinar</h3><p>O modelo original faz a prova primeiro. Essa nota inicial se chama <b>baseline</b>; sem ela, não dá para saber se o treino ajudou.</p></div></li>
+      <li><div><h3>Treinar em passos</h3><p>O modelo vê 128 situações, compara o que responderia com a jogada certa e se ajusta um pouco. Isso é um <b>passo</b> (<i>step</i>), e ele se repete centenas de vezes.</p></div></li>
+      <li><div><h3>Acompanhar com a validação</h3><p>De tempos em tempos, medimos o erro em situações que ele não estuda. Assim vemos se está aprendendo ou só decorando.</p></div></li>
+      <li><div><h3>Fazer a prova final</h3><p>São 11 mil situações novas, as mesmas para todos os modelos. É a nota que serve para comparar.</p></div></li>
+      <li><div><h3>Ler os erros e decidir</h3><p>A média esconde problemas. Olhamos em quais jogadas ele erra e escolhemos: treinar mais, mudar os dados ou parar.</p></div></li>
+    </ol>
+
+    <h3 class="sub">O que o modelo vê</h3>
+    <div class="two">
+      <div class="panel">
+        <p><b>Situação</b> (resumida; o original é em inglês)</p>
+        <p>Mesa de 6, todos com 100 fichas. Você está no big blind com A♣ K♥. O HJ aumentou para 2 e o BTN pagou. O pote tem 5,5 fichas. Qual é a sua jogada?</p>
+        <p style="margin:0"><b>Resposta certa:</b> <code>raise 13.5</code></p>
+      </div>
+      <div>
+        <p>Cada exemplo é assim: um texto com a situação e uma resposta curta. O modelo só é cobrado pela resposta, não por repetir a pergunta.</p>
+        <p>Ele não recebe as regras nem uma explicação do porquê. Aprende os padrões vendo muitos casos, e por isso a qualidade dos exemplos pesa tanto.</p>
+      </div>
+    </div>
+
+    <h3 class="sub">A base de dados: PokerBench</h3>
+    <p>O <a href="https://huggingface.co/datasets/RZ412/PokerBench">PokerBench</a> é um conjunto público com 563 mil situações de treino, de mesas de 6 jogadores com 100 big blinds cada. As respostas vêm de <b>solvers</b>, programas que calculam uma estratégia muito difícil de explorar, chamada GTO.</p>
+    <p>Usamos 110 mil delas, depois de uma limpeza:</p>
+    <ul>
+      <li><b>Equilíbrio entre as jogadas.</b> Se quase tudo fosse fold, o modelo aprenderia a sempre desistir.</li>
+      <li><b>Sem repetições nem contradições.</b> Saíram 6.187 situações duplicadas e 202 com respostas conflitantes.</li>
+      <li><b>Sem questões da prova.</b> Retiramos 237 situações que também estavam no teste final.</li>
+    </ul>
+    <p>Depois, cada conjunto ganhou um papel:</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Conjunto</th><th class="num">Situações</th><th>Para que serve</th><th>É como</th></tr></thead>
+      <tbody>
+        <tr><td>Treino</td><td class="num">109.000</td><td>O modelo estuda e se ajusta com elas</td><td>a lista de exercícios</td></tr>
+        <tr><td>Validação</td><td class="num">1.000</td><td>Acompanhar o aprendizado durante o treino</td><td>o simulado</td></tr>
+        <tr><td>Teste</td><td class="num">11.000</td><td>Dar a nota final e comparar modelos</td><td>a prova</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="sub">O paper que seguimos</h3>
+    <p>A base foi publicada com o artigo <a href="https://arxiv.org/abs/2501.08328">PokerBench: Training Large Language Models to become Professional Poker Players</a> (2025). Três resultados dele guiam este projeto:</p>
+    <ul>
+      <li><b>Modelos prontos jogam mal, e o treino ajuda muito.</b> O GPT-4 acertou a jogada em 66% dos casos. Um modelo bem menor, o Llama-3-8B, chegou a 81% depois de treinado.</li>
+      <li><b>Nota maior virou vitória entre versões do mesmo modelo.</b> Em partidas de 50 mil mãos, a versão com nota maior sempre ganhou.</li>
+      <li><b>Imitar o solver não basta.</b> O modelo treinado perdeu do GPT-4 em mil mãos, uma amostra pequena. Uma das causas apontadas foi jogar de forma passiva, apostando pouco.</li>
+    </ul>
+    <div class="tbl"><table>
+      <thead><tr><th>Comparação</th><th>No paper</th><th>Aqui</th></tr></thead>
+      <tbody>
+        <tr><td>Modelo</td><td>Llama-3-8B</td><td>Qwen3.5-4B</td></tr>
+        <tr><td>Situações separadas para o treino</td><td>110 mil</td><td>109 mil, mais mil de validação</td></tr>
+        <tr><td>Duração</td><td>5.000 passos, cerca de 5,5 épocas</td><td>210 passos, um quarto de época</td></tr>
+        <tr><td>Equilíbrio das jogadas</td><td>só no pós-flop</td><td>no pré-flop e no pós-flop</td></tr>
+        <tr><td>Ação certa no teste (AA)</td><td>80,6%</td><td>80,8%</td></tr>
+        <tr><td>Ação e valor certos (EM)</td><td>78,3%</td><td>78,0%</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="sub">Loss: o tamanho do erro</h3>
+    <div class="two">
+      <div>
+        <p>Para cada situação, o modelo distribui probabilidades entre as respostas possíveis. A <b>loss</b> mede quanta probabilidade ele deu à resposta certa. <b>Quanto menor, melhor.</b></p>
+        <p>Treinar é ajustar o modelo para esse número cair.</p>
+        <p>Ela não chega a zero aqui. Em muitas situações o solver alterna entre duas jogadas, e a base guarda só a mais frequente. Sempre sobra alguma dúvida.</p>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Chance que ele deu à resposta certa</th><th class="num">Loss</th></tr></thead>
+        <tbody>
+          <tr><td>95%</td><td class="num">0,05</td></tr>
+          <tr><td>60%</td><td class="num">0,51</td></tr>
+          <tr><td>20%</td><td class="num">1,61</td></tr>
+          <tr><td>1%</td><td class="num">4,61</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <h3 class="sub">Loss de treino e loss de validação</h3>
+    <div class="two">
+      <div>
+        <p>A <b>loss de treino</b> é o erro nas situações que o modelo está estudando. A <b>loss de validação</b> é o erro em situações que ele nunca estuda. Comparar as duas mostra o que está acontecendo:</p>
+        <ul>
+          <li><b>As duas caem:</b> ele está aprendendo.</li>
+          <li><b>A de treino cai e a de validação sobe:</b> ele está decorando, o que se chama <i>overfitting</i>. É hora de parar.</li>
+          <li><b>As duas param de cair:</b> ele aprendeu o que dava com esses dados e ajustes.</li>
+        </ul>
+        <p>No nosso treino, as duas caíram juntas até o fim, sem sinal de decoreba.</p>
+      </div>
+      <div>
+        <div class="key"><span><i style="border-color:var(--green)"></i>loss de treino</span><span><i class="d" style="border-color:var(--red)"></i>loss de validação</span></div>
+        <svg class="ch" id="trainChart" height="250" role="img" aria-label="Loss real do Qwen3.5-4B em 210 passos: treino de 1,72 para 0,25 e validação de 1,67 para 0,26"></svg>
+        <p class="small">Curvas reais do Qwen3.5-4B, com os passos na horizontal. O treino foi feito em duas partes; o pico logo depois do passo 50 é a retomada.</p>
+      </div>
+    </div>
+
+    <h3 class="sub">Os termos que aparecem em todo treino</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Termo</th><th>O que é</th><th>No nosso treino</th></tr></thead>
+      <tbody>
+        <tr><td>Token</td><td>Pedaço de texto que o modelo lê ou escreve. O custo é cobrado por token.</td><td>cerca de 280 por situação</td></tr>
+        <tr><td>Batch</td><td>Quantas situações ele vê antes de cada ajuste.</td><td>128</td></tr>
+        <tr><td>Passo (step)</td><td>Um ajuste do modelo, feito depois de um batch.</td><td>210 até agora</td></tr>
+        <tr><td>Época</td><td>Uma volta completa por todas as situações de treino.</td><td>852 passos; fizemos 25%</td></tr>
+        <tr><td>Learning rate</td><td>O tamanho de cada ajuste. Alto demais, o treino fica instável; baixo demais, ele quase não aprende.</td><td>0,0002 no pico</td></tr>
+        <tr><td>LoRA</td><td>Técnica que treina uma pequena correção por cima do modelo, em vez de mexer nele inteiro. Sai mais barato.</td><td>rank 32, o tamanho da correção</td></tr>
+        <tr><td>Checkpoint</td><td>Uma cópia salva do modelo no meio do treino. Dá para avaliar, jogar ou continuar dali.</td><td>passos 25, 50, 80, 160 e 210</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small" style="margin-top:12px">O treino roda no Tinker, um serviço que cobra pelos tokens processados. Assim não é preciso ter uma placa de vídeo potente.</p>
+
+    <h3 class="sub">Evals: as provas do modelo</h3>
+    <p>Um <b>eval</b> é uma prova com perguntas fixas e gabarito. Usamos duas, porque cada uma responde a uma pergunta diferente.</p>
+    <p><b>1. Teste do PokerBench: ele joga como o solver?</b> São mil situações de pré-flop e 10 mil de pós-flop, com duas notas:</p>
+    <ul>
+      <li><b>AA</b> (<i>action accuracy</i>): acertou a ação. Se o certo é <code>raise 13.5</code> e ele diz <code>raise 10</code>, conta.</li>
+      <li><b>EM</b> (<i>exact match</i>): acertou a ação e o valor. O mesmo <code>raise 10</code> não conta.</li>
+    </ul>
+    <p><b>2. Harness do projeto: ele entende de poker?</b> São oito provas próprias, do básico à decisão:</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Prova</th><th>O que pergunta</th><th>Nota</th></tr></thead>
+      <tbody>
+        <tr><td><code>legality_6max</code></td><td>A resposta é clara e a jogada é permitida?</td><td>% de respostas válidas</td></tr>
+        <tr><td><code>hand_compare</code></td><td>Qual destas duas mãos ganha?</td><td>% de acertos</td></tr>
+        <tr><td><code>hand_category</code></td><td>Que mão é esta: par, sequência, flush?</td><td>% de acertos</td></tr>
+        <tr><td><code>pot_odds</code></td><td>Que chance de ganhar é preciso ter para pagar esta aposta?</td><td>% de acertos</td></tr>
+        <tr><td><code>outs</code> e <code>equity</code></td><td>Quantas cartas salvam a mão? Qual é a chance de ganhar?</td><td>só acompanhamento, não reprovam</td></tr>
+        <tr><td><code>pushfold_6max</code></td><td>Com poucas fichas: all-in ou fold?</td><td>big blinds perdidos por mão</td></tr>
+        <tr><td><code>river_call_6max</code></td><td>Na última rodada: pagar ou desistir?</td><td>% do pote perdido</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:14px">Nas duas últimas, o que conta é quanto o erro custa: errar uma decisão quase empatada perde pouco, e errar uma óbvia perde muito. Dois jogadores artificiais marcam os limites: o <b>random</b>, que escolhe ao acaso, e o <b>oracle</b>, que sabe o gabarito.</p>
+    <p><b>O que ainda falta medir:</b> o modelo treinado não fez as provas do harness, e nenhum dos dois evals é uma partida. Eles mostram se ele decide bem em situações isoladas, não se ganha dinheiro jogando. Para isso existe a arena, logo abaixo.</p>
+
+    <h3 class="sub" id="comparacao">O que mudou com o treino</h3>
+    <p>Treinamos dois modelos. O Qwen3-8B foi o primeiro; depois mudamos para o Qwen3.5-4B, menor e mais novo, que foi melhor. Todos responderam às mesmas 400 situações.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Medida</th><th class="num">8B sem treino</th><th class="num">8B, 50 passos</th><th class="num">4B sem treino</th><th class="num">4B, 50 passos</th><th class="num">4B, 210 passos</th></tr></thead>
+      <tbody id="res"></tbody>
+    </table></div>
+    <p style="margin-top:14px"><b>O ponto fraco é apostar no pós-flop.</b> No teste completo, quando a jogada certa era apostar ou aumentar depois do flop, ele acertou 33% das vezes. Quando era o primeiro a apostar, só 17%: quase sempre preferiu dar check.</p>
+
+    <h3 class="sub" id="arena">A primeira partida de verdade</h3>
+    <p>Na prova, cada situação vem pronta e isolada. Numa partida, o modelo precisa jogar a mão inteira, contra adversários que reagem. Ligamos o modelo treinado à <b>PokerLLMArena</b>, uma mesa de 6 jogadores que roda no computador, e ele jogou 100 mãos contra 5 bots.</p>
+    <p>O modelo só sabe ler o texto do PokerBench. Por isso um <b>tradutor</b> reescreve a mesa da arena nesse texto e converte a resposta de volta, por exemplo <code>raise 13.5</code> em aumento para 1.350 fichas. Para conferir o tradutor, remontamos as 109 mil perguntas do treino: 99,1% saíram idênticas, letra por letra, e o resto difere só em arredondamento.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Medida</th><th>O que aconteceu</th></tr></thead>
+      <tbody>
+        <tr><td>Resultado</td><td>3º de 6, perdendo 21 big blinds em 100 mãos</td></tr>
+        <tr><td>Estilo</td><td>Entrou em 27% das mãos e, quando entrou, sempre aumentou</td></tr>
+        <tr><td>Situações novas</td><td>91% das 193 decisões não existem no treino, quase todas potes com 3 ou mais jogadores</td></tr>
+        <tr><td>Tempo</td><td>3,2 segundos por decisão, com limite de 10; uma resposta passou do tempo</td></tr>
+        <tr><td>Custo</td><td>Cerca de meio centavo de dólar no Tinker</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:14px"><b>Por que tantas situações novas?</b> Todos os exemplos do PokerBench depois do flop têm só 2 jogadores. Na arena, os bots que só pagam levam muitos potes até o flop com 3 ou 4 jogadores. Uma prova que mede 81% de acerto não garante que o modelo saiba jogar fora do que estudou.</p>
+    <p><b>Por que ainda não dá para dizer se ele é bom:</b> em 100 mãos a sorte pesa mais que a habilidade. A margem de erro vai de perder 871 a ganhar 829 big blinds a cada 100 mãos. Para separar as duas coisas, são precisas milhares de mãos. O passo a passo para rodar está no README, em "Jogar na arena".</p>
+
+    <h3 class="sub">As escolhas deste projeto e o motivo</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Escolha</th><th>Motivo</th></tr></thead>
+      <tbody id="dec"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band" id="piloto" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>O primeiro piloto, no Qwen3-8B, aprendeu rápido, mas não aposta no pós-flop</h2>
+    <p>Foram 50 passos, cerca de 6% de uma época. Tudo abaixo é medido, com os mesmos 400 spots de teste antes e depois. O resultado do Qwen3.5-4B está na <a href="#comparacao">comparação dos modelos</a>.</p>
+    <div class="figs">
+      <div class="fig"><div class="n">32 → 51%</div><div class="l">ações certas (AA). Os IC 95% não se sobrepõem: 28 a 37% antes, 46 a 56% depois</div></div>
+      <div class="fig"><div class="n">26 → 43%</div><div class="l">ação e valor exatos (EM)</div></div>
+      <div class="fig"><div class="n">33 → 100%</div><div class="l">respostas no formato exato</div></div>
+      <div class="fig"><div class="n red">81%</div><div class="l">AA do Llama-3-8B com fine-tuning no paper: a referência a buscar</div></div>
+    </div>
+    <div class="two">
+      <div>
+        <h3>A loss despencou nos primeiros 10 passos</h3>
+        <div class="key"><span><i style="border-color:var(--green)"></i>loss de treino</span><span><i class="d" style="border-color:var(--red)"></i>loss de validação</span></div>
+        <svg class="ch" id="pilotChart" height="250" role="img" aria-label="Loss real do piloto: treino de 8,8 para 0,6 e validação de 9,1 para 0,59 em 50 passos"></svg>
+        <p class="small">Passos do treino na horizontal. A validação foi de 9,10 para 0,70 no passo 25 e 0,59 no passo 50. A leitura mais provável: a queda brusca é sobretudo formato (ele para de escrever frases e responde só a ação), e a parte lenta, depois, é o poker.</p>
+      </div>
+      <div>
+        <h3>Acertos por ação, antes e depois</h3>
+        <div class="key"><span><i style="border-color:var(--muted)"></i>antes</span><span><i style="border-color:var(--green)"></i>depois do piloto</span></div>
+        <div id="cls"></div>
+        <p class="small">Cada linha tem de 45 a 59 spots, então olhe as diferenças grandes. O modelo original pagava quase tudo; por isso o call cai quando ele aprende a variar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="aprendemos">
+  <div class="wrap">
+    <h2>O que os evals e o piloto ensinaram até aqui</h2>
+    <div class="lessons" id="lessons"></div>
+  </div>
+</section>
+
+<section class="band" id="mecanismo" style="background:var(--soft)">
+  <div class="wrap two">
+    <div>
+      <h2>O SFT empurra a probabilidade da resposta certa para cima</h2>
+      <p>No treino, o modelo lê o spot e o Tinker mede quanta probabilidade ele dava à resposta do solver, token a token. A loss é o <b>NLL</b>, o "−log" dessa probabilidade, e cada passo ajusta os pesos LoRA para aumentá-la.</p>
+      <p>No nosso <code>poker_train</code>, a loss só incide sobre <code>ação&lt;|im_end|&gt;</code>. O modelo não é cobrado por reescrever o spot, só por responder certo e parar logo depois.</p>
+      <p>Para ler o número, faça a conta ao contrário: a probabilidade média por token é <code>e<sup>−NLL</sup></code>. Uma resposta como <code>raise 3.0</code> tem vários tokens, e todos precisam sair certos.</p>
+    </div>
+    <div class="panel">
+      <div class="ctl"><label for="nll">NLL por token <output id="nllv"></output></label>
+        <input id="nll" type="range" min="0" max="3" step="0.01" value="0.59"></div>
+      <div class="small">Probabilidade média do token certo</div>
+      <div class="big" id="pTok"></div>
+      <div class="prob"><div id="pBar"></div></div>
+      <div class="readout">
+        <div><b id="p3"></b><span>chance aproximada de acertar uma resposta inteira de 3 tokens, o tamanho médio dos nossos rótulos</span></div>
+        <div><b id="ppl"></b><span>perplexidade: entre quantos tokens o modelo "hesita"</span></div>
+      </div>
+      <p class="small">O controle começa em 0,59, a loss de validação do piloto no passo 50. Referências: um NLL de 2,3 dá 10% por token; 0,69 dá 50%; 0,1 dá 90%. A loss de validação do treino aparece no painel na mesma escala.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="simulador">
+  <div class="wrap">
+    <h2>As curvas de loss contam o que está acontecendo, se você souber o formato esperado</h2>
+    <p class="muted">Mexa no learning rate, nas épocas e no rank do LoRA para ver como as curvas costumam reagir. O modelo das curvas é <b>ilustrativo</b> (forma qualitativa, não previsão). Os números de passos e tokens são os do nosso treino: 109 mil exemplos, batch 128, cerca de 275 tokens por exemplo. No piloto real a queda inicial foi bem mais brusca (de 9 para menos de 1 em 10 passos); aqui ela é suavizada para as diferenças aparecerem.</p>
+    <div class="two">
+      <div class="panel">
+        <div class="key"><span><i style="border-color:var(--green)"></i>loss de treino</span><span><i class="d" style="border-color:var(--red)"></i>loss de validação</span><span><i style="border-color:var(--muted)"></i>fim da 1ª época</span></div>
+        <svg class="ch" id="simChart" height="260" role="img" aria-label="Curvas simuladas de loss de treino e de validação"></svg>
+        <div class="small" style="margin-top:8px">Learning rate ao longo do treino (warmup de 20 passos e queda linear até zero, como no <code>poker_train</code>)</div>
+        <svg class="ch" id="lrChart" height="70" role="img" aria-label="Agenda do learning rate"></svg>
+      </div>
+      <div>
+        <div class="ctl"><label for="lr">Learning rate <output id="lrv"></output></label>
+          <input id="lr" type="range" min="-5" max="-2.7" step="0.05" value="-3.7"></div>
+        <div class="ctl"><label for="ep">Épocas <output id="epv"></output></label>
+          <input id="ep" type="range" min="0.25" max="4" step="0.25" value="1"></div>
+        <div class="ctl"><label>Rank do LoRA</label>
+          <div class="seg" id="rank"><button data-r="8">8</button><button data-r="32" aria-pressed="true">32</button><button data-r="128">128</button></div></div>
+        <div class="seg" style="margin:6px 0 4px" id="presets">
+          <button data-p="ok">Padrão do projeto</button><button data-p="low">LR baixo demais</button><button data-p="high">LR alto demais</button><button data-p="over">Épocas demais</button></div>
+        <div class="readout">
+          <div><b id="steps"></b><span>passos</span></div>
+          <div><b id="toks"></b><span>tokens processados</span></div>
+          <div><b id="finalv"></b><span>loss de validação final (ilustrativa)</span></div>
+        </div>
+        <div class="diag" id="diag"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="padroes" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>Seis padrões cobrem quase tudo que você vai ver no painel</h2>
+    <p class="muted">Compare as curvas do painel (<code>results/dashboard.html</code>, seção Treino) com estes formatos. Linha cheia = treino, tracejada = validação ou eval.</p>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<section class="band" id="ruido">
+  <div class="wrap two">
+    <div>
+      <h2>Uma melhora só é real se passar do ruído do eval</h2>
+      <p>Cada eval é uma amostra. Com 200 spots, a mesma taxa de acerto oscila alguns pontos só pelo sorteio dos itens. Por isso o painel mostra intervalos de 95% e só pinta forte quando eles não se sobrepõem.</p>
+      <p>A validação gerativa do treino usa 200 spots a cada 100 passos. Ela serve para ver tendência, não para comparar dois checkpoints vizinhos. Para decidir, use o teste completo do PokerBench (11 mil spots) e o harness inteiro.</p>
+    </div>
+    <div class="panel">
+      <div class="ctl"><label for="nset">Tamanho do eval</label>
+        <select id="nset">
+          <option value="200">200 spots: validação durante o treino</option>
+          <option value="400">400 spots: baseline rápido do PokerBench (--limit 200)</option>
+          <option value="120">120 itens: push/fold ou river do harness</option>
+          <option value="11000">11.000 spots: teste completo do PokerBench</option>
+        </select></div>
+      <div class="ctl"><label for="pacc">Acurácia medida <output id="paccv"></output></label>
+        <input id="pacc" type="range" min="0.05" max="0.95" step="0.01" value="0.5"></div>
+      <div class="readout">
+        <div><b id="half"></b><span>margem de erro (IC 95%)</span></div>
+        <div><b id="mdd"></b><span>diferença mínima entre dois runs para ser real</span></div>
+      </div>
+      <svg class="ch" id="ciChart" height="80" role="img" aria-label="Intervalo de confiança da acurácia"></svg>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="roteiro">
+  <div class="wrap">
+    <h2>Roteiro: cada experimento muda uma coisa e termina numa decisão</h2>
+    <ol class="steps" id="steps-list"></ol>
+    <h3 style="margin-top:32px">Antes de cada experimento</h3>
+    <ul class="checklist">
+      <li>Escreva a hipótese numa frase: "LR 4e-4 chega no mesmo AA em metade dos passos".</li>
+      <li>Mude uma coisa só em relação ao run anterior.</li>
+      <li>Rode o baseline do <b>mesmo modelo base</b> que vai treinar, nos mesmos evals.</li>
+      <li>Defina antes o que conta como sucesso (os critérios ficam em <code>eval_criteria.json</code>).</li>
+      <li>Durante o treino, olhe a loss de validação, não só a de treino.</li>
+      <li>No fim, leia 20 erros no painel antes de olhar a média.</li>
+      <li>Anote a decisão (seguir, descartar, repetir com outra semente) junto do nome do run.</li>
+      <li>Avalie também o harness (<code>poker_evals</code>): treinar 6-max pode estragar outras habilidades.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="glossario" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>Glossário</h2>
+    <dl class="gl" id="gl"></dl>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap small">
+  Atualizado em 20/12/2026. PokerBench: <code>results/pokerbench-base-qwen3-8b</code> e <code>results/pokerbench-pilot-qwen3-8b</code>; <code>results/pokerbench-base-qwen3.5-4b</code> e <code>results/pokerbench-pilot-qwen3.5-4b</code> (200 + 200 spots, antes e depois); <code>results/pokerbench-sft-qwen3.5-4b-210</code> (11 mil spots). Curvas: <code>runs/pilot-qwen3-8b</code>, <code>runs/pilot-qwen3.5-4b</code> e <code>runs/sft-qwen3.5-4b-210</code>. Harness: <code>results/qwen3.5-4b-base</code> (4096 tokens). Dados de treino: <code>data_train/pokerbench/sft/manifest.json</code>. Referência do paper: arXiv 2501.08328, Tabela 2. As curvas do simulador e da galeria são ilustrativas.
+</div></footer>
+
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---------------------------------------------------------------- track
+const track = [
+  ['done', 'Montar os evals', 'harness de 3 níveis com gabaritos calculados'],
+  ['done', 'Medir baselines', 'random, oracle, Qwen3.5-4B e Qwen3-8B'],
+  ['done', 'Preparar os dados', '109 mil spots do PokerBench, limpos e balanceados'],
+  ['done', 'Treino piloto', '50 passos no Qwen3-8B: AA de 32% para 51%'],
+  ['done', 'Trocar o modelo base', 'piloto no Qwen3.5-4B: AA de 47% para 74%'],
+  ['done', 'Treino de 210 passos', 'PokerBench completo: AA de 81%'],
+  ['done', 'Primeira partida', '100 mãos na arena: 3º de 6, sem travar'],
+  ['now', 'Continuar ou parar?', 'a validação ainda melhorava no passo 210'],
+  ['', 'Avaliar no harness', 'evals 6-max, no modelo original e no treinado'],
+  ['', 'Decidir e iterar', 'critérios, ablações, depois RL e jogo'],
+];
+$('#track').innerHTML = track.map(([c, b, s]) => `<li class="${c}">${c === 'now' ? '<span class="tag">agora</span>' : ''}<b>${b}</b><span>${s}</span></li>`).join('');
+
+// ---------------------------------------------------------------- lessons
+const lessons = [
+  ['Acertar a prova não é saber jogar a partida', 'Na arena, 91% das decisões caíram em situações que o PokerBench não tem, quase todas potes com 3 ou mais jogadores depois do flop. A nota de 81% vale só para o tipo de situação que estava na prova.',
+   'Partida KRGJWM: 177 de 193 decisões fora do padrão do treino; todos os exemplos pós-flop do PokerBench têm 2 jogadores.',
+   'Antes de confiar numa nota, compare as situações do jogo real com as do treino. Os dados do próximo treino precisam de potes com vários jogadores.'],
+  ['A média esconde os vícios', 'O piloto do 8B acertou 51% no geral, mas zerou duas ações: nunca aposta no pós-flop e nunca dá check no pré-flop. Só a quebra por ação mostra isso.',
+   'PokerBench, depois do piloto: 0 de 57 em bet/raise no pós-flop; 0 de 45 em check no pré-flop (respondeu raise em todos).',
+   'Depois de cada treino, abra a matriz de confusão no report.md antes de comemorar a média.'],
+  ['Formato é a primeira coisa que o treino ensina', 'Era a nossa previsão e o piloto confirmou. Um modelo que já responde no formato certo ainda pode jogar mal, então esse ganho vem de graça e não conta como poker.',
+   'Formato exato: 33% antes, 100% depois de 50 passos.',
+   'Se o formato não chegar perto de 100% cedo, desconfie do template de chat.'],
+  ['Modelos pequenos pensam demais, e pensar não bastou', 'O Qwen3.5-4B escreve raciocínios longos e muitas respostas acabam antes do ANSWER. Mas a truncagem não explica tudo: mesmo nas decisões que ele terminou, não há sinal claro de que jogue melhor que o random.',
+   'Push/fold, só respostas válidas (89 de 120): perda de 0,206 bb, contra 0,178 do random nos mesmos spots. River (39 de 120): 8,4% do pote contra 10,4%.',
+   'Precisamos ensinar a decisão, e não só dar mais tokens. O SFT treina a resposta curta e direta.'],
+  ['Um eval desbalanceado mente', 'No primeiro dataset de push/fold, 93% das respostas certas eram shove: um bot que sempre dá shove pareceria ótimo.',
+   'Rebalanceado para 50/50 por ação e por stack. O PokerBench também balanceia as 4 classes no teste.',
+   'Sempre rode o baseline random e um "sempre a mesma ação": se algum vai bem, o eval tem um atalho.'],
+  ['Compare o mesmo modelo antes e depois', 'No PokerBench, cada piloto é comparado com o próprio modelo original, nos mesmos spots. No harness, só o Qwen3.5-4B original foi medido até agora.',
+   'results/qwen3.5-4b-base é o ponto de partida do 4B no harness.',
+   'Rode o harness também no checkpoint treinado do 4B, para saber se outras habilidades pioraram.'],
+  ['Os dados têm buracos que o teste não tem', 'No pré-flop de treino, check aparece em só 200 exemplos, mas é cerca de 25% do teste. Previmos que seria o ponto fraco, e foi no 8B, que não acertou nenhum. O Qwen3.5-4B já sabia dar esse check antes do treino e manteve o acerto.',
+   'manifest.json: pré-flop 30 mil (fold 11,5 mil, call 10,7 mil, agressivas 7,6 mil, check 200). O pós-flop tem 20 mil por ação, então a falta de apostas lá não é falta de dados. A hipótese é pouco treino, somado a haver mais check que bet na mesma situação.',
+   'Acompanhe as apostas do pós-flop: eram zero nos dois pilotos e chegaram a 33% de acerto com 210 passos.'],
+  ['Acertar o solver não é ganhar dinheiro', 'Os rótulos do PokerBench são a ação mais frequente do GTO, sem EV. No paper, o modelo com fine-tuning perdeu do GPT-4 em jogo real.',
+   'PokerBench mede imitação. O harness mede perda de EV em spots com gabarito exato.',
+   'Trate o SFT como ponto de partida e planeje RL com recompensa em fichas e partidas completas.'],
+];
+$('#lessons').innerHTML = lessons.map(([t, p, ev, d]) => `<div class="lesson"><h3>${t}</h3><p>${p}</p><p class="do">→ ${d}</p><div class="ev">Evidência: ${ev}</div></div>`).join('');
+
+// ---------------------------------------------------------------- resultados e escolhas
+const resultados = [
+  ['EM geral (ação e valor certos)', '25,8%', '42,8%', '43,0%', '66,8%', '78,0%'],
+  ['AA geral (ação certa)', '32,3%', '51,0%', '46,5%', '74,3%', '80,8%'],
+  ['AA no pré-flop', '29,0%', '49,0%', '46,5%', '85,5%', '90,5%'],
+  ['AA no pós-flop', '35,5%', '53,0%', '46,5%', '63,0%', '71,0%'],
+  ['Check certo no pré-flop', '3 de 45', '0 de 45', '45 de 45', '42 de 45', '45 de 45'],
+  ['Aposta certa no pós-flop', '23 de 57', '0 de 57', '2 de 57', '0 de 57', '21 de 57'],
+  ['Respostas no formato exato', '33%', '100%', '94%', '100%', '100%'],
+];
+$('#res').innerHTML = resultados.map(([m, ...v]) => `<tr><td>${m}</td>${v.map(x => `<td class="num">${x}</td>`).join('')}</tr>`).join('');
+
+const decisoes = [
+  ['6-max como jogo do projeto', 'É o jogo do PokerBench, e os evals de decisão do harness agora também são 6-max.'],
+  ['Qwen3.5-4B como modelo base, no lugar do Qwen3-8B', 'O 4B foi melhor antes e depois do treino curto, e o Tinker deixou de gerar respostas com o 8B.'],
+  ['Imitar o solver primeiro (SFT) e deixar o RL para depois', 'No RL, o modelo aprende jogando e recebendo recompensa. É mais caro e instável, e começa melhor com uma base boa.'],
+  ['PokerBench como fonte de dados', 'Já vem com rótulos de solver, licença Apache-2.0 e resultados de referência no paper.'],
+  ['Responder só a ação, sem raciocínio', 'É o formato do PokerBench, e o treino sai barato.'],
+  ['LoRA rank 32 com LR de 2e-4', 'É um ponto de partida comum para LoRA. O paper usou 1e-6 e não diz se treinou com LoRA.'],
+  ['30 mil spots de pré-flop e 80 mil de pós-flop', 'As mesmas quantidades do paper.'],
+  ['Balancear as ações', 'O teste também é balanceado. No pré-flop, dobrou os exemplos de bet/raise.'],
+  ['Remover duplicatas, conflitos e spots do teste', 'Evita que o modelo decore a prova.'],
+  ['Treinar pouco antes de treinar muito', 'Um piloto de 50 passos confirma que tudo funciona gastando uma fração do custo.'],
+];
+$('#dec').innerHTML = decisoes.map(([d, m]) => `<tr><td>${d}</td><td>${m}</td></tr>`).join('');
+
+// ---------------------------------------------------------------- svg helpers
+function line(pts, X, Y) { return pts.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(''); }
+function frame(svg, x0, x1, y0, y1, pad = { l: 40, r: 10, t: 10, b: 22 }) {
+  const W = svg.clientWidth || 300, H = +svg.getAttribute('height');
+  const X = (v) => pad.l + (v - x0) / (x1 - x0) * (W - pad.l - pad.r);
+  const Y = (v) => pad.t + (1 - (v - y0) / (y1 - y0)) * (H - pad.t - pad.b);
+  return { W, H, X, Y, pad };
+}
+function rnd(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+
+// ---------------------------------------------------------------- pilot (measured)
+const pilotTrain = [8.821, 8.171, 7.999, 7.014, 5.283, 3.18, 1.836, 1.653, 1.441, 1.068, 0.907, 0.982, 1.186, 1.17, 0.981, 0.875, 0.897, 0.917, 0.782, 0.798, 0.703, 0.772, 0.705, 0.742, 0.755, 0.635, 0.66, 0.644, 0.7, 0.645, 0.668, 0.619, 0.677, 0.675, 0.658, 0.675, 0.64, 0.604, 0.584, 0.686, 0.616, 0.645, 0.621, 0.556, 0.597, 0.528, 0.598, 0.591, 0.619, 0.596].map((y, i) => [i + 1, y]);
+const pilotVal = [[0, 9.10], [25, 0.70], [50, 0.59]];
+function pilotDraw() {
+  const svg = $('#pilotChart'), f = frame(svg, 0, 50, 0, 9.5);
+  let o = '';
+  [0, 2, 4, 6, 8].forEach(v => o += `<line x1="${f.pad.l}" x2="${f.W - f.pad.r}" y1="${f.Y(v)}" y2="${f.Y(v)}" stroke="var(--line)"/><text x="${f.pad.l - 8}" y="${f.Y(v) + 4}" text-anchor="end">${v}</text>`);
+  [0, 10, 20, 30, 40, 50].forEach(v => o += `<text x="${f.X(v)}" y="${f.H - 4}" text-anchor="${v === 50 ? 'end' : 'middle'}">${v}</text>`);
+  o += `<path d="${line(pilotTrain, f.X, f.Y)}" fill="none" stroke="var(--green)" stroke-width="2.5"/><path d="${line(pilotVal, f.X, f.Y)}" fill="none" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+  pilotVal.forEach(([x, y]) => o += `<circle cx="${f.X(x)}" cy="${f.Y(y)}" r="5" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/>`);
+  svg.innerHTML = o;
+}
+// ---------------------------------------------------------------- treino do 4B (medido): runs/pilot-qwen3.5-4b + runs/sft-qwen3.5-4b-210
+const trainNll = [1.72, 1.36, 1.05, 0.91, 0.85, 0.73, 0.84, 0.81, 0.74, 0.71, 0.67, 0.66, 0.69, 0.68, 0.58, 0.63, 0.6, 0.58, 0.48, 0.56, 0.47, 0.62, 0.63, 0.54, 0.62, 0.5, 0.54, 0.52, 0.54, 0.55, 0.52, 0.53, 0.55, 0.53, 0.52, 0.5, 0.49, 0.47, 0.41, 0.51, 0.46, 0.49, 0.44, 0.45, 0.48, 0.39, 0.44, 0.48, 0.5, 0.47, 0.44, 1.23, 0.63, 0.59, 0.56, 0.54, 0.63, 0.55, 0.55, 0.51, 0.53, 0.48, 0.55, 0.51, 0.49, 0.56, 0.46, 0.45, 0.53, 0.52, 0.47, 0.42, 0.5, 0.43, 0.46, 0.37, 0.41, 0.43, 0.39, 0.45, 0.46, 0.42, 0.45, 0.39, 0.4, 0.4, 0.41, 0.38, 0.47, 0.33, 0.38, 0.38, 0.41, 0.37, 0.4, 0.36, 0.51, 0.4, 0.34, 0.34, 0.38, 0.37, 0.35, 0.32, 0.35, 0.39, 0.31, 0.29, 0.4, 0.41, 0.31, 0.37, 0.34, 0.32, 0.37, 0.36, 0.32, 0.37, 0.3, 0.35, 0.37, 0.29, 0.41, 0.32, 0.41, 0.37, 0.37, 0.31, 0.28, 0.34, 0.36, 0.31, 0.27, 0.33, 0.41, 0.29, 0.37, 0.31, 0.32, 0.33, 0.28, 0.35, 0.28, 0.29, 0.3, 0.26, 0.3, 0.26, 0.29, 0.31, 0.31, 0.31, 0.25, 0.33, 0.38, 0.38, 0.31, 0.31, 0.27, 0.3, 0.31, 0.24, 0.36, 0.25, 0.27, 0.3, 0.27, 0.27, 0.34, 0.29, 0.29, 0.3, 0.27, 0.31, 0.33, 0.28, 0.29, 0.29, 0.24, 0.27, 0.25, 0.24, 0.26, 0.29, 0.26, 0.31, 0.22, 0.21, 0.29, 0.29, 0.25, 0.27, 0.3, 0.29, 0.24, 0.27, 0.27, 0.26, 0.23, 0.23, 0.27, 0.25, 0.25, 0.33, 0.28, 0.2, 0.27, 0.28, 0.23, 0.25].map((y, i) => [i + 1, y]);
+const valNll = [[0, 1.67], [25, 0.58], [50, 0.47], [80, 0.48], [160, 0.3], [210, 0.26]];
+function trainDraw() {
+  const svg = $('#trainChart'), f = frame(svg, 0, 210, 0, 1.8);
+  let o = '';
+  [0, 0.5, 1, 1.5].forEach(v => o += `<line x1="${f.pad.l}" x2="${f.W - f.pad.r}" y1="${f.Y(v)}" y2="${f.Y(v)}" stroke="var(--line)"/><text x="${f.pad.l - 8}" y="${f.Y(v) + 4}" text-anchor="end">${v.toFixed(1).replace('.', ',')}</text>`);
+  [0, 50, 100, 150, 210].forEach(v => o += `<text x="${f.X(v)}" y="${f.H - 4}" text-anchor="${v === 210 ? 'end' : 'middle'}">${v}</text>`);
+  o += `<path d="${line(trainNll, f.X, f.Y)}" fill="none" stroke="var(--green)" stroke-width="2"/><path d="${line(valNll, f.X, f.Y)}" fill="none" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+  valNll.forEach(([x, y]) => o += `<circle cx="${f.X(x)}" cy="${f.Y(y)}" r="5" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/>`);
+  svg.innerHTML = o;
+}
+// [spot, total, right before, right after]
+const cls = [['Pré-flop: fold', 59, 0, 25], ['Pré-flop: call', 51, 51, 38], ['Pré-flop: raise', 45, 4, 35], ['Pré-flop: check', 45, 3, 0],
+  ['Pós-flop: fold', 48, 0, 21], ['Pós-flop: call', 48, 48, 38], ['Pós-flop: check', 47, 0, 47], ['Pós-flop: aposta', 57, 23, 0]];
+const pc = (a, n) => Math.round(100 * a / n);
+$('#cls').innerHTML = cls.map(([l, n, a, b]) => `<div class="cr${b ? '' : ' zero'}"><span>${l}</span><span class="bars"><i style="width:${pc(a, n)}%"></i><i style="width:${pc(b, n)}%"></i></span><span>${pc(a, n)} → ${pc(b, n)}%</span></div>`).join('');
+
+// ---------------------------------------------------------------- NLL converter
+function nllDraw() {
+  const x = +$('#nll').value, p = Math.exp(-x);
+  $('#nllv').textContent = x.toFixed(2);
+  $('#pTok').textContent = (100 * p).toFixed(1) + '%';
+  $('#pBar').style.width = (100 * p) + '%';
+  $('#p3').textContent = (100 * p ** 3).toFixed(1) + '%';
+  $('#ppl').textContent = Math.exp(x).toFixed(2);
+}
+$('#nll').addEventListener('input', nllDraw); nllDraw();
+
+// ---------------------------------------------------------------- simulator
+const N = 109000, B = 128, TOK = 275;
+let rank = 32;
+function simulate(lr, ep, r) {
+  const steps = Math.ceil(ep * N / B), epochSteps = N / B, warm = 20;
+  const m = lr / 2e-4;
+  const sched = (t) => t < warm ? (t + 1) / warm : Math.max(0, 1 - (t - warm) / Math.max(1, steps - warm));
+  const unstable = Math.max(0, Math.log2(m) - 1.2);          // LR well above the sweet spot
+  const capFloor = { 8: 0.42, 32: 0.36, 128: 0.35 }[r];
+  const memo = { 8: 0.05, 32: 0.08, 128: 0.12 }[r];          // how fast it memorizes repeated data
+  const rand = rnd(7), train = [], val = [];
+  let prog = 0;
+  for (let t = 0; t < steps; t++) {
+    prog += Math.min(m, 4) * sched(t) / 90;
+    const seen = t / epochSteps;
+    const base = capFloor + unstable * 0.35 + (2.6 - capFloor) * Math.exp(-prog);
+    const extra = Math.max(0, seen - 1);
+    const tr = base - memo * extra * 1.4 * Math.min(1, prog / 3);
+    const noise = (rand() - 0.5) * (0.12 + unstable * 0.6) * (0.4 + Math.exp(-prog));
+    const spike = unstable > 0.3 && rand() < 0.01 * unstable ? unstable * 0.8 : 0;
+    train.push([t, Math.max(0.05, tr + noise + spike)]);
+    if (t % Math.max(1, Math.round(steps / 40)) === 0 || t === steps - 1)
+      val.push([t, base + 0.03 + memo * extra ** 1.6 * 1.1 + unstable * 0.1]);
+  }
+  return { steps, epochSteps, train, val, sched, m, unstable };
+}
+function simDraw() {
+  const lr = 10 ** +$('#lr').value, ep = +$('#ep').value;
+  $('#lrv').textContent = lr.toExponential(1).replace('e', '×10^');
+  $('#epv').textContent = ep.toString().replace('.', ',');
+  const s = simulate(lr, ep, rank);
+  const svg = $('#simChart');
+  const ymax = Math.max(2.8, ...s.train.map(p => p[1]));
+  const f = frame(svg, 0, s.steps, 0, ymax);
+  let out = '';
+  [0, 0.5, 1, 1.5, 2, 2.5].filter(v => v <= ymax).forEach(v => out += `<line x1="${f.pad.l}" x2="${f.W - f.pad.r}" y1="${f.Y(v)}" y2="${f.Y(v)}" stroke="var(--line)"/><text x="${f.pad.l - 6}" y="${f.Y(v) + 4}" text-anchor="end">${v.toFixed(1)}</text>`);
+  [0, 0.25, 0.5, 0.75, 1].forEach(q => { const t = Math.round(q * s.steps); out += `<text x="${f.X(t)}" y="${f.H - 4}" text-anchor="${q === 0 ? 'start' : q === 1 ? 'end' : 'middle'}">${t}</text>`; });
+  if (s.epochSteps < s.steps - 1) out += `<line x1="${f.X(s.epochSteps)}" x2="${f.X(s.epochSteps)}" y1="${f.pad.t}" y2="${f.H - f.pad.b}" stroke="var(--muted)" stroke-width="1.5"/>`;
+  out += `<path d="${line(s.train, f.X, f.Y)}" fill="none" stroke="var(--green)" stroke-width="1.6" opacity=".9"/>`;
+  out += `<path d="${line(s.val, f.X, f.Y)}" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+  svg.innerHTML = out;
+  const lsvg = $('#lrChart'), g = frame(lsvg, 0, s.steps, 0, 1.05, { l: 40, r: 10, t: 4, b: 4 });
+  const pts = []; for (let t = 0; t < s.steps; t += Math.max(1, Math.floor(s.steps / 200))) pts.push([t, s.sched(t)]);
+  lsvg.innerHTML = `<path d="${line(pts, g.X, g.Y)}" fill="none" stroke="var(--green)" stroke-width="2"/><text x="${g.pad.l - 6}" y="${g.Y(1) + 8}" text-anchor="end">pico</text>`;
+  $('#steps').textContent = s.steps.toLocaleString('pt-BR');
+  $('#toks').textContent = (s.steps * B * TOK / 1e6).toFixed(0) + ' M';
+  const fv = s.val[s.val.length - 1][1];
+  $('#finalv').textContent = fv.toFixed(2);
+  let d;
+  if (s.unstable > 0.3) d = 'LR alto demais: a loss de treino fica nervosa, com picos, e para num patamar mais alto. Reduza o LR pela metade.';
+  else if (s.m < 0.25) d = 'LR baixo demais: as curvas ainda estão caindo quando o treino acaba. O modelo nem chegou a aprender, então aumente o LR antes de aumentar as épocas.';
+  else if (ep > 1.5) d = 'Épocas demais: depois da 1ª época, o treino continua caindo (decoreba) e a validação sobe. Pare no ponto mais baixo da validação ou use menos épocas.';
+  else d = 'Curva saudável: queda rápida no início, depois descida lenta, com treino e validação juntos. Com LoRA, a faixa de 1e-4 a 4e-4 costuma funcionar.';
+  $('#diag').textContent = d;
+}
+['lr', 'ep'].forEach(id => $('#' + id).addEventListener('input', simDraw));
+$('#rank').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; rank = +b.dataset.r; $('#rank').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); simDraw(); });
+const presets = { ok: [-3.7, 1, 32], low: [-4.9, 1, 32], high: [-2.8, 1, 32], over: [-3.7, 3.5, 128] };
+$('#presets').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const [l, ep, r] = presets[b.dataset.p];
+  $('#lr').value = l; $('#ep').value = ep; rank = r; $('#rank').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.r === r)); simDraw(); });
+
+// ---------------------------------------------------------------- gallery
+const pats = [
+  ['Saudável', 'Treino e validação descem juntos e achatam.', 'Siga. Avalie o checkpoint final.',
+    (t) => 0.4 + 2 * Math.exp(-t * 5), (t) => 0.45 + 2 * Math.exp(-t * 5)],
+  ['Overfitting', 'O treino continua caindo, mas a validação faz um "U" e sobe.', 'Use o checkpoint do fundo do U, menos épocas, mais dados ou rank menor.',
+    (t) => 0.2 + 2 * Math.exp(-t * 5) - 0.15 * t, (t) => 0.5 + 2 * Math.exp(-t * 5) + 0.5 * Math.max(0, t - 0.4) ** 1.5],
+  ['LR alto demais', 'Picos e serrilhado, loss parada num patamar alto ou explodindo.', 'Divida o LR por 2 ou 4. Confira o warmup.',
+    (t) => 1.1 + 0.9 * Math.exp(-t * 8) + 0.25 * Math.sin(t * 60) * (t > 0.1), (t) => 1.25 + 0.8 * Math.exp(-t * 8)],
+  ['LR baixo / poucos passos', 'Tudo ainda descendo em linha quase reta quando o treino acaba.', 'Aumente o LR antes de treinar mais tempo.',
+    (t) => 2.4 - 0.9 * t, (t) => 2.45 - 0.88 * t],
+  ['A loss cai, o eval não sobe', 'A validação melhora, mas EM/AA (ou o harness) fica parado. Em geral o modelo aprendeu o formato, ou um atalho como "sempre call".', 'Leia os erros e a matriz de confusão por classe. Confira o balanceamento.',
+    (t) => 0.4 + 2 * Math.exp(-t * 5), (t) => 0.3 + 0.02 * Math.sin(t * 25)],
+  ['Eval ruidoso', 'O eval sobe e desce de um ponto para o outro, sem tendência clara.', 'Não decida por um ponto só. Olhe a tendência e use evals maiores para comparar.',
+    (t) => 0.4 + 2 * Math.exp(-t * 5), (t) => 0.55 + 0.25 * (1 - Math.exp(-t * 3)) + 0.06 * Math.sin(t * 37) * Math.cos(t * 11)],
+];
+$('#gallery').innerHTML = pats.map(([t, p, d], i) => `<div class="pat"><h3>${t}</h3><svg class="ch" height="90" data-i="${i}" role="img" aria-label="${esc(t)}"></svg><p>${p}</p><p class="do">→ ${d}</p></div>`).join('');
+function galleryDraw() {
+  document.querySelectorAll('#gallery svg').forEach((svg) => {
+    const [, , , fa, fb] = pats[+svg.dataset.i];
+    const A = [], Bp = []; for (let k = 0; k <= 80; k++) { const t = k / 80; A.push([t, fa(t)]); Bp.push([t, fb(t)]); }
+    const ys = A.concat(Bp).map(p => p[1]), lo = Math.min(...ys), hi = Math.max(...ys);
+    const f = frame(svg, 0, 1, lo - 0.05, hi + 0.05, { l: 4, r: 4, t: 4, b: 4 });
+    svg.innerHTML = `<line x1="4" x2="${f.W - 4}" y1="${f.H - 4}" y2="${f.H - 4}" stroke="var(--line)"/>` +
+      `<path d="${line(A, f.X, f.Y)}" fill="none" stroke="var(--green)" stroke-width="2"/>` +
+      `<path d="${line(Bp, f.X, f.Y)}" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+  });
+}
+
+// ---------------------------------------------------------------- CI calculator
+function ciDraw() {
+  const n = +$('#nset').value, p = +$('#pacc').value;
+  const half = 1.96 * Math.sqrt(p * (1 - p) / n);
+  $('#paccv').textContent = (100 * p).toFixed(0) + '%';
+  $('#half').textContent = '±' + (100 * half).toFixed(1) + ' p.p.';
+  $('#mdd').textContent = (100 * half * Math.SQRT2).toFixed(1) + ' p.p.';
+  const svg = $('#ciChart'), f = frame(svg, 0, 1, 0, 1, { l: 8, r: 8, t: 10, b: 22 });
+  const y = f.Y(0.55);
+  let out = `<line x1="${f.X(0)}" x2="${f.X(1)}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="2"/>`;
+  [0, 0.25, 0.5, 0.75, 1].forEach(v => out += `<text x="${f.X(v)}" y="${f.H - 4}" text-anchor="${v === 0 ? 'start' : v === 1 ? 'end' : 'middle'}">${v * 100}%</text>`);
+  out += `<rect x="${f.X(Math.max(0, p - half))}" y="${y - 9}" width="${f.X(Math.min(1, p + half)) - f.X(Math.max(0, p - half))}" height="18" rx="4" fill="var(--felt)" opacity=".25"/>`;
+  out += `<circle cx="${f.X(p)}" cy="${y}" r="7" fill="var(--felt)" stroke="var(--bg)" stroke-width="2"/>`;
+  svg.innerHTML = out;
+}
+['nset', 'pacc'].forEach(id => $('#' + id).addEventListener('input', ciDraw));
+
+// ---------------------------------------------------------------- roadmap
+const steps = [
+  ['Continuar até 1 época', 'Faltam 642 dos 852 passos, cerca de US$ 18 e pouco mais de 1 hora. O comando parte do checkpoint do passo 210.',
+   'python -m poker_train train --resume tinker://425ea225-9ef2-516d-81e0-f51869b7a7a1:train:0/weights/sft-qwen3.5-4b-210-state-final --start-step 210 --max-steps 852 --name sft-4b-v1'],
+  ['Avaliar no teste completo e olhar por ação', 'Sem --limit, são 11 mil spots e uma margem de cerca de 1 ponto. Troque CAMINHO pelo sampler_path de runs/sft-4b-v1/checkpoints.jsonl. Três perguntas: passou dos 81% do passo 210? Aposta no pós-flop? Continua dando check no pré-flop?',
+   'python -m poker_train eval --model-path CAMINHO --name sft-4b-v1\npython -m poker_evals run --agent tinker --model-path CAMINHO --max-tokens 4096 --workers 32 --name sft-4b-v1-step852'],
+  ['Corrigir os vícios que sobrarem', 'Se as apostas do pós-flop continuarem raras, balanceie check e bet dentro da mesma situação e compare. Mude só isso entre um treino e outro.',
+   'python -m poker_train compare results/pokerbench-base-qwen3.5-4b results/pokerbench-sft-qwen3.5-4b-210 results/pokerbench-sft-4b-v1'],
+  ['Ablações, uma de cada vez', 'Teste LR (1e-4 e 4e-4), rank (8 e 128) e um modelo maior, o Qwen3.5-9B, com os baselines dele primeiro. Depois, parta para RL com recompensa em fichas.',
+   'python -m poker_train train --base-model Qwen/Qwen3.5-4B --lr 4e-4 --name sft-4b-lr4e-4'],
+];
+$('#steps-list').innerHTML = steps.map(([t, p, c], i) => `<li><div><h3>${t}</h3><p>${p}</p><button class="copy" data-i="${i}">Copiar</button><pre>${esc(c)}</pre></div></li>`).join('');
+$('#steps-list').addEventListener('click', async (e) => { const b = e.target.closest('.copy'); if (!b) return;
+  try { await navigator.clipboard.writeText(steps[+b.dataset.i][2]); b.textContent = 'Copiado'; } catch { b.textContent = 'Selecione e copie'; }
+  setTimeout(() => b.textContent = 'Copiar', 1600); });
+
+// ---------------------------------------------------------------- glossary
+const gl = [
+  ['Spot', 'Uma situação de jogo: suas cartas, a mesa, o pote e o que os outros já fizeram.'],
+  ['Pré-flop e pós-flop', 'Antes e depois de as primeiras cartas comuns aparecerem na mesa. As rodadas do pós-flop são flop, turn e river.'],
+  ['Solver e GTO', 'Solver é o programa que calcula a estratégia. GTO é a estratégia que nenhum adversário consegue explorar.'],
+  ['Big blind (bb)', 'A aposta mínima, usada como unidade de medida. "bb/100" são os big blinds ganhos a cada 100 mãos.'],
+  ['Baseline', 'A nota do modelo antes do treino, usada como ponto de comparação.'],
+  ['SFT (supervised fine-tuning)', 'Treinar o modelo para imitar respostas certas (aqui, a ação do solver) num conjunto de exemplos.'],
+  ['LoRA e rank', 'Em vez de mexer em todos os pesos, treina-se uma correção pequena de "rank" r. Rank maior dá mais capacidade e mais risco de decorar.'],
+  ['Learning rate (LR)', 'O tamanho de cada ajuste. LoRA costuma usar LRs maiores que o treino do modelo inteiro. Aqui é 2e-4; o paper usou 1e-6, sem dizer se foi com LoRA.'],
+  ['Warmup e decaimento', 'O LR sobe de zero nos primeiros 20 passos, para não chacoalhar o modelo, e depois cai linearmente até zero.'],
+  ['Passo, batch e época', 'Um passo processa um batch de 128 exemplos. Uma época é passar uma vez por todos os 109 mil: 852 passos.'],
+  ['NLL / loss', '−log da probabilidade que o modelo dá ao token certo, em média. Quanto menor, melhor; e^−NLL é a probabilidade por token.'],
+  ['Validação', 'Exemplos separados que o treino nunca vê. A loss neles revela overfitting; a de treino, não.'],
+  ['EM e AA', 'Exact match: ação e valor idênticos ao rótulo. Action accuracy: só a classe (fold, check, call ou agressiva).'],
+  ['Checkpoint e sampler weights', 'Fotografia dos pesos num passo. As sampler weights (tinker://...) são as que dá para avaliar e usar para jogar.'],
+  ['Overfitting', 'O modelo decora o treino e piora no que não viu. Sinal: a validação sobe enquanto o treino desce.'],
+  ['IC 95%', 'Faixa onde a métrica verdadeira provavelmente está, dado o tamanho do eval. Dois runs só diferem de verdade se as faixas se separam.'],
+  ['Perda de EV', 'Quantas fichas (bb) a decisão do modelo custa em média, comparada à melhor. É a métrica de decisão do harness.'],
+];
+$('#gl').innerHTML = gl.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('');
+
+// ---------------------------------------------------------------- draw + resize
+function drawAll() { trainDraw(); pilotDraw(); simDraw(); galleryDraw(); ciDraw(); }
+drawAll();
+const ro = new ResizeObserver(() => drawAll());
+ro.observe(document.body);
+}
+</script>
+</body>
+</html>

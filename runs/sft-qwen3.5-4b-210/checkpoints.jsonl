@@ -1,0 +1,3 @@
+{"step": 80, "state_path": "tinker://425ea225-9ef2-516d-81e0-f51869b7a7a1:train:0/weights/sft-qwen3.5-4b-210-state-000080"}
+{"step": 160, "state_path": "tinker://425ea225-9ef2-516d-81e0-f51869b7a7a1:train:0/weights/sft-qwen3.5-4b-210-state-000160"}
+{"step": 210, "state_path": "tinker://425ea225-9ef2-516d-81e0-f51869b7a7a1:train:0/weights/sft-qwen3.5-4b-210-state-final", "sampler_path": "tinker://425ea225-9ef2-516d-81e0-f51869b7a7a1:train:0/sampler_weights/sft-qwen3.5-4b-210-final"}

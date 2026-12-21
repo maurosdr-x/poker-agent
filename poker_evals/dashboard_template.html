@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de pós-treino · poker-agent</title>
+<style>
+.pd {
+  color-scheme: light;
+  --bg: #f6f6f4; --surface: #ffffff; --border: #e3e3df; --grid: #ececea;
+  --text: #191919; --text-2: #666666; --text-3: #8d8d8d;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --ref: #9a9a9a;
+  --better: #cce3fd; --better-strong: #84b9f3; --worse: #fbd5d5; --worse-strong: #f3a3a3;
+  --good: #0aac23; --critical: #dc3c3d; --warn: #b07a00;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  .pd {
+    color-scheme: dark;
+    --bg: #111111; --surface: #191919; --border: #2c2c2c; --grid: #262626;
+    --text: #efefef; --text-2: #9c9c9c; --text-3: #777777;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --ref: #777777;
+    --better: #10305a; --better-strong: #1b64be; --worse: #4a1a1a; --worse-strong: #8f2a2a;
+    --warn: #e0a800;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.pd { background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+      min-height: 100vh; padding: 24px clamp(12px, 3vw, 40px) 64px; }
+.pd h1 { font-size: 22px; margin: 0 0 4px; font-weight: 650; }
+.pd h2 { font-size: 16px; margin: 0 0 4px; font-weight: 650; }
+.pd h3 { font-size: 14px; margin: 0 0 8px; font-weight: 600; }
+.pd .sub { color: var(--text-2); margin: 0 0 16px; }
+.pd .muted { color: var(--text-2); }
+.pd nav { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 20px; position: sticky; top: 0;
+          background: var(--bg); padding: 8px 0; z-index: 5; }
+.pd nav a { color: var(--text); text-decoration: none; padding: 5px 10px; border: 1px solid var(--border);
+            border-radius: 999px; background: var(--surface); font-size: 13px; }
+.pd nav a:hover { border-color: var(--text-3); }
+.pd section { background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+              padding: 18px; margin-bottom: 18px; }
+.pd .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
+                    flex-wrap: wrap; margin-bottom: 12px; }
+.pd .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 18px; }
+.pd .tile { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.pd .tile .k { color: var(--text-2); font-size: 12px; }
+.pd .tile .v { font-size: 24px; font-weight: 650; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.pd .tile .n { color: var(--text-2); font-size: 12px; }
+.pd select { font: inherit; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border);
+             background: var(--surface); color: var(--text); }
+.pd .table-wrap { overflow-x: auto; }
+.pd table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.pd th, .pd td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+.pd th { font-weight: 600; color: var(--text-2); font-size: 12px; vertical-align: bottom; }
+.pd th:first-child, .pd td:first-child { text-align: left; }
+.pd th .metric { display: block; font-weight: 400; color: var(--text-3); }
+.pd tr.ref td { color: var(--text-2); }
+.pd tr.clickable { cursor: pointer; }
+.pd tr.clickable:hover td { background: color-mix(in srgb, var(--text) 4%, transparent); }
+.pd tr.selected td:first-child { box-shadow: inset 3px 0 0 var(--s1); }
+.pd td.better { background: var(--better); } .pd td.better-strong { background: var(--better-strong); }
+.pd td.worse { background: var(--worse); } .pd td.worse-strong { background: var(--worse-strong); }
+.pd td .d { display: block; font-size: 11px; color: var(--text-2); }
+.pd .ok { color: var(--good); font-weight: 600; } .pd .bad { color: var(--critical); font-weight: 600; }
+.pd .badge { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 999px; margin-left: 6px;
+             border: 1px solid var(--border); color: var(--text-2); vertical-align: 1px; }
+.pd .badge.warn { color: var(--warn); border-color: currentColor; }
+.pd .legend-note { color: var(--text-2); font-size: 12px; margin-top: 10px; display: flex; gap: 14px; flex-wrap: wrap; }
+.pd .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; }
+.pd .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+.pd .card { border: 1px solid var(--border); border-radius: 8px; padding: 12px; min-width: 0; }
+.pd .card .desc { color: var(--text-2); font-size: 12px; margin: -4px 0 8px; }
+.pd .chart { position: relative; }
+.pd .chart svg { display: block; overflow: visible; }
+.pd .chart-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--text-2); margin-bottom: 6px; }
+.pd .chart-legend .line { display: inline-block; width: 14px; height: 0; border-top: 2px solid; vertical-align: 3px; margin-right: 4px; }
+.pd .chart-legend .line.dashed { border-top-style: dashed; }
+.pd .tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border);
+           border-radius: 6px; padding: 6px 8px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.12);
+           white-space: nowrap; z-index: 3; display: none; font-variant-numeric: tabular-nums; }
+.pd .tip b { font-weight: 600; }
+.pd .empty { color: var(--text-2); padding: 18px; border: 1px dashed var(--border); border-radius: 8px; text-align: center; }
+.pd code { font-family: var(--mono); font-size: 12px; background: color-mix(in srgb, var(--text) 7%, transparent);
+           padding: 1px 5px; border-radius: 4px; }
+.pd details { border: 1px solid var(--border); border-radius: 8px; margin: 8px 0; }
+.pd details > summary { cursor: pointer; padding: 9px 12px; font-weight: 600; }
+.pd details .body { padding: 0 12px 12px; }
+.pd .fail { border-top: 1px solid var(--border); padding: 10px 0; }
+.pd .fail .meta { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--text-2); margin-bottom: 6px; }
+.pd .fail .gold { font-size: 13px; margin-bottom: 6px; }
+.pd pre { font-family: var(--mono); font-size: 12px; white-space: pre-wrap; word-break: break-word; margin: 0;
+          background: color-mix(in srgb, var(--text) 4%, transparent); padding: 8px 10px; border-radius: 6px;
+          max-height: 280px; overflow: auto; }
+.pd details.inner { border: none; margin: 6px 0 0; }
+.pd details.inner > summary { font-weight: 400; color: var(--text-2); padding: 2px 0; font-size: 12px; }
+.pd .kv { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; font-size: 13px; margin-bottom: 12px; }
+.pd .kv div:nth-child(odd) { color: var(--text-2); }
+</style>
+</head>
+<body>
+<div class="pd" id="app">
+  <h1>Painel de pós-treino · poker-agent</h1>
+  <p class="sub" id="generated"></p>
+  <div class="tiles" id="tiles"></div>
+  <nav>
+    <a href="#boletim">Boletim</a><a href="#curvas">Evals por passo</a><a href="#treino">Treino</a>
+    <a href="#pokerbench">PokerBench</a><a href="#detalhe">Erros por run</a>
+  </nav>
+
+  <section id="boletim">
+    <div class="section-head">
+      <div><h2>Boletim</h2>
+        <div class="muted">Métrica principal de cada eval com IC 95%. A cor compara com o baseline escolhido.
+          Clique numa linha para ver os erros daquele run.</div></div>
+      <label class="muted">Baseline&nbsp;<select id="baseline"></select></label>
+    </div>
+    <div class="table-wrap"><table id="board"></table></div>
+    <div class="legend-note">
+      <span><span class="sw" style="background:var(--better-strong)"></span>melhor que o baseline (ICs não se sobrepõem)</span>
+      <span><span class="sw" style="background:var(--better)"></span>melhor, dentro do ruído</span>
+      <span><span class="sw" style="background:var(--worse)"></span>pior, dentro do ruído</span>
+      <span><span class="sw" style="background:var(--worse-strong)"></span>pior (ICs não se sobrepõem)</span>
+      <span><span class="ok">✓</span>/<span class="bad">✗</span> critério de lançamento (<code>eval_criteria.json</code>)</span>
+      <span>"respondeu X%, nessas Y": a nota só nas respostas utilizáveis. Se só o X subir, o modelo aprendeu a responder, não a jogar.</span>
+    </div>
+  </section>
+
+  <section id="curvas">
+    <div class="section-head"><div><h2>Evals por passo de treino</h2>
+      <div class="muted">Uma linha por experimento. Tracejado = referências (random, oracle e o baseline).</div></div></div>
+    <div id="curves"></div>
+  </section>
+
+  <section id="treino">
+    <div class="section-head"><div><h2>Treino</h2>
+      <div class="muted">Logs de <code>runs/&lt;nome&gt;/</code> escritos pelo <code>poker_train</code>.</div></div></div>
+    <div id="training"></div>
+  </section>
+
+  <section id="pokerbench">
+    <div class="section-head"><div><h2>PokerBench</h2>
+      <div class="muted">Resultados de <code>python -m poker_train eval</code> (EM = exact match, AA = action accuracy).</div></div></div>
+    <div id="pb"></div>
+    <div id="pbclass"></div>
+  </section>
+
+  <section id="detalhe">
+    <div class="section-head">
+      <div><h2>Erros por run</h2><div class="muted">Todas as métricas e os itens errados (decisões mais caras primeiro).</div></div>
+      <label class="muted">Run&nbsp;<select id="runsel"></select></label>
+    </div>
+    <div id="detail"></div>
+  </section>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+
+// ------------------------------------------------------------------ helpers
+const $ = (s) => document.querySelector(s);
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'style') el.setAttribute('style', v);
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  return el;
+}
+const svgNS = 'http://www.w3.org/2000/svg';
+function s(tag, attrs) { const el = document.createElementNS(svgNS, tag); for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, v); return el; }
+const isRate = (m) => !/ev_loss|mae/.test(m);
+function fmt(m, v) { if (v == null || Number.isNaN(v)) return '—'; return isRate(m) ? (100 * v).toFixed(1) + '%' : (+v).toFixed(3); }
+function fmtCI(m, x) { if (!x || x.value == null) return '—'; return isRate(m) ? `[${(100*x.lo).toFixed(1)}, ${(100*x.hi).toFixed(1)}]` : `[${x.lo.toFixed(3)}, ${x.hi.toFixed(3)}]`; }
+function fmtDelta(m, d) { const sign = d > 0 ? '+' : d < 0 ? '−' : '±'; const a = Math.abs(d); return isRate(m) ? `${sign}${(100*a).toFixed(1)} p.p.` : `${sign}${a.toFixed(3)}`; }
+const TASKS = DATA.tasks, TASK = Object.fromEntries(TASKS.map(t => [t.name, t]));
+const evals = DATA.evals;
+const real = evals.filter(e => !e.reference);
+const refs = evals.filter(e => e.reference);
+const manifestSha = Object.fromEntries(Object.entries((DATA.manifest || {}).tasks || {}).map(([k, v]) => [k, v.sha]));
+const mainOf = (e, t) => e.tasks[t] ? e.tasks[t].metrics[TASK[t].main_metric] : null;
+function passes(task, metricObj) {
+  const c = DATA.criteria[task]; if (!c || !metricObj || metricObj.value == null) return null;
+  if (c.metric && c.metric !== TASK[task].main_metric) return null;
+  if (c.min != null) return metricObj.value >= c.min;
+  if (c.max != null) return metricObj.value <= c.max;
+  return null;
+}
+function datasetIssue(e) {
+  if (e.limit) return `parcial (limit ${e.limit})`;
+  for (const [t, sha] of Object.entries(e.datasets || {})) if (manifestSha[t] && manifestSha[t] !== sha) return 'eval set diferente';
+  return null;
+}
+
+// ------------------------------------------------------------------ header + tiles
+$('#generated').textContent = `Gerado em ${DATA.generated.replace('T', ' ')} · ${evals.length} runs de eval · ${DATA.training.length} treinos · regenere com: python -m poker_evals dashboard`;
+(function tiles() {
+  const box = $('#tiles');
+  const latest = real[real.length - 1];
+  const tile = (k, v, n) => box.append(h('div', { class: 'tile' }, h('div', { class: 'k' }, k), h('div', { class: 'v' }, v), h('div', { class: 'n' }, n || '')));
+  tile('Runs de eval', String(real.length), `+ ${refs.length} de referência`);
+  if (latest) {
+    const res = TASKS.map(t => passes(t.name, mainOf(latest, t.name))).filter(x => x !== null);
+    tile('Critérios no último run', res.length ? `${res.filter(Boolean).length}/${res.length}` : '—', latest.run);
+    const tr = Object.values(latest.tasks).map(t => t.truncated_rate).filter(x => x != null);
+    tile('Respostas truncadas', tr.length ? (100 * tr.reduce((a, b) => a + b, 0) / tr.length).toFixed(0) + '%' : '—', 'média dos evals, último run');
+  }
+  const lastTrain = DATA.training[DATA.training.length - 1];
+  if (lastTrain) {
+    const m = lastTrain.metrics[lastTrain.metrics.length - 1];
+    tile('Último treino', m ? `passo ${m.step}` : '—', lastTrain.name);
+  }
+})();
+
+// ------------------------------------------------------------------ leaderboard
+let baselineRun = (real.find(e => /base/i.test(e.run)) || real[0] || evals[0] || {}).run;
+let selectedRun = (real[real.length - 1] || evals[evals.length - 1] || {}).run;
+(function baselineSelect() {
+  const sel = $('#baseline');
+  evals.forEach(e => sel.append(h('option', { value: e.run, selected: e.run === baselineRun ? 'selected' : null }, e.run)));
+  sel.addEventListener('change', () => { baselineRun = sel.value; renderBoard(); renderCurves(); });
+})();
+
+function renderBoard() {
+  const table = $('#board'); table.replaceChildren();
+  if (!evals.length) { table.append(h('tr', {}, h('td', {}, 'Nenhum run ainda. Rode: python -m poker_evals run ...'))); return; }
+  const base = evals.find(e => e.run === baselineRun);
+  const head = h('tr', {}, h('th', {}, 'Run'), h('th', {}, 'Passo'));
+  TASKS.forEach(t => head.append(h('th', { title: t.description }, t.name, h('span', { class: 'metric' }, `${t.main_metric} ${t.higher_is_better ? '↑' : '↓'}`),
+    (DATA.criteria[t.name] || {}).diagnostic ? h('span', { class: 'badge', title: 'só diagnóstico: não conta para aprovar' }, 'diagnóstico') : null)));
+  head.append(h('th', {}, 'Critérios'), h('th', {}, 'Truncadas'));
+  table.append(h('thead', {}, head));
+  const body = h('tbody');
+  [...real, ...refs].forEach(e => {
+    const issue = datasetIssue(e);
+    const name = h('td', {}, e.run, e.reference ? h('span', { class: 'badge' }, e.agent.agent === 'oracle' ? 'teto' : 'piso') : null,
+                   e.run === baselineRun ? h('span', { class: 'badge' }, 'baseline') : null,
+                   issue ? h('span', { class: 'badge warn', title: 'não comparável diretamente' }, '⚠ ' + issue) : null);
+    const tr = h('tr', { class: `clickable${e.reference ? ' ref' : ''}${e.run === selectedRun ? ' selected' : ''}`,
+                         onclick: () => { selectedRun = e.run; $('#runsel').value = e.run; renderBoard(); renderDetail(); location.hash = '#detalhe'; } },
+                 name, h('td', {}, e.step ?? '—'));
+    let pass = 0, total = 0;
+    TASKS.forEach(t => {
+      const m = mainOf(e, t.name), mm = t.main_metric;
+      const td = h('td');
+      if (!m || m.value == null) { td.textContent = '—'; tr.append(td); return; }
+      const p = passes(t.name, m);
+      if (p !== null) { total++; if (p) pass++; }
+      td.append(fmt(mm, m.value), ' ', p === null ? '' : h('span', { class: p ? 'ok' : 'bad', title: p ? 'passa no critério' : 'não passa no critério' }, p ? '✓' : '✗'));
+      td.title = `IC 95%: ${fmtCI(mm, m)} · n=${m.n}`;
+      const b = base && base.run !== e.run && !e.reference ? mainOf(base, t.name) : null;
+      if (b && b.value != null) {
+        const d = m.value - b.value, better = t.higher_is_better ? d > 0 : d < 0;
+        const sig = m.lo > b.hi || m.hi < b.lo;
+        if (Math.abs(d) > 1e-12) td.className = (better ? 'better' : 'worse') + (sig ? '-strong' : '');
+        td.append(h('span', { class: 'd' }, `${better ? '▲' : Math.abs(d) > 1e-12 ? '▼' : ''} ${fmtDelta(mm, d)}`));
+      }
+      const am = e.tasks[t.name].metrics, ans = am.answered;
+      if (ans && ans.value != null && ans.value < 0.995) td.append(h('span', { class: 'd', title: 'Nota só nos itens com resposta utilizável (não cortada)' },
+        `respondeu ${(100 * ans.value).toFixed(0)}%` + (ans.value > 0 ? `, nessas ${fmt(mm, (am[mm + '_answered'] || {}).value)}` : '')));
+      tr.append(td);
+    });
+    tr.append(h('td', {}, total ? h('span', { class: pass === total ? 'ok' : 'bad' }, `${pass === total ? '✓' : '✗'} ${pass}/${total}`) : '—'));
+    const tr8 = Object.values(e.tasks).map(t => t.truncated_rate).filter(x => x != null);
+    tr.append(h('td', {}, tr8.length ? (100 * tr8.reduce((a, b) => a + b, 0) / tr8.length).toFixed(0) + '%' : '—'));
+    body.append(tr);
+  });
+  table.append(body);
+}
+
+// ------------------------------------------------------------------ line chart (svg, crosshair tooltip)
+const charts = [];
+function niceTicks(lo, hi, n = 4) {
+  if (lo === hi) { lo -= 1; hi += 1; }
+  const step0 = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(x => x >= step0);
+  const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+function lineChart(el, opts) {
+  charts.push(() => drawLine(el, opts));
+  drawLine(el, opts);
+}
+function drawLine(el, { series, refs = [], yfmt, xlabel = 'passo', yMin, yMax, height = 200 }) {
+  el.replaceChildren();
+  const shown = series.filter(s => s.points.length);
+  if (shown.length + refs.length > 1) {
+    const leg = h('div', { class: 'chart-legend' });
+    shown.forEach(s => leg.append(h('span', {}, h('span', { class: 'line', style: `border-color:${s.color};${s.faint ? 'opacity:.35' : ''}` }), s.name)));
+    refs.forEach(r => leg.append(h('span', {}, h('span', { class: 'line dashed', style: `border-color:${r.color || 'var(--ref)'}` }), r.label)));
+    el.append(leg);
+  }
+  const W = Math.max(240, el.clientWidth), H = height, m = { l: 48, r: 14, t: 8, b: 26 };
+  const pts = shown.flatMap(s => s.points);
+  if (!pts.length) { el.append(h('div', { class: 'empty' }, 'sem dados')); return; }
+  let x0 = Math.min(...pts.map(p => p.x)), x1 = Math.max(...pts.map(p => p.x));
+  if (x0 === x1) { x0 -= 1; x1 += 1; }
+  const ys = pts.map(p => p.y).concat(refs.map(r => r.y));
+  let y0 = yMin ?? Math.min(...ys), y1 = yMax ?? Math.max(...ys);
+  if (y0 === y1) { y0 -= Math.abs(y0) * 0.1 || 1; y1 += Math.abs(y1) * 0.1 || 1; }
+  const pad = (y1 - y0) * 0.06; if (yMin == null) y0 -= pad; if (yMax == null) y1 += pad;
+  const X = (v) => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r);
+  const Y = (v) => m.t + (1 - (v - y0) / (y1 - y0)) * (H - m.t - m.b);
+  const svg = s('svg', { width: W, height: H, role: 'img' });
+  niceTicks(y0, y1).forEach(v => {
+    if (v < y0 - 1e-9 || v > y1 + 1e-9) return;
+    svg.append(s('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: 'var(--grid)', 'stroke-width': 1 }));
+    const t = s('text', { x: m.l - 6, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--text-2)' }); t.textContent = yfmt(v); svg.append(t);
+  });
+  const xt = niceTicks(x0, x1, Math.max(2, Math.floor((W - m.l - m.r) / 80))).filter(v => v >= x0 && v <= x1 && Number.isInteger(v) || (x1 - x0) < 4);
+  xt.forEach(v => { const t = s('text', { x: X(v), y: H - 6, 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--text-2)' }); t.textContent = v; svg.append(t); });
+  svg.append(s('line', { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, stroke: 'var(--border)' }));
+  refs.forEach(r => svg.append(s('line', { x1: m.l, x2: W - m.r, y1: Y(r.y), y2: Y(r.y), stroke: r.color || 'var(--ref)', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' })));
+  shown.forEach(sr => {
+    const p = sr.points.slice().sort((a, b) => a.x - b.x);
+    svg.append(s('path', { d: p.map((q, i) => `${i ? 'L' : 'M'}${X(q.x).toFixed(1)},${Y(q.y).toFixed(1)}`).join(''),
+                            fill: 'none', stroke: sr.color, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', opacity: sr.faint ? 0.3 : 1 }));
+    if (sr.markers ?? p.length <= 40) p.forEach(q => svg.append(s('circle', { cx: X(q.x), cy: Y(q.y), r: 4, fill: sr.color, stroke: 'var(--surface)', 'stroke-width': 2 })));
+  });
+  const cross = s('line', { y1: m.t, y2: H - m.b, stroke: 'var(--text-3)', 'stroke-width': 1, visibility: 'hidden' });
+  svg.append(cross);
+  const hit = s('rect', { x: m.l, y: 0, width: W - m.l - m.r, height: H, fill: 'transparent' });
+  svg.append(hit);
+  el.append(h('div', { class: 'chart' }, svg));
+  const tip = h('div', { class: 'tip' }); el.querySelector('.chart').append(tip);
+  const xsAll = [...new Set(pts.map(p => p.x))].sort((a, b) => a - b);
+  hit.addEventListener('mousemove', (ev) => {
+    const rect = svg.getBoundingClientRect(), mx = ev.clientX - rect.left;
+    const xv = x0 + (mx - m.l) / (W - m.l - m.r) * (x1 - x0);
+    const near = xsAll.reduce((a, b) => Math.abs(b - xv) < Math.abs(a - xv) ? b : a);
+    cross.setAttribute('x1', X(near)); cross.setAttribute('x2', X(near)); cross.setAttribute('visibility', 'visible');
+    tip.replaceChildren(h('div', {}, h('b', {}, `${xlabel} ${near}`)));
+    shown.forEach(sr => { const q = sr.points.find(p => p.x === near); if (q) tip.append(h('div', {}, h('span', { class: 'sw', style: `background:${sr.color}` }), `${sr.name}: ${yfmt(q.y)}`)); });
+    refs.forEach(r => tip.append(h('div', { class: 'muted' }, `${r.label}: ${yfmt(r.y)}`)));
+    tip.style.display = 'block';
+    const left = Math.min(X(near) + 12, W - tip.offsetWidth - 4);
+    tip.style.left = `${Math.max(0, left)}px`; tip.style.top = '6px';
+  });
+  hit.addEventListener('mouseleave', () => { tip.style.display = 'none'; cross.setAttribute('visibility', 'hidden'); });
+}
+let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => charts.forEach(f => f()), 150); });
+const COLORS = ['var(--s1)', 'var(--s2)', 'var(--s3)'];
+
+// ------------------------------------------------------------------ eval curves by step
+function renderCurves() {
+  const box = $('#curves'); box.replaceChildren();
+  charts.length = 0; // curves + training are re-registered below
+  const stepped = real.filter(e => e.step != null);
+  const groups = [...new Set(stepped.map(e => e.group))];
+  if (!groups.length) {
+    box.append(h('div', { class: 'empty' }, 'Ainda não há checkpoints com passo. Avalie checkpoints com nomes como ',
+      h('code', {}, '--name sft-v1-step200'), ' (ou ', h('code', {}, 'ckpt-200'), ') e as curvas aparecem aqui.'));
+  } else {
+    const shownGroups = groups.slice(-3);
+    if (groups.length > 3) box.append(h('p', { class: 'muted' }, `Mostrando os 3 experimentos mais recentes de ${groups.length}.`));
+    const grid = h('div', { class: 'grid' }); box.append(grid);
+    TASKS.forEach(t => {
+      const series = shownGroups.map((g, i) => ({ name: g, color: COLORS[i],
+        points: stepped.filter(e => e.group === g && mainOf(e, t.name)?.value != null).map(e => ({ x: e.step, y: mainOf(e, t.name).value })) }));
+      if (!series.some(s => s.points.length)) return;
+      const refLines = [];
+      refs.forEach(r => { const v = mainOf(r, t.name)?.value; if (v != null) refLines.push({ y: v, label: r.agent.agent }); });
+      const b = evals.find(e => e.run === baselineRun && !e.reference);
+      if (b && mainOf(b, t.name)?.value != null) refLines.push({ y: mainOf(b, t.name).value, label: `baseline (${b.run})`, color: 'var(--text-2)' });
+      const card = h('div', { class: 'card', id: `curve-${t.name}` }, h('h3', {}, `${t.name} · ${t.main_metric} ${t.higher_is_better ? '↑' : '↓'}`), h('div', { class: 'desc' }, t.description));
+      const el = h('div'); card.append(el); grid.append(card);
+      lineChart(el, { series, refs: refLines, yfmt: (v) => fmt(t.main_metric, v), yMin: isRate(t.main_metric) ? 0 : undefined, yMax: isRate(t.main_metric) ? 1 : undefined });
+    });
+  }
+  renderTraining();
+}
+
+// ------------------------------------------------------------------ training logs
+function ema(points, alpha = 0.1) { let v = null; return points.map(p => ({ x: p.x, y: v = v == null ? p.y : alpha * p.y + (1 - alpha) * v })); }
+function renderTraining() {
+  const box = $('#training'); box.replaceChildren();
+  if (!DATA.training.length) {
+    box.append(h('div', { class: 'empty' }, 'Nenhum treino em ', h('code', {}, 'runs/'), ' ainda. Os logs do ', h('code', {}, 'python -m poker_train train'), ' aparecem aqui.'));
+    return;
+  }
+  DATA.training.slice().reverse().forEach(run => {
+    const wrap = h('div', { class: 'card', style: 'margin-bottom:14px' });
+    box.append(wrap);  // attach before drawing so charts can measure their width
+    const last = run.metrics[run.metrics.length - 1];
+    wrap.append(h('h3', {}, run.name), h('div', { class: 'desc' },
+      `${last ? `passo ${last.step} · lr ${(+last.lr).toExponential(2)}` : ''} · ${run.checkpoints.length} checkpoints · atualizado ${run.updated.replace('T', ' ')}`));
+    const grid = h('div', { class: 'grid' }); wrap.append(grid);
+    const train = run.metrics.filter(r => r.train_nll != null).map(r => ({ x: r.step, y: r.train_nll }));
+    const val = run.val.filter(r => r.val_nll != null).map(r => ({ x: r.step, y: r.val_nll }));
+    const lossCard = h('div', { class: 'card' }, h('h3', {}, 'Loss (NLL por token) ↓')); const lossEl = h('div'); lossCard.append(lossEl); grid.append(lossCard);
+    lineChart(lossEl, { series: [
+        { name: 'treino (bruto)', color: 'var(--s1)', points: train, faint: true, markers: false },
+        { name: 'treino (média móvel)', color: 'var(--s1)', points: ema(train), markers: false },
+        { name: 'validação', color: 'var(--s2)', points: val, markers: true },
+      ], yfmt: (v) => v.toFixed(3) });
+    const keys = [['val_aa', 'action accuracy'], ['val_em', 'exact match'], ['val_parsed', 'resposta legível']];
+    const vs = keys.map(([k, label], i) => ({ name: label, color: COLORS[i], points: run.val.filter(r => r[k] != null).map(r => ({ x: r.step, y: r[k] })) }));
+    if (vs.some(s => s.points.length)) {
+      const c = h('div', { class: 'card' }, h('h3', {}, 'Validação gerativa (PokerBench) ↑')); const e = h('div'); c.append(e); grid.append(c);
+      lineChart(e, { series: vs, yfmt: (v) => (100 * v).toFixed(1) + '%', yMin: 0, yMax: 1 });
+    }
+  });
+}
+
+// ------------------------------------------------------------------ pokerbench table
+(function renderPB() {
+  const box = $('#pb');
+  if (!DATA.pokerbench.length) { box.append(h('div', { class: 'empty' }, 'Nenhum resultado do PokerBench ainda (', h('code', {}, 'python -m poker_train eval'), ').')); return; }
+  const keys = [...new Set(DATA.pokerbench.flatMap(r => Object.keys(r.all_micro || {})))].filter(k => k !== 'n');
+  const t = h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Run'), h('th', { style: 'text-align:left' }, 'Modelo'), h('th', {}, 'n'), ...keys.map(k => h('th', {}, k)))));
+  const b = h('tbody');
+  DATA.pokerbench.forEach(r => {
+    const model = r.meta.model_path || r.meta.base_model || r.meta.model || '—';
+    b.append(h('tr', {}, h('td', {}, r.run), h('td', { style: 'text-align:left', title: String(model) }, String(model).split('/').pop()), h('td', {}, r.all_micro.n ?? '—'),
+      ...keys.map(k => { const x = r.all_micro[k]; return h('td', { title: x ? `IC 95%: ${fmtCI('rate', x)} · n=${x.n}` : '' }, x ? fmt('rate', x.value) : '—'); })));
+  });
+  t.append(b); box.append(h('div', { class: 'table-wrap' }, t));
+})();
+
+// ------------------------------------------------------------------ run detail + failures
+(function runSelect() {
+  const sel = $('#runsel');
+  evals.slice().reverse().forEach(e => sel.append(h('option', { value: e.run, selected: e.run === selectedRun ? 'selected' : null }, e.run)));
+  sel.addEventListener('change', () => { selectedRun = sel.value; renderBoard(); renderDetail(); });
+})();
+function renderDetail() {
+  const box = $('#detail'); box.replaceChildren();
+  const e = evals.find(x => x.run === selectedRun);
+  if (!e) { box.append(h('div', { class: 'empty' }, 'Nenhum run.')); return; }
+  const kv = h('div', { class: 'kv' });
+  const add = (k, v) => kv.append(h('div', {}, k), h('div', {}, v));
+  add('Modelo', e.model || '—'); add('Agente', JSON.stringify(e.agent)); add('Criado', (e.created || '').replace('T', ' '));
+  if (e.step != null) add('Passo', `${e.step} (experimento ${e.group})`);
+  const issue = datasetIssue(e); if (issue) add('Atenção', issue);
+  box.append(kv);
+  const t = h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Eval'), h('th', {}, 'Métrica'), h('th', {}, 'Valor'), h('th', {}, 'IC 95%'), h('th', {}, 'n'))));
+  const b = h('tbody');
+  TASKS.forEach(task => {
+    const tt = e.tasks[task.name]; if (!tt) return;
+    Object.entries(tt.metrics).forEach(([k, x], i) => {
+      b.append(h('tr', {}, h('td', {}, i === 0 ? task.name : ''), h('td', { style: 'text-align:left' }, k + (k === task.main_metric ? ' (principal)' : '')),
+        h('td', {}, fmt(k, x.value)), h('td', {}, fmtCI(k, x)), h('td', {}, x.n ?? '')));
+    });
+    const extra = [];
+    if (tt.truncated_rate != null) extra.push(`truncadas ${(100 * tt.truncated_rate).toFixed(0)}%`);
+    if (tt.mean_output_tokens != null) extra.push(`${tt.mean_output_tokens.toFixed(0)} tokens/resposta`);
+    if (tt.errors) extra.push(`${tt.errors} erros de requisição`);
+    if (extra.length) b.append(h('tr', {}, h('td', {}, ''), h('td', { style: 'text-align:left', class: 'muted', colspan: 4 }, extra.join(' · '))));
+  });
+  t.append(b); box.append(h('div', { class: 'table-wrap' }, t));
+
+  box.append(h('h3', { style: 'margin-top:18px' }, 'Itens errados'));
+  const fails = e.failures || {};
+  if (!Object.keys(fails).length) box.append(h('div', { class: 'empty' }, e.reference ? 'Agente de referência.' : 'Nenhum erro registrado.'));
+  TASKS.forEach(task => {
+    const list = fails[task.name]; if (!list || !list.length) return;
+    const d = h('details', {}, h('summary', {}, `${task.name} — ${list.length} exemplos`));
+    const body = h('div', { class: 'body' });
+    list.forEach(f => {
+      const sc = f.score, chips = [];
+      if (sc.answer != null) chips.push(`resposta lida: ${sc.answer}`);
+      if (sc.action != null) chips.push(`ação: ${sc.action}`);
+      if (sc.parsed === false || (sc.valid === false && sc.action == null)) chips.push('sem resposta válida');
+      if (sc.abs_error != null) chips.push(`erro: ${(+sc.abs_error).toFixed(2)}`);
+      if (sc.ev_loss != null) chips.push(`perda de EV: ${(+sc.ev_loss).toFixed(3)} bb`);
+      if (f.truncated) chips.push('⚠ truncada');
+      if (f.error) chips.push('erro de requisição');
+      body.append(h('div', { class: 'fail' },
+        h('div', { class: 'meta' }, h('code', {}, f.id), ...chips.map(c => h('span', {}, c))),
+        h('div', { class: 'gold' }, h('b', {}, 'Gabarito: '), f.gold),
+        h('pre', {}, f.error ? f.error : (f.response || '(vazia)')),
+        h('details', { class: 'inner' }, h('summary', {}, 'ver prompt'), h('pre', {}, f.prompt))));
+    });
+    d.append(body); box.append(d);
+  });
+}
+
+renderBoard();
+renderCurves();
+renderDetail();
+// ------------------------------------------------------------------ PokerBench hits per action
+(function pbClasses() {
+  const runs = (DATA.pokerbench || []).filter(r => Object.keys(r.classes || {}).length);
+  if (!runs.length) return;
+  const act = { fold: 'fold', check: 'check', call: 'call', aggr: 'bet/raise' }, cols = [];
+  for (const [src, lab] of [['preflop', 'Pré'], ['postflop', 'Pós']]) for (const a of Object.keys(act)) cols.push([`${src}/${a}`, `${lab}: ${act[a]}`]);
+  const body = h('tbody');
+  runs.forEach(r => body.append(h('tr', {}, h('td', {}, r.run), ...cols.map(([k]) => {
+    const c = r.classes[k]; if (!c) return h('td', {}, '—');
+    return h('td', { title: `${c[0]} de ${c[1]} spots` }, h('span', { class: c[0] / c[1] < 0.1 ? 'bad' : '' }, `${(100 * c[0] / c[1]).toFixed(0)}%`));
+  }))));
+  $('#pbclass').append(h('h3', { style: 'margin:18px 0 4px;font-size:15px' }, 'Acertos por ação correta'),
+    h('div', { class: 'muted' }, 'De cada ação que o gabarito pede, quantas o modelo acertou. Vermelho: abaixo de 10%. É aqui que se vê se ele aposta no pós-flop, o que os evals do Boletim não medem.'),
+    h('div', { class: 'table-wrap' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Run'), ...cols.map(([, l]) => h('th', {}, l)))), body)));
+})();
+</script>
+</body>
+</html>

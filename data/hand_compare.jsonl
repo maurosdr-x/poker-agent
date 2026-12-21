@@ -1,0 +1,100 @@
+{"situation": {"board": "7d 6c Qd Tc Ah", "a": "3d 4c", "b": "2h 3s"}, "gold": "TIE", "gold_hands": ["high card", "high card"], "id": "hand_compare-0000", "task": "hand_compare", "fp": "50070ac861d79fc4"}
+{"situation": {"board": "5s Ac 3d 2d 8h", "a": "4s Jc", "b": "2c Jd"}, "gold": "A", "gold_hands": ["straight", "pair"], "id": "hand_compare-0001", "task": "hand_compare", "fp": "3dddfd060013db1f"}
+{"situation": {"board": "Kd 5c 4s Js 9d", "a": "7s 5d", "b": "7c Jd"}, "gold": "B", "gold_hands": ["pair", "pair"], "id": "hand_compare-0002", "task": "hand_compare", "fp": "a9cdfe928d15e24c"}
+{"situation": {"board": "7s 6d 5h Ah Kd", "a": "As 3s", "b": "8s Ks"}, "gold": "A", "gold_hands": ["pair", "pair"], "id": "hand_compare-0003", "task": "hand_compare", "fp": "79f64cc10bd2f355"}
+{"situation": {"board": "8s 2c Ah Qh 9c", "a": "Ad 5c", "b": "3s Jc"}, "gold": "A", "gold_hands": ["pair", "high card"], "id": "hand_compare-0004", "task": "hand_compare", "fp": "a5bf976f52506af0"}
+{"situation": {"board": "Kc Qc 6c 7c Ad", "a": "Jd Jc", "b": "7s Ks"}, "gold": "A", "gold_hands": ["flush", "two pair"], "id": "hand_compare-0005", "task": "hand_compare", "fp": "9f15fa40a6be48c5"}
+{"situation": {"board": "7h Jd Tc 9h 5d", "a": "Ks Jc", "b": "6d Jh"}, "gold": "A", "gold_hands": ["pair", "pair"], "id": "hand_compare-0006", "task": "hand_compare", "fp": "2e4e2a05e3d6f4bc"}
+{"situation": {"board": "2h 2c Tc Ks Kd", "a": "5d 5s", "b": "Ad 8h"}, "gold": "A", "gold_hands": ["two pair", "two pair"], "id": "hand_compare-0007", "task": "hand_compare", "fp": "fc8258a72c3bf7e5"}
+{"situation": {"board": "7c 6c 7s Ks Th", "a": "8s 3d", "b": "7h Qs"}, "gold": "B", "gold_hands": ["pair", "three of a kind"], "id": "hand_compare-0008", "task": "hand_compare", "fp": "17352cbd140a2535"}
+{"situation": {"board": "Jh Jc Qh 7s 5h", "a": "3s Td", "b": "Kh 3h"}, "gold": "B", "gold_hands": ["pair", "flush"], "id": "hand_compare-0009", "task": "hand_compare", "fp": "ee001a016f85579c"}
+{"situation": {"board": "Qc 9s 7s 7d Ad", "a": "3s 8h", "b": "Jh 9d"}, "gold": "B", "gold_hands": ["pair", "two pair"], "id": "hand_compare-0010", "task": "hand_compare", "fp": "e430cf3929c854d0"}
+{"situation": {"board": "3c Td 5d 4h 4d", "a": "6c Kd", "b": "Kh 9d"}, "gold": "B", "gold_hands": ["pair", "pair"], "id": "hand_compare-0011", "task": "hand_compare", "fp": "3935b9061a41cba9"}
+{"situation": {"board": "Kc 8c Ah Jh 5c", "a": "3h Kd", "b": "6d 8s"}, "gold": "A", "gold_hands": ["pair", "pair"], "id": "hand_compare-0012", "task": "hand_compare", "fp": "36c774bb655e755b"}
+{"situation": {"board": "3h Ks Js 4d Jc", "a": "9c Ac", "b": "9s 5h"}, "gold": "A", "gold_hands": ["pair", "pair"], "id": "hand_compare-0013", "task": "hand_compare", "fp": "134eb1f27df64c2b"}
+{"situation": {"board": "Qh 5c As 3h Ts", "a": "Kc 5s", "b": "7d 7h"}, "gold": "B", "gold_hands": ["pair", "pair"], "id": "hand_compare-0014", "task": "hand_compare", "fp": "69508ff1dd44d0f7"}
+{"situation": {"board": "Kd 5s 4c Jd Jc", "a": "Th Qd", "b": "5h 6c"}, "gold": "B", "gold_hands": ["pair", "two pair"], "id": "hand_compare-0015", "task": "hand_compare", "fp": "302dc28c92b27095"}
+{"situation": {"board": "Th 6s 8c Ks 4c", "a": "4s 4h", "b": "6c 5d"}, "gold": "A", "gold_hands": ["three of a kind", "pair"], "id": "hand_compare-0016", "task": "hand_compare", "fp": "71293a612d4b1981"}
+{"situation": {"board": "9c 8d 4s Js 8h", "a": "Qs 8c", "b": "7d Th"}, "gold": "B", "gold_hands": ["three of a kind", "straight"], "id": "hand_compare-0017", "task": "hand_compare", "fp": "823a6c6e66ad029b"}
+{"situation": {"board": "Qd 3s Ad Jd 2d", "a": "2h 6s", "b": "3h 3d"}, "gold": "B", "gold_hands": ["pair", "flush"], "id": "hand_compare-0018", "task": "hand_compare", "fp": "19f3e595302e0834"}
+{"situation": {"board": "Jh 2d 7h 6h 4d", "a": "Kh 5c", "b": "8c 8s"}, "gold": "B", "gold_hands": ["high card", "pair"], "id": "hand_compare-0019", "task": "hand_compare", "fp": "c2ab11170f59e173"}
+{"situation": {"board": "Kd 8c 5c 2c 8s", "a": "Tc Qd", "b": "7d 2h"}, "gold": "B", "gold_hands": ["pair", "two pair"], "id": "hand_compare-0020", "task": "hand_compare", "fp": "465740670ffa1d2e"}
+{"situation": {"board": "Kd Ks Ac 4s Jd", "a": "7c Qc", "b": "4d 7h"}, "gold": "B", "gold_hands": ["pair", "two pair"], "id": "hand_compare-0021", "task": "hand_compare", "fp": "c857587d94ae9152"}
+{"situation": {"board": "Ad 4c Qd Kh 8d", "a": "6s Qh", "b": "Qs 8s"}, "gold": "B", "gold_hands": ["pair", "two pair"], "id": "hand_compare-0022", "task": "hand_compare", "fp": "b0ab7a1169e4a25e"}
+{"situation": {"board": "Kd 7c Jc 9c 4c", "a": "Qs 5h", "b": "6s Kc"}, "gold": "B", "gold_hands": ["high card", "flush"], "id": "hand_compare-0023", "task": "hand_compare", "fp": "f46ed8448e5adf99"}
+{"situation": {"board": "3s 2h 2d Qc 9d", "a": "Ad 3h", "b": "7c Ks"}, "gold": "A", "gold_hands": ["two pair", "pair"], "id": "hand_compare-0024", "task": "hand_compare", "fp": "3790b8514ace9951"}
+{"situation": {"board": "Ks 3c Qh Jd 9s", "a": "5s Js", "b": "Td 7h"}, "gold": "B", "gold_hands": ["pair", "straight"], "id": "hand_compare-0025", "task": "hand_compare", "fp": "846f079c0ab7532f"}
+{"situation": {"board": "3d Qs 5h Ad Jc", "a": "Jd Qd", "b": "9h 2c"}, "gold": "A", "gold_hands": ["two pair", "high card"], "id": "hand_compare-0026", "task": "hand_compare", "fp": "5863287df0b27bd0"}
+{"situation": {"board": "6s Td Jc Ks Th", "a": "6c Jd", "b": "8c 3c"}, "gold": "A", "gold_hands": ["two pair", "pair"], "id": "hand_compare-0027", "task": "hand_compare", "fp": "f0b071ac6fc7d84a"}
+{"situation": {"board": "8c 8d Jc Ad 9s", "a": "4d Ts", "b": "Kc Td"}, "gold": "B", "gold_hands": ["pair", "pair"], "id": "hand_compare-0028", "task": "hand_compare", "fp": "d4b2546ad22c9034"}
+{"situation": {"board": "4c 2h Kd Jh Jd", "a": "Ts Qc", "b": "3h 7h"}, "gold": "A", "gold_hands": ["pair", "pair"], "id": "hand_compare-0029", "task": "hand_compare", "fp": "cc7414256cf1242c"}
+{"situation": {"board": "2c Tc Ac 8c 9s", "a": "Qh 4s", "b": "8d Th"}, "gold": "B", "gold_hands": ["high card", "two pair"], "id": "hand_compare-0030", "task": "hand_compare", "fp": "cc01e77bbb7773d0"}
+{"situation": {"board": "4h Qs 3d 9d Kc", "a": "3s Tc", "b": "5c 8s"}, "gold": "A", "gold_hands": ["pair", "high card"], "id": "hand_compare-0031", "task": "hand_compare", "fp": "b9ed8c08afd57824"}
+{"situation": {"board": "8h Kd 7s 6h Jh", "a": "8s Ts", "b": "9c 8d"}, "gold": "A", "gold_hands": ["pair", "pair"], "id": "hand_compare-0032", "task": "hand_compare", "fp": "1b8cad30d5aa641c"}
+{"situation": {"board": "8d 5s Ac Qh 9h", "a": "6s 6c", "b": "3s Qc"}, "gold": "B", "gold_hands": ["pair", "pair"], "id": "hand_compare-0033", "task": "hand_compare", "fp": "775514f33ec72e1a"}
+{"situation": {"board": "2s Ac 6d 8c 4h", "a": "5c 7h", "b": "9h 4s"}, "gold": "A", "gold_hands": ["straight", "pair"], "id": "hand_compare-0034", "task": "hand_compare", "fp": "6397c3fdd1db88f9"}
+{"situation": {"board": "Ac Kd 5c Ad 6c", "a": "Jc 7h", "b": "9h Jd"}, "gold": "B", "gold_hands": ["pair", "pair"], "id": "hand_compare-0035", "task": "hand_compare", "fp": "c031021124d4d54c"}
+{"situation": {"board": "Kd Kh 6d 3d 9c", "a": "8s 8c", "b": "8d Ts"}, "gold": "A", "gold_hands": ["two pair", "pair"], "id": "hand_compare-0036", "task": "hand_compare", "fp": "d3f56b3b5691fec7"}
+{"situation": {"board": "5c 8h 7c Jd 5d", "a": "8c Ah", "b": "5h 4d"}, "gold": "B", "gold_hands": ["two pair", "three of a kind"], "id": "hand_compare-0037", "task": "hand_compare", "fp": "28f0559ac4f4dbe0"}
+{"situation": {"board": "3d 5c 7c 2d 6d", "a": "Jh 6c", "b": "8c 9s"}, "gold": "B", "gold_hands": ["pair", "straight"], "id": "hand_compare-0038", "task": "hand_compare", "fp": "e50482b39ddf2499"}
+{"situation": {"board": "3d Tc 7d 8h Ks", "a": "6h 9d", "b": "7s Ts"}, "gold": "A", "gold_hands": ["straight", "two pair"], "id": "hand_compare-0039", "task": "hand_compare", "fp": "92a82996535f0913"}
+{"situation": {"board": "Qc 5h 7h 9h 6s", "a": "6c 7c", "b": "3c 8h"}, "gold": "B", "gold_hands": ["two pair", "straight"], "id": "hand_compare-0040", "task": "hand_compare", "fp": "71cadd5492140936"}
+{"situation": {"board": "3c 8d 7h 6s 2d", "a": "Ks 7c", "b": "Qc Jd"}, "gold": "A", "gold_hands": ["pair", "high card"], "id": "hand_compare-0041", "task": "hand_compare", "fp": "e0921db3b1102ed1"}
+{"situation": {"board": "6d Th As 8h 7d", "a": "4d 9h", "b": "Ks Jc"}, "gold": "A", "gold_hands": ["straight", "high card"], "id": "hand_compare-0042", "task": "hand_compare", "fp": "0bf36f17f676ea7d"}
+{"situation": {"board": "Kd 5c 2h 7c 9h", "a": "Kc 9d", "b": "4s 8c"}, "gold": "A", "gold_hands": ["two pair", "high card"], "id": "hand_compare-0043", "task": "hand_compare", "fp": "e7a30a6ea1e335ee"}
+{"situation": {"board": "8c Qc Jc 9h Tc", "a": "Ts 2s", "b": "Jh Th"}, "gold": "TIE", "gold_hands": ["straight", "straight"], "id": "hand_compare-0044", "task": "hand_compare", "fp": "ca74477458fa51e1"}
+{"situation": {"board": "9d 3c Kd Kc 4c", "a": "As 5c", "b": "4h 5h"}, "gold": "B", "gold_hands": ["pair", "two pair"], "id": "hand_compare-0045", "task": "hand_compare", "fp": "5924d1d54d3cff7e"}
+{"situation": {"board": "8c Qh 6c 6h 7s", "a": "6s 9d", "b": "3d 2d"}, "gold": "A", "gold_hands": ["three of a kind", "pair"], "id": "hand_compare-0046", "task": "hand_compare", "fp": "cc4baeb7b4953f2b"}
+{"situation": {"board": "6d Kh 4c Ah Kc", "a": "Kd 9s", "b": "6h 9c"}, "gold": "A", "gold_hands": ["three of a kind", "two pair"], "id": "hand_compare-0047", "task": "hand_compare", "fp": "f315292bd1b3da44"}
+{"situation": {"board": "Ac 3s 8d Ks 3c", "a": "9d 7d", "b": "Kh As"}, "gold": "B", "gold_hands": ["pair", "two pair"], "id": "hand_compare-0048", "task": "hand_compare", "fp": "24fc0bb4606b1771"}
+{"situation": {"board": "8c 9c 2s 2d Js", "a": "3d Ah", "b": "2h Th"}, "gold": "B", "gold_hands": ["pair", "three of a kind"], "id": "hand_compare-0049", "task": "hand_compare", "fp": "cd285300f2187814"}
+{"situation": {"board": "Jc 5c As Qc 9c", "a": "3h 2h", "b": "Td Ad"}, "gold": "B", "gold_hands": ["high card", "pair"], "id": "hand_compare-0050", "task": "hand_compare", "fp": "37763e5048737a8f"}
+{"situation": {"board": "7c 3d Js 4c Kd", "a": "Th 7s", "b": "Ts 4s"}, "gold": "A", "gold_hands": ["pair", "pair"], "id": "hand_compare-0051", "task": "hand_compare", "fp": "46d22a8a794b641b"}
+{"situation": {"board": "Ac 7s 2s Td 7d", "a": "3c 2d", "b": "Jh 8s"}, "gold": "A", "gold_hands": ["two pair", "pair"], "id": "hand_compare-0052", "task": "hand_compare", "fp": "c22b6044af26d249"}
+{"situation": {"board": "7d 5d 2h As 3h", "a": "Th Qc", "b": "4c Ad"}, "gold": "B", "gold_hands": ["high card", "straight"], "id": "hand_compare-0053", "task": "hand_compare", "fp": "94766fa0470d2289"}
+{"situation": {"board": "Jd 2c Js 9c Jc", "a": "3c 5c", "b": "Th Kh"}, "gold": "A", "gold_hands": ["flush", "three of a kind"], "id": "hand_compare-0054", "task": "hand_compare", "fp": "9e063cbe93c85a94"}
+{"situation": {"board": "3d Qd 2d 2c 3c", "a": "9d 8h", "b": "8s Ts"}, "gold": "TIE", "gold_hands": ["two pair", "two pair"], "id": "hand_compare-0055", "task": "hand_compare", "fp": "140733d6a9fd8591"}
+{"situation": {"board": "7c 9s Jd 6d 3d", "a": "Kd 2h", "b": "2c 4d"}, "gold": "A", "gold_hands": ["high card", "high card"], "id": "hand_compare-0056", "task": "hand_compare", "fp": "639c8b7047a52289"}
+{"situation": {"board": "Kh 8s 9h Qd 8h", "a": "4d 3s", "b": "2s Js"}, "gold": "B", "gold_hands": ["pair", "pair"], "id": "hand_compare-0057", "task": "hand_compare", "fp": "79a5ce813f23855c"}
+{"situation": {"board": "8s Jh 5d Ah 7c", "a": "Ad 7d", "b": "2s Qd"}, "gold": "A", "gold_hands": ["two pair", "high card"], "id": "hand_compare-0058", "task": "hand_compare", "fp": "bcba69cf428e29f6"}
+{"situation": {"board": "3d 6h Qc 4d Qd", "a": "8s Ad", "b": "7c 8c"}, "gold": "A", "gold_hands": ["pair", "pair"], "id": "hand_compare-0059", "task": "hand_compare", "fp": "67bb2e9eb02521ad"}
+{"situation": {"board": "Ad 4s Qd Tc 2h", "a": "Jd 4d", "b": "Ah 8h"}, "gold": "B", "gold_hands": ["pair", "pair"], "id": "hand_compare-0060", "task": "hand_compare", "fp": "bb56e8cb3411f49a"}
+{"situation": {"board": "3d Ac 7d 2s 6c", "a": "Td Qd", "b": "Qc 4d"}, "gold": "A", "gold_hands": ["high card", "high card"], "id": "hand_compare-0061", "task": "hand_compare", "fp": "6591abc791a687e6"}
+{"situation": {"board": "As 6s 5d 7d 3s", "a": "Ad Ah", "b": "Qd Kh"}, "gold": "A", "gold_hands": ["three of a kind", "high card"], "id": "hand_compare-0062", "task": "hand_compare", "fp": "d1346c9818984a00"}
+{"situation": {"board": "Jd Ah 9d Th 3c", "a": "Kc 5s", "b": "Jc Ts"}, "gold": "B", "gold_hands": ["high card", "two pair"], "id": "hand_compare-0063", "task": "hand_compare", "fp": "41a8d7bb659b7618"}
+{"situation": {"board": "9d Ks Js 2d Qc", "a": "Qs Td", "b": "7c 5c"}, "gold": "A", "gold_hands": ["straight", "high card"], "id": "hand_compare-0064", "task": "hand_compare", "fp": "ec8f1691ce5d67c6"}
+{"situation": {"board": "Qc Tc 9c 8c 8s", "a": "Js 7d", "b": "Ad 3h"}, "gold": "A", "gold_hands": ["straight", "pair"], "id": "hand_compare-0065", "task": "hand_compare", "fp": "969ddf1652601379"}
+{"situation": {"board": "5h 3c 8h Ks Kd", "a": "Qh 3d", "b": "3h As"}, "gold": "B", "gold_hands": ["two pair", "two pair"], "id": "hand_compare-0066", "task": "hand_compare", "fp": "79d4bf1c920244fd"}
+{"situation": {"board": "9h 8h 6h 4h 3s", "a": "Ts 8s", "b": "5c Js"}, "gold": "A", "gold_hands": ["pair", "high card"], "id": "hand_compare-0067", "task": "hand_compare", "fp": "55103d4f51bcc95e"}
+{"situation": {"board": "Qh 3h 7c 7d Ts", "a": "5h 5s", "b": "Ks 8h"}, "gold": "A", "gold_hands": ["two pair", "pair"], "id": "hand_compare-0068", "task": "hand_compare", "fp": "aa7977ca9b3540eb"}
+{"situation": {"board": "Ks 5s Jc 8d 8c", "a": "4s Qc", "b": "Kh Tc"}, "gold": "B", "gold_hands": ["pair", "two pair"], "id": "hand_compare-0069", "task": "hand_compare", "fp": "a3f5a2e812eed34f"}
+{"situation": {"board": "7h Qc Kh 3c 6s", "a": "5h 4s", "b": "Ah Qd"}, "gold": "A", "gold_hands": ["straight", "pair"], "id": "hand_compare-0070", "task": "hand_compare", "fp": "64a249690c75f493"}
+{"situation": {"board": "9c 8c 3h Jc 7d", "a": "Td As", "b": "6s 4c"}, "gold": "A", "gold_hands": ["straight", "high card"], "id": "hand_compare-0071", "task": "hand_compare", "fp": "49182817941f9c2b"}
+{"situation": {"board": "Th 7s Jh 3c 7d", "a": "As 4c", "b": "3h Td"}, "gold": "B", "gold_hands": ["pair", "two pair"], "id": "hand_compare-0072", "task": "hand_compare", "fp": "a8d95fcaa801f2d4"}
+{"situation": {"board": "Ac 8h 4s 9d Th", "a": "2d 2h", "b": "Js 5h"}, "gold": "A", "gold_hands": ["pair", "high card"], "id": "hand_compare-0073", "task": "hand_compare", "fp": "7d57a3c715a03736"}
+{"situation": {"board": "8d Jh Jc 7s 5h", "a": "Ts 3d", "b": "2d 9c"}, "gold": "A", "gold_hands": ["pair", "pair"], "id": "hand_compare-0074", "task": "hand_compare", "fp": "992f74692fa06248"}
+{"situation": {"board": "3s Js Ac Th Ad", "a": "Td 3h", "b": "Kd 7h"}, "gold": "A", "gold_hands": ["two pair", "pair"], "id": "hand_compare-0075", "task": "hand_compare", "fp": "be2096e736f2dfbd"}
+{"situation": {"board": "2d Kh Th 4d 9d", "a": "4h 6d", "b": "3c Jc"}, "gold": "A", "gold_hands": ["pair", "high card"], "id": "hand_compare-0076", "task": "hand_compare", "fp": "cf1367e3f82f36cd"}
+{"situation": {"board": "8s Ad Jd 3s 9h", "a": "6s Td", "b": "Jc 8d"}, "gold": "B", "gold_hands": ["high card", "two pair"], "id": "hand_compare-0077", "task": "hand_compare", "fp": "74d3554b03d72ff3"}
+{"situation": {"board": "4s 6h Tc 9s 3h", "a": "Qs 9d", "b": "Ts Ad"}, "gold": "B", "gold_hands": ["pair", "pair"], "id": "hand_compare-0078", "task": "hand_compare", "fp": "eda2c4deb9ca7943"}
+{"situation": {"board": "4s 9s Ts Js 7s", "a": "6h Qh", "b": "6c 7h"}, "gold": "TIE", "gold_hands": ["flush", "flush"], "id": "hand_compare-0079", "task": "hand_compare", "fp": "0fdb868ceb70fac3"}
+{"situation": {"board": "5d 6h Ad 4s 4d", "a": "5c 7s", "b": "Jc Jd"}, "gold": "B", "gold_hands": ["two pair", "two pair"], "id": "hand_compare-0080", "task": "hand_compare", "fp": "226d0afea31eb0f3"}
+{"situation": {"board": "6h 3s 3d Ts 2d", "a": "6s Td", "b": "3c Jc"}, "gold": "B", "gold_hands": ["two pair", "three of a kind"], "id": "hand_compare-0081", "task": "hand_compare", "fp": "e66e0d9ac448a44e"}
+{"situation": {"board": "8c Qs Ks 5h 6d", "a": "9c Qh", "b": "3s 6h"}, "gold": "A", "gold_hands": ["pair", "pair"], "id": "hand_compare-0082", "task": "hand_compare", "fp": "35425f91da2ba082"}
+{"situation": {"board": "Jd 4c 4h Qc 9c", "a": "4s 8s", "b": "6d 2s"}, "gold": "A", "gold_hands": ["three of a kind", "pair"], "id": "hand_compare-0083", "task": "hand_compare", "fp": "d42b48e0448b36f4"}
+{"situation": {"board": "9h 6s 8c 7s 4d", "a": "5h Ks", "b": "7d Ad"}, "gold": "A", "gold_hands": ["straight", "pair"], "id": "hand_compare-0084", "task": "hand_compare", "fp": "693edc4af3ec5ae2"}
+{"situation": {"board": "Th 8s 3d Tc Js", "a": "4h As", "b": "Jh Ts"}, "gold": "B", "gold_hands": ["pair", "full house"], "id": "hand_compare-0085", "task": "hand_compare", "fp": "b73640f8c6863b5f"}
+{"situation": {"board": "8h 6d Td Qc 5c", "a": "4h 4c", "b": "6h 4s"}, "gold": "B", "gold_hands": ["pair", "pair"], "id": "hand_compare-0086", "task": "hand_compare", "fp": "5a18318a451a86ce"}
+{"situation": {"board": "5h 9d 7s 7c 9h", "a": "Ks 3h", "b": "Qc 3s"}, "gold": "A", "gold_hands": ["two pair", "two pair"], "id": "hand_compare-0087", "task": "hand_compare", "fp": "dea998826cbe3002"}
+{"situation": {"board": "9c 7c 9d 5s Tc", "a": "Ah 3s", "b": "6c 8s"}, "gold": "B", "gold_hands": ["pair", "straight"], "id": "hand_compare-0088", "task": "hand_compare", "fp": "b37d73aa209cc3f6"}
+{"situation": {"board": "Th Ac Qh 4c 3h", "a": "Ah Tc", "b": "8s 9s"}, "gold": "A", "gold_hands": ["two pair", "high card"], "id": "hand_compare-0089", "task": "hand_compare", "fp": "5963f13fdce871b8"}
+{"situation": {"board": "2h 4d 4s Jd Qh", "a": "9s Qc", "b": "6s 5d"}, "gold": "A", "gold_hands": ["two pair", "pair"], "id": "hand_compare-0090", "task": "hand_compare", "fp": "8e916ae16d068b7f"}
+{"situation": {"board": "6d Qs 5c Tc Ah", "a": "Jh Jc", "b": "2c Ts"}, "gold": "A", "gold_hands": ["pair", "pair"], "id": "hand_compare-0091", "task": "hand_compare", "fp": "b9d9ea1255372344"}
+{"situation": {"board": "5d 6s 4h Th 8h", "a": "Qd 8d", "b": "Tc 8s"}, "gold": "B", "gold_hands": ["pair", "two pair"], "id": "hand_compare-0092", "task": "hand_compare", "fp": "dbd457765d966d31"}
+{"situation": {"board": "8d Tc Ts Jh Jd", "a": "Qd 4s", "b": "2c Ad"}, "gold": "B", "gold_hands": ["two pair", "two pair"], "id": "hand_compare-0093", "task": "hand_compare", "fp": "b4e712f3943b6c9d"}
+{"situation": {"board": "6s 4s 7h 9s Jh", "a": "3d Qs", "b": "5c Tc"}, "gold": "A", "gold_hands": ["high card", "high card"], "id": "hand_compare-0094", "task": "hand_compare", "fp": "faf9fbe95a94fdb9"}
+{"situation": {"board": "Kc Ts 6c 5h 6h", "a": "9d 7s", "b": "As 8d"}, "gold": "B", "gold_hands": ["pair", "pair"], "id": "hand_compare-0095", "task": "hand_compare", "fp": "f49db8d30f129acd"}
+{"situation": {"board": "Qc Td Jd 9s Th", "a": "6s 6c", "b": "As 2h"}, "gold": "A", "gold_hands": ["two pair", "pair"], "id": "hand_compare-0096", "task": "hand_compare", "fp": "6b94d67b321ac554"}
+{"situation": {"board": "Tc 2h 8c 5h 6h", "a": "7s 2s", "b": "3d Jc"}, "gold": "A", "gold_hands": ["pair", "high card"], "id": "hand_compare-0097", "task": "hand_compare", "fp": "672a172a6d22e95f"}
+{"situation": {"board": "9h Kh 3s Jc Jh", "a": "8c 5d", "b": "5c 4d"}, "gold": "A", "gold_hands": ["pair", "pair"], "id": "hand_compare-0098", "task": "hand_compare", "fp": "66f3b10f39d7a619"}
+{"situation": {"board": "2h 9h 2d 4s 8h", "a": "Qc 9c", "b": "8s Qd"}, "gold": "A", "gold_hands": ["two pair", "two pair"], "id": "hand_compare-0099", "task": "hand_compare", "fp": "98fb8666ed8f7cc4"}

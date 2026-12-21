@@ -1,0 +1,58 @@
+{
+  "seed": 0,
+  "sources": {
+    "preflop": {
+      "raw": 63200,
+      "duplicates_dropped": 0,
+      "conflicting_dropped": 202,
+      "test_overlap_dropped": 10,
+      "available": 62988,
+      "sampled": 30000,
+      "balanced": true,
+      "class_mix_available": {
+        "fold": 30000,
+        "aggr": 7788,
+        "call": 25000,
+        "check": 200
+      },
+      "class_mix_sampled": {
+        "fold": 11531,
+        "aggr": 7558,
+        "call": 10711,
+        "check": 200
+      },
+      "raw_sha": "dded3b40abf43a2d"
+    },
+    "postflop": {
+      "raw": 500000,
+      "duplicates_dropped": 6187,
+      "conflicting_dropped": 0,
+      "test_overlap_dropped": 227,
+      "available": 493586,
+      "sampled": 80000,
+      "balanced": true,
+      "class_mix_available": {
+        "aggr": 123250,
+        "check": 122702,
+        "call": 123022,
+        "fold": 124612
+      },
+      "class_mix_sampled": {
+        "aggr": 20000,
+        "check": 20000,
+        "call": 20000,
+        "fold": 20000
+      },
+      "raw_sha": "89661dc905cbfd7f"
+    }
+  },
+  "train": 109000,
+  "val": 1000,
+  "system_prompt": null,
+  "street_mix_train": {
+    "preflop": 29741,
+    "flop": 5012,
+    "river": 41859,
+    "turn": 32388
+  }
+}

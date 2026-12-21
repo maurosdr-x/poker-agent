@@ -1,0 +1,65 @@
+{
+  "tasks": {
+    "legality": {
+      "n": 200,
+      "seed": 20261215,
+      "sha": "c82e38b3d580c777",
+      "level": 0
+    },
+    "hand_compare": {
+      "n": 100,
+      "seed": 20261215,
+      "sha": "dfdaada4389198e0",
+      "level": 1
+    },
+    "hand_category": {
+      "n": 108,
+      "seed": 20261215,
+      "sha": "de8fb61aa213c6d4",
+      "level": 1
+    },
+    "outs": {
+      "n": 100,
+      "seed": 20261215,
+      "sha": "7adae67ff8047ad2",
+      "level": 1
+    },
+    "pot_odds": {
+      "n": 100,
+      "seed": 20261215,
+      "sha": "dfdd6f176efcb9da",
+      "level": 1
+    },
+    "equity": {
+      "n": 100,
+      "seed": 20261215,
+      "sha": "29c3df32c3071c28",
+      "level": 1
+    },
+    "pushfold": {
+      "n": 120,
+      "seed": 20261215,
+      "sha": "b3a5818cd1cdd1f8",
+      "level": 2
+    },
+    "river_call": {
+      "n": 120,
+      "seed": 20261215,
+      "sha": "7b398ccfe0b1e606",
+      "level": 2
+    },
+    "pushfold_6max": {
+      "n": 160,
+      "seed": 20261215,
+      "sha": "0bf1450ba604b483",
+      "level": 2
+    },
+    "river_call_6max": {
+      "n": 120,
+      "seed": 20261215,
+      "sha": "7b5de159b8cf32a8",
+      "level": 2
+    }
+  },
+  "version": "0.1.0"
+}

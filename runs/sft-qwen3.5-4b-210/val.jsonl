@@ -1,0 +1,3 @@
+{"step": 80, "val_nll": 0.47972785488057595, "val_em": 0.535, "val_aa": 0.57, "val_parsed": 1.0}
+{"step": 160, "val_nll": 0.29507227218253995, "val_em": 0.69, "val_aa": 0.72, "val_parsed": 1.0}
+{"step": 210, "val_nll": 0.26157678940591494, "val_em": 0.715, "val_aa": 0.74, "val_parsed": 1.0}
